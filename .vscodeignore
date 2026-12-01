@@ -9,6 +9,7 @@ images/*.original.png
 # Local/editor files
 .vscode/**
 .git/**
+.github/**
 .gitignore
 AGENT.md
 PLAN.md
