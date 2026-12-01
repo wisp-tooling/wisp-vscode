@@ -57,7 +57,7 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | `ctrl+b` leader | Replaces the default sidebar toggle (now `ctrl+b b`) | tmux prefix |
 | `ctrl+b` in the terminal | Captured by VS Code, not sent to the shell | Lets `ctrl+b o` leave the terminal. Nested tmux needs a different prefix |
 | `ctrl+arrow` | Focus groups instead of word jumps | tmux-style pane movement; Wisp `w`/`b` cover words |
-| `ctrl+[` in wisp normal mode | Wisp keeps it, except for find, suggest, hints and peek | Helix owns the editor; overlays still close like Escape |
+| `ctrl+[` in the editor | Wisp keeps it in every mode; find, suggest, hints and peek close first | Helix owns the editor; overlays still close like Escape, then the next press leaves insert |
 | `ctrl+[` in the terminal | Not bound | Shells and terminal editors need Escape |
 | `ctrl+[` clearing selections | Not bound | Helix selection semantics belong to Wisp |
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |

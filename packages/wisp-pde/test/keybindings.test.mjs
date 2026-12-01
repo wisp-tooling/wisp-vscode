@@ -26,17 +26,21 @@ const normalizePart = (part) => {
 };
 const normalizeKey = (key) => key.trim().split(/\s+/).map(normalizePart).join(' ');
 const normalizeWhen = (when = '') => when.replace(/\s+/g, ' ').trim();
+const whenTerms = (when = '') => when.split('&&').map((term) => term.trim());
 
-// Excludes the editor only while wisp owns the keyboard (any non-insert mode).
+// Keeps a binding off the editor entirely; required when wisp owns the key in insert mode too.
+const EDITOR_GUARD = '!editorTextFocus';
+// Keeps a binding off the editor only while wisp owns the keyboard (any non-insert mode).
 const WISP_GUARD = '!(editorTextFocus && wisp.mode != insert)';
+const WISP_NON_INSERT = 'wisp.mode != insert';
 
-// Deliberate overlaps with wisp-vscode: transient editor overlays that ctrl+[ should close
-// even in wisp normal mode, matching VS Code's own Escape behaviour. Verify in the spike.
-const SHADOW_ALLOWLIST = new Set([
-  'ctrl+[ closeFindWidget',
-  'ctrl+[ hideSuggestWidget',
-  'ctrl+[ closeParameterHints',
-  'ctrl+[ closeReferenceSearch',
+// Deliberate overlaps with wisp-vscode: editor overlays that ctrl+[ closes, matching VS Code's
+// own Escape. Each maps to the context key wisp-vscode must exclude so the two never both match.
+const SHADOW_ALLOWLIST = new Map([
+  ['ctrl+[ closeFindWidget', 'findWidgetVisible'],
+  ['ctrl+[ hideSuggestWidget', 'suggestWidgetVisible'],
+  ['ctrl+[ closeParameterHints', 'parameterHintsVisible'],
+  ['ctrl+[ closeReferenceSearch', 'referenceSearchVisible'],
 ]);
 
 test('every key is written in canonical, parseable form', () => {
@@ -68,17 +72,31 @@ test('commands are plain IDs, never removals', () => {
 });
 
 test('no binding shadows wisp-vscode unless guarded or allowlisted', () => {
-  const wispKeys = new Set(wispBindings.map((b) => normalizePart(b.key)));
+  const wispByKey = new Map();
+  for (const b of wispBindings) {
+    const key = normalizePart(b.key);
+    wispByKey.set(key, [...(wispByKey.get(key) ?? []), b]);
+  }
   const used = new Set();
   for (const b of bindings) {
     const first = normalizeKey(b.key).split(' ')[0];
-    if (!wispKeys.has(first)) continue;
+    const wisp = wispByKey.get(first);
+    if (!wisp) continue;
     const id = `${b.key} ${b.command}`;
-    if (SHADOW_ALLOWLIST.has(id)) {
+    const widget = SHADOW_ALLOWLIST.get(id);
+    if (widget) {
       used.add(id);
+      for (const w of wisp) {
+        assert.ok(whenTerms(w.when).includes(`!${widget}`), `${id}: wisp-vscode ${w.key} must exclude ${widget}`);
+      }
       continue;
     }
-    assert.ok((b.when ?? '').includes(WISP_GUARD), `${id} shadows wisp-vscode; add "${WISP_GUARD}" or allowlist it`);
+    const terms = whenTerms(b.when);
+    const wispInInsert = wisp.some((w) => !whenTerms(w.when).includes(WISP_NON_INSERT));
+    const guarded =
+      terms.includes(EDITOR_GUARD) || (!wispInInsert && normalizeWhen(b.when).includes(WISP_GUARD));
+    const need = wispInInsert ? `"${EDITOR_GUARD}"` : `"${EDITOR_GUARD}" or "${WISP_GUARD}"`;
+    assert.ok(guarded, `${id} shadows wisp-vscode; add ${need} or allowlist it`);
   }
-  for (const id of SHADOW_ALLOWLIST) assert.ok(used.has(id), `stale allowlist entry: ${id}`);
+  for (const id of SHADOW_ALLOWLIST.keys()) assert.ok(used.has(id), `stale allowlist entry: ${id}`);
 });
