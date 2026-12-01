@@ -1,4 +1,26 @@
-# Publishing (current process)
+# Publishing
+
+## Automated publishing (from 2026-12-01)
+
+Azure DevOps global PATs were retired on 2026-12-01, so the manual `vsce login` flow below no longer works. Publishing now runs from `.github/workflows/publish.yml` using Marketplace **Trusted Publishing** (GitHub OIDC). No token is stored anywhere.
+
+- **Pushes to `main`** publish a Marketplace **pre-release**. To get these, use "Switch to Pre-Release Version" on the extension once; VS Code then auto-updates.
+- **Tags `wisp-vscode-v<version>`** publish a **stable** release. The tag must match the `package.json` version.
+- **Versions:**
+  - `package.json` holds the stable line and must use an even minor version.
+  - Pre-releases are `<major>.<minor + 1>.<run number>`, set in CI only and never committed. For example, `0.0.5` gives pre-releases `0.1.<run>`.
+- **Setup required:**
+  - A Marketplace Trusted Publishing policy on publisher `WispTooling`: owner `wisp-tooling`, repo `wisp-vscode`, workflow `publish.yml`, environment `marketplace`.
+  - A GitHub environment `marketplace`, restricted to the `main` branch and tags matching `wisp-vscode-v*`.
+- **Gate:** the job re-runs test, typecheck, compile and the production audit before publishing.
+- **vsce version:** the publish step pins `@vscode/vsce@4.1.1`, because `--oidc` needs 4.1.0 or later and the lockfile is still on 3.9.1.
+
+To release stable:
+1. Set the `package.json` version (even minor, e.g. `0.2.0`) and update `CHANGELOG.md`.
+2. Commit, then tag `wisp-vscode-v0.2.0`.
+3. Push `main` and the tag.
+
+## Manual process (historical, 0.0.1–0.0.5)
 
 This file explains how releases `0.0.1` through `0.0.5` were published. It is based on the repo history, the local `.vsix` artifacts, and `vsce show` output. It describes what we have done so far. It is not a recommended future process. See `PUBLISHING_CHECKLIST.md` for the target release gate.
 
@@ -64,7 +86,7 @@ Each release from `0.0.2` onwards follows this pattern:
   - Several items are already done (packaging tool added, `.vsix` built, published) but are not ticked.
 - `private: true` is still set in `package.json`. This does not block `vsce`.
 - Validation for `0.0.1`–`0.0.5` and the manual smoke pass (`ADAPTER_SMOKE_CHECKLIST.md`) are not recorded per release.
-- The published `.vsix` is built locally, not taken from CI. Publishing from the CI artifact (or a tag-triggered publish job) would make releases reproducible.
+- The published `.vsix` for `0.0.1`–`0.0.5` was built locally, not taken from CI. Fixed by `publish.yml` (see above).
 
 ## Login / credentials
 

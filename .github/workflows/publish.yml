@@ -1,0 +1,68 @@
+name: Publish
+
+# Pushes to main publish a Marketplace pre-release; wisp-vscode-v<version> tags publish stable.
+# Versioning: package.json holds the stable line (even minor). Pre-releases use the next odd
+# minor plus the run number, e.g. 0.0.5 -> 0.1.<run>. Auth is Marketplace Trusted Publishing (OIDC).
+
+on:
+  push:
+    branches: [main]
+    tags: ['wisp-vscode-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run compile
+      - run: npm audit --omit=dev --audit-level=high
+
+      - name: Resolve version
+        id: version
+        run: |
+          set -euo pipefail
+          current=$(node -p "require('./package.json').version")
+          IFS=. read -r major minor patch <<< "$current"
+          if (( minor % 2 )); then
+            echo "::error::package.json version $current must use an even minor (stable line)"
+            exit 1
+          fi
+          if [[ "$GITHUB_REF" == refs/tags/wisp-vscode-v* ]]; then
+            tag_version="${GITHUB_REF_NAME#wisp-vscode-v}"
+            if [[ "$tag_version" != "$current" ]]; then
+              echo "::error::tag $GITHUB_REF_NAME does not match package.json version $current"
+              exit 1
+            fi
+            echo "flags=" >> "$GITHUB_OUTPUT"
+            echo "Publishing stable $current"
+          else
+            version="$major.$((minor + 1)).$GITHUB_RUN_NUMBER"
+            npm version --no-git-tag-version "$version"
+            echo "flags=--pre-release --skip-duplicate" >> "$GITHUB_OUTPUT"
+            echo "Publishing pre-release $version"
+          fi
+
+      # Pinned: --oidc needs vsce >= 4.1.0; the lockfile still has 3.9.1.
+      - name: Publish to Marketplace
+        run: npx --yes @vscode/vsce@4.1.1 publish --no-dependencies --oidc ${{ steps.version.outputs.flags }}
