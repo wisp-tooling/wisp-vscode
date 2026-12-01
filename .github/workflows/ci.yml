@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run compile
+      - run: npm audit --audit-level=high
+
+      - name: Package VSIX
+        id: package
+        run: |
+          short_sha="${GITHUB_SHA::7}"
+          npx vsce package --no-dependencies -o "wisp-vscode-${short_sha}.vsix"
+          npx vsce ls --no-dependencies
+          echo "name=wisp-vscode-${short_sha}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.name }}.vsix
+          if-no-files-found: error
