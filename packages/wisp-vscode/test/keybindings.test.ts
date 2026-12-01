@@ -1,12 +1,18 @@
 import { describe, expect, test } from 'vitest'
 import pkg from '../package.json' with { type: 'json' }
 
-type Keybinding = { key: string; args?: string }
+type Keybinding = { key: string; args?: string; command?: string; when?: string }
 
 const keybindings = (pkg.contributes?.keybindings ?? []) as Keybinding[]
 
+const WIDGET_CONTEXT_KEYS = ['suggestWidgetVisible', 'parameterHintsVisible', 'findWidgetVisible', 'referenceSearchVisible']
+
 function has(key: string, args: string): boolean {
   return keybindings.some((k) => k.key === key && k.args === args)
+}
+
+function whenTerms(when = ''): string[] {
+  return when.split('&&').map((term) => term.trim())
 }
 
 describe('extension keybindings', () => {
@@ -53,7 +59,22 @@ describe('extension keybindings', () => {
     expect(has('enter', 'enter')).toBe(true)
     expect(has('a', 'a')).toBe(true)
     expect(has('shift+1', '!')).toBe(true)
-    expect(has(', ', ',')).toBe(true)
+    expect(has(',', ',')).toBe(true)
+  })
+
+  test('escape and ctrl+[ yield to open editor widgets in every mode', () => {
+    for (const key of ['escape', 'ctrl+[']) {
+      const bindings = keybindings.filter((k) => k.key === key)
+      expect(bindings).toHaveLength(1)
+      const terms = whenTerms(bindings[0]?.when)
+      expect(terms).toContain('editorTextFocus')
+      for (const widget of WIDGET_CONTEXT_KEYS) expect(terms).toContain(`!${widget}`)
+      expect(terms.some((term) => term.includes('wisp.mode'))).toBe(false)
+    }
+  })
+
+  test('keys have no surrounding whitespace', () => {
+    for (const { key } of keybindings) expect(key).toBe(key.trim())
   })
 
   test('captures every jump label alphabet key', () => {

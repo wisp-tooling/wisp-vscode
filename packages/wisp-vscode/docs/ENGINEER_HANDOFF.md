@@ -104,7 +104,7 @@ Every core motion/edit should have replay tests. Invariant tests should also ver
 
 1. No text loss.
 2. Selections are always valid UTF-16 offsets for the selected runtime.
-3. Escape always returns to normal mode.
+3. Escape (and `ctrl+[`) always returns to normal mode, except that an open suggest, parameter hints, find or peek widget closes first.
 4. Insert mode should interfere with VS Code as little as possible.
 5. Normal/select commands should be deterministic and test-backed.
 

@@ -37,7 +37,7 @@
     ],
     "keybindings": [
       {
-        "key": ", ",
+        "key": ",",
         "command": "wisp-vscode.key",
         "args": ",",
         "when": "editorTextFocus && wisp.mode != insert"
@@ -160,7 +160,7 @@
         "key": "ctrl+[",
         "command": "wisp-vscode.key",
         "args": "ctrl-[",
-        "when": "editorTextFocus && wisp.mode != insert"
+        "when": "editorTextFocus && !suggestWidgetVisible && !parameterHintsVisible && !findWidgetVisible && !referenceSearchVisible"
       },
       {
         "key": "ctrl+d",
@@ -195,7 +195,7 @@
       {
         "key": "escape",
         "command": "wisp-vscode.enterNormal",
-        "when": "editorTextFocus"
+        "when": "editorTextFocus && !suggestWidgetVisible && !parameterHintsVisible && !findWidgetVisible && !referenceSearchVisible"
       },
       {
         "key": "f",
