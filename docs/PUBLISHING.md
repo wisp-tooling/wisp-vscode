@@ -1,0 +1,77 @@
+# Publishing (current process)
+
+This file explains how releases `0.0.1` through `0.0.5` were published. It is based on the repo history, the local `.vsix` artifacts, and `vsce show` output. It describes what we have done so far. It is not a recommended future process. See `PUBLISHING_CHECKLIST.md` for the target release gate.
+
+## Facts
+
+- Marketplace ID: `WispTooling.wisp-vscode` (display publisher: `Wisp-Tooling`).
+  - `package.json` `publisher` was changed from `wisp-tooling` to `WispTooling` in `b9c39b0` because the Marketplace publisher ID differs from the GitHub org name.
+- Publishing tool: `@vscode/vsce` as a dev dependency (`npx vsce ...`). `vsce ls-publishers` shows a stored login for `WispTooling`.
+- Published versions: `0.0.1` (May 28, 2026) through `0.0.5` (May 29, 2026).
+- Releases `0.0.1`–`0.0.5` were built and published by hand from a local machine, before CI existed.
+- CI (`.github/workflows/ci.yml`, added after `0.0.5`) runs on every push, PR, and manual dispatch:
+  - `npm ci`, `npm test`, `npm run typecheck`, `npm run compile`.
+  - `npm audit --omit=dev --audit-level=high`, which fails the build. A full `npm audit` also runs but only reports.
+  - `npx vsce package --no-dependencies -o wisp-vscode-<sha>.vsix`, uploaded as a workflow artifact.
+  - CI does **not** publish to the Marketplace. It also does not bump versions or tag.
+  - `.github/**` is excluded from the package via `.vscodeignore`.
+- There is no `vscode:prepublish` script, so `vsce` does **not** compile. `dist/` must be built first with `npm run compile`.
+- `.vscodeignore` limits the package to `dist/src/**`, `package.json`, `README.md`, `CHANGELOG.md`, `LICENSE`, `SECURITY.md`, and the icon. `dist/test`, `dist/fixtures`, and `dist/package.json` are excluded.
+- `.vsix` files are written to the repo root and are gitignored (`*.vsix`).
+
+## Release steps (as observed)
+
+Each release from `0.0.2` onwards follows this pattern:
+
+1. Commit the feature work on `main`.
+2. Build:
+   ```sh
+   npm run compile
+   ```
+   The validation gate (`npm test`, `npm run typecheck`, `npm audit`) is listed in the checklist. There is no record of whether it ran for `0.0.1`–`0.0.5`. CI now runs it on every push.
+3. Bump the version:
+   ```sh
+   npm version patch
+   ```
+   This updates `package.json` and `package-lock.json`. It also creates a commit whose message is the bare version (e.g. `0.0.5`) and an annotated tag `v0.0.5`. All four existing tags match this format.
+4. Package:
+   ```sh
+   npx vsce package
+   ```
+   This produces `wisp-vscode-<version>.vsix` in the repo root, about 20 seconds after the version commit. CI packages with `--no-dependencies`; manual packaging should probably match.
+5. Publish the package to the Marketplace. This can be done either way:
+   ```sh
+   npx vsce publish --packagePath wisp-vscode-<version>.vsix
+   ```
+   or by uploading the `.vsix` through the Marketplace publisher management page. The Marketplace "last updated" time for `0.0.5` is about 5 minutes after the `.vsix` was built.
+6. Push `main`:
+   ```sh
+   git push origin main
+   ```
+
+`0.0.1` was packaged before this pattern was in place. It has no version commit or `v0.0.1` tag.
+
+## Known gaps
+
+- **Tags are not on GitHub.** `v0.0.2`–`v0.0.5` exist only locally. To push them:
+  ```sh
+  git push origin --tags
+  ```
+- No GitHub releases have been created, and no `.vsix` artifacts are attached anywhere.
+- `CHANGELOG.md` still says "has not published a public release yet" and has only an `Unreleased` section.
+- `PUBLISHING_CHECKLIST.md` is out of date:
+  - It still lists the publisher ID as `wisp-tooling`.
+  - Several items are already done (packaging tool added, `.vsix` built, published) but are not ticked.
+- `private: true` is still set in `package.json`. This does not block `vsce`.
+- Validation for `0.0.1`–`0.0.5` and the manual smoke pass (`ADAPTER_SMOKE_CHECKLIST.md`) are not recorded per release.
+- The published `.vsix` is built locally, not taken from CI. Publishing from the CI artifact (or a tag-triggered publish job) would make releases reproducible.
+
+## Login / credentials
+
+`vsce` uses a Marketplace Personal Access Token (Azure DevOps, Marketplace › Manage scope). It was stored locally with:
+
+```sh
+npx vsce login WispTooling
+```
+
+Never commit the token.
