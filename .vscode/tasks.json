@@ -5,6 +5,7 @@
       "label": "npm: compile",
       "type": "npm",
       "script": "compile",
+      "path": "packages/wisp-vscode",
       "group": "build",
       "problemMatcher": "$tsc"
     },
@@ -12,6 +13,7 @@
       "label": "npm: watch",
       "type": "npm",
       "script": "watch",
+      "path": "packages/wisp-vscode",
       "isBackground": true,
       "problemMatcher": "$tsc-watch"
     }

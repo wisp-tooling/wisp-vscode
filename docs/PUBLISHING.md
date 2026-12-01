@@ -4,25 +4,29 @@
 
 Azure DevOps global PATs were retired on 2026-12-01, so the manual `vsce login` flow below no longer works. Publishing now runs from `.github/workflows/publish.yml` using Marketplace **Trusted Publishing** (GitHub OIDC). No token is stored anywhere.
 
-- **Pushes to `main`** publish a Marketplace **pre-release**. To get these, use "Switch to Pre-Release Version" on the extension once; VS Code then auto-updates.
-- **Tags `wisp-vscode-v<version>`** publish a **stable** release. The tag must match the `package.json` version.
+Each folder under `packages/` is a separate Marketplace extension under publisher `WispTooling`.
+
+- **Pushes to `main`** publish a Marketplace **pre-release** of every package whose folder changed in that push. To get these, use "Switch to Pre-Release Version" on the extension once; VS Code then auto-updates.
+- **Tags `<package>-v<version>`** (e.g. `wisp-vscode-v0.2.0`) publish that package as **stable**. The tag must match the package's `package.json` version.
+- **Manual runs** (Actions → Publish → Run workflow) publish the chosen package, or all, as pre-release.
 - **Versions:**
-  - `package.json` holds the stable line and must use an even minor version.
+  - Each `package.json` holds that package's stable line and must use an even minor version.
   - Pre-releases are `<major>.<minor + 1>.<run number>`, set in CI only and never committed. For example, `0.0.5` gives pre-releases `0.1.<run>`.
 - **Setup required:**
-  - A Marketplace Trusted Publishing policy on publisher `WispTooling`: owner `wisp-tooling`, repo `wisp-vscode`, workflow `publish.yml`, environment `marketplace`.
-  - A GitHub environment `marketplace`, restricted to the `main` branch and tags matching `wisp-vscode-v*`.
-- **Gate:** the job re-runs test, typecheck, compile and the production audit before publishing.
-- **vsce version:** the publish step pins `@vscode/vsce@4.1.1`, because `--oidc` needs 4.1.0 or later and the lockfile is still on 3.9.1.
+  - A Marketplace Trusted Publishing policy on publisher `WispTooling`: owner `wisp-tooling`, repo `wisp-vscode`, workflow `publish.yml`, environment `marketplace`. One policy covers every package.
+  - A GitHub environment `marketplace`, restricted to the `main` branch and one tag rule per package (`wisp-vscode-v*`, `wisp-pde-v*`).
+- **Gate:** each package job re-runs `npm test` and, where present, `typecheck`, `compile` and the production audit before publishing.
+- **README links:** publishing passes `--baseContentUrl`/`--baseImagesUrl` for `packages/<package>`, so relative links in a package README resolve on the Marketplace.
+- **vsce version:** the publish step pins `@vscode/vsce@4.1.1`, because `--oidc` needs 4.1.0 or later and the wisp-vscode lockfile is still on 3.9.1.
 
-To release stable:
-1. Set the `package.json` version (even minor, e.g. `0.2.0`) and update `CHANGELOG.md`.
-2. Commit, then tag `wisp-vscode-v0.2.0`.
+To release a package as stable:
+1. Set its `package.json` version (even minor, e.g. `0.2.0`) and update its `CHANGELOG.md`.
+2. Commit, then tag `<package>-v0.2.0`.
 3. Push `main` and the tag.
 
 ## Manual process (historical, 0.0.1–0.0.5)
 
-This file explains how releases `0.0.1` through `0.0.5` were published. It is based on the repo history, the local `.vsix` artifacts, and `vsce show` output. It describes what we have done so far. It is not a recommended future process. See `PUBLISHING_CHECKLIST.md` for the target release gate.
+This section explains how releases `0.0.1` through `0.0.5` were published, before the repo moved to `packages/`. Paths below are as they were then (the extension now lives in `packages/wisp-vscode/`). It is based on the repo history, the local `.vsix` artifacts, and `vsce show` output. It describes what we have done so far. It is not a recommended future process. See `packages/wisp-vscode/docs/PUBLISHING_CHECKLIST.md` for the target release gate.
 
 ## Facts
 

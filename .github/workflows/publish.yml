@@ -1,6 +1,9 @@
 name: Publish
 
-# Pushes to main publish a Marketplace pre-release; wisp-vscode-v<version> tags publish stable.
+# Each package under packages/ is a separate Marketplace extension.
+# - Push to main: publish a pre-release of every package whose folder changed in the push.
+# - Tag <package>-v<version>: publish that package as stable (tag must match package.json).
+# - Manual run: publish the chosen package(s) as pre-release.
 # Versioning: package.json holds the stable line (even minor). Pre-releases use the next odd
 # minor plus the run number, e.g. 0.0.5 -> 0.1.<run>. Auth is Marketplace Trusted Publishing (OIDC).
 
@@ -9,6 +12,12 @@ on:
     branches: [main]
     tags: ['wisp-vscode-v*']
   workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        type: choice
+        options: [all, wisp-vscode]
+        default: all
 
 permissions:
   contents: read
@@ -18,25 +27,76 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.pick.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Pick packages
+        id: pick
+        env:
+          BEFORE: ${{ github.event.before }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          all=(wisp-vscode)
+          picked=()
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            name="${GITHUB_REF_NAME%-v*}"
+            if [[ " ${all[*]} " != *" $name "* ]]; then
+              echo "::error::tag $GITHUB_REF_NAME does not name a known package"
+              exit 1
+            fi
+            picked=("$name")
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            if [[ "$INPUT_PACKAGE" == all ]]; then picked=("${all[@]}"); else picked=("$INPUT_PACKAGE"); fi
+          elif [[ -z "$BEFORE" || "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            picked=("${all[@]}")
+          else
+            for pkg in "${all[@]}"; do
+              if ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- "packages/$pkg"; then picked+=("$pkg"); fi
+            done
+          fi
+          json=$(printf '%s\n' "${picked[@]}" | jq -R 'select(length > 0)' | jq -cs .)
+          echo "packages=$json" >> "$GITHUB_OUTPUT"
+          echo "Publishing: $json"
+
   publish:
+    needs: detect
+    if: needs.detect.outputs.packages != '[]'
     runs-on: ubuntu-latest
     environment: marketplace
     permissions:
       contents: read
       id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.detect.outputs.packages) }}
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.package }}
+    env:
+      PACKAGE: ${{ matrix.package }}
     steps:
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
 
-      - run: npm ci
-      - run: npm test
-      - run: npm run typecheck
-      - run: npm run compile
-      - run: npm audit --omit=dev --audit-level=high
+      - name: Validate
+        run: |
+          set -euo pipefail
+          if [[ -f package-lock.json ]]; then npm ci; fi
+          npm test
+          npm run --if-present typecheck
+          npm run --if-present compile
+          if [[ -f package-lock.json ]]; then npm audit --omit=dev --audit-level=high; fi
 
       - name: Resolve version
         id: version
@@ -45,24 +105,29 @@ jobs:
           current=$(node -p "require('./package.json').version")
           IFS=. read -r major minor patch <<< "$current"
           if (( minor % 2 )); then
-            echo "::error::package.json version $current must use an even minor (stable line)"
+            echo "::error::$PACKAGE version $current must use an even minor (stable line)"
             exit 1
           fi
-          if [[ "$GITHUB_REF" == refs/tags/wisp-vscode-v* ]]; then
-            tag_version="${GITHUB_REF_NAME#wisp-vscode-v}"
+          if [[ "$GITHUB_REF" == "refs/tags/$PACKAGE-v"* ]]; then
+            tag_version="${GITHUB_REF_NAME#"$PACKAGE-v"}"
             if [[ "$tag_version" != "$current" ]]; then
-              echo "::error::tag $GITHUB_REF_NAME does not match package.json version $current"
+              echo "::error::tag $GITHUB_REF_NAME does not match $PACKAGE version $current"
               exit 1
             fi
             echo "flags=" >> "$GITHUB_OUTPUT"
-            echo "Publishing stable $current"
+            echo "Publishing $PACKAGE stable $current"
           else
             version="$major.$((minor + 1)).$GITHUB_RUN_NUMBER"
             npm version --no-git-tag-version "$version"
             echo "flags=--pre-release --skip-duplicate" >> "$GITHUB_OUTPUT"
-            echo "Publishing pre-release $version"
+            echo "Publishing $PACKAGE pre-release $version"
           fi
 
-      # Pinned: --oidc needs vsce >= 4.1.0; the lockfile still has 3.9.1.
+      # Pinned: --oidc needs vsce >= 4.1.0; the wisp-vscode lockfile still has 3.9.1.
+      # Base URLs make relative README links resolve inside packages/<package>.
       - name: Publish to Marketplace
-        run: npx --yes @vscode/vsce@4.1.1 publish --no-dependencies --oidc ${{ steps.version.outputs.flags }}
+        run: >-
+          npx --yes @vscode/vsce@4.1.1 publish --no-dependencies --oidc
+          --baseContentUrl "https://github.com/$GITHUB_REPOSITORY/blob/main/packages/$PACKAGE"
+          --baseImagesUrl "https://github.com/$GITHUB_REPOSITORY/raw/main/packages/$PACKAGE"
+          ${{ steps.version.outputs.flags }}

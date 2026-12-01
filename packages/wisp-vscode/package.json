@@ -541,10 +541,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/wisp-tooling/wisp-vscode.git"
+    "url": "https://github.com/wisp-tooling/wisp-vscode.git",
+    "directory": "packages/wisp-vscode"
   },
   "bugs": {
     "url": "https://github.com/wisp-tooling/wisp-vscode/issues"
   },
-  "homepage": "https://github.com/wisp-tooling/wisp-vscode#readme"
+  "homepage": "https://github.com/wisp-tooling/wisp-vscode/tree/main/packages/wisp-vscode#readme"
 }

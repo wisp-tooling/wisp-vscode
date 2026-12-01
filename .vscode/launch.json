@@ -2,11 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Extension",
+      "name": "Run wisp-vscode",
       "type": "extensionHost",
       "request": "launch",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/packages/wisp-vscode"],
+      "outFiles": ["${workspaceFolder}/packages/wisp-vscode/dist/**/*.js"],
       "preLaunchTask": "npm: compile"
     }
   ]

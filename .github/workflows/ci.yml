@@ -13,8 +13,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  wisp-vscode:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/wisp-vscode
     steps:
       - uses: actions/checkout@v5
 
@@ -22,6 +25,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: packages/wisp-vscode/package-lock.json
 
       - run: npm ci
       - run: npm test
@@ -37,13 +41,13 @@ jobs:
       - name: Package VSIX
         id: package
         run: |
-          short_sha="${GITHUB_SHA::7}"
-          npx vsce package --no-dependencies -o "wisp-vscode-${short_sha}.vsix"
+          name="wisp-vscode-${GITHUB_SHA::7}"
+          npx vsce package --no-dependencies -o "$name.vsix"
           npx vsce ls --no-dependencies
-          echo "name=wisp-vscode-${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v5
         with:
           name: ${{ steps.package.outputs.name }}
-          path: ${{ steps.package.outputs.name }}.vsix
+          path: packages/wisp-vscode/${{ steps.package.outputs.name }}.vsix
           if-no-files-found: error
