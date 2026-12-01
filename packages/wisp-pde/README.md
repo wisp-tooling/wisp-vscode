@@ -34,8 +34,8 @@ Leader: `ctrl+b`, then the key.
 | `shift+z` | Toggle centred layout | |
 | `1`–`8`, `9` | Focus group N, last group | select-window |
 | `b` / `e` / `p` | Toggle sidebar / explorer / toggle panel | |
-| `enter` / `t` | Toggle terminal / new terminal | |
-| `o` | Focus editor | |
+| `t` | New terminal | |
+| `o` / `shift+o` | Focus editor / focus terminal (opens the panel if hidden) | |
 | `,` / `.` / `/` | Command palette / quick open / find in files | |
 
 Without the leader:
@@ -62,6 +62,7 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | `ctrl+[` clearing selections | Not bound | Helix selection semantics belong to Wisp |
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |
 | `ctrl+b shift+h` / `shift+l` | Shifted, not capital letters | VS Code keys ignore case, so capitals clash with `h` / `l` |
+| `ctrl+b shift+o` for the terminal | Replaces `ctrl+b enter` toggle | Pairs with `ctrl+b o` (editor); `ctrl+b p` hides the panel |
 
 ## Settings an extension cannot set
 

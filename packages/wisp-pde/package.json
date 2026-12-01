@@ -132,7 +132,7 @@
       { "key": "ctrl+b b", "command": "workbench.action.toggleSidebarVisibility" },
       { "key": "ctrl+b e", "command": "workbench.view.explorer" },
       { "key": "ctrl+b p", "command": "workbench.action.togglePanel" },
-      { "key": "ctrl+b enter", "command": "workbench.action.terminal.toggleTerminal" },
+      { "key": "ctrl+b shift+o", "command": "workbench.action.terminal.focus" },
       { "key": "ctrl+b t", "command": "workbench.action.terminal.new" },
       { "key": "ctrl+b shift+7", "command": "workbench.action.terminal.kill" },
       { "key": "ctrl+b o", "command": "workbench.action.focusActiveEditorGroup" },
