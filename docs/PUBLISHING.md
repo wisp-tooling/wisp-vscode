@@ -24,6 +24,11 @@ To release a package as stable:
 2. Commit, then tag `<package>-v0.2.0`.
 3. Push `main` and the tag.
 
+To add a package:
+1. Add it to `all=(...)`, the tag trigger and the dispatch options in `publish.yml`, and add a job to `ci.yml`.
+2. Add a `<package>-v*` tag rule to the `marketplace` environment.
+3. If the first OIDC publish fails because the extension ID does not exist yet, upload the CI `.vsix` artifact once from the publisher's Marketplace management page. Later publishes then run from the workflow.
+
 ## Manual process (historical, 0.0.1–0.0.5)
 
 This section explains how releases `0.0.1` through `0.0.5` were published, before the repo moved to `packages/`. Paths below are as they were then (the extension now lives in `packages/wisp-vscode/`). It is based on the repo history, the local `.vsix` artifacts, and `vsce show` output. It describes what we have done so far. It is not a recommended future process. See `packages/wisp-vscode/docs/PUBLISHING_CHECKLIST.md` for the target release gate.

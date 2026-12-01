@@ -10,13 +10,13 @@ name: Publish
 on:
   push:
     branches: [main]
-    tags: ['wisp-vscode-v*']
+    tags: ['wisp-vscode-v*', 'wisp-pde-v*']
   workflow_dispatch:
     inputs:
       package:
         description: Package to publish
         type: choice
-        options: [all, wisp-vscode]
+        options: [all, wisp-vscode, wisp-pde]
         default: all
 
 permissions:
@@ -43,7 +43,7 @@ jobs:
           INPUT_PACKAGE: ${{ inputs.package }}
         run: |
           set -euo pipefail
-          all=(wisp-vscode)
+          all=(wisp-vscode wisp-pde)
           picked=()
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             name="${GITHUB_REF_NAME%-v*}"

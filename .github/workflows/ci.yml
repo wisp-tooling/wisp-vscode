@@ -51,3 +51,32 @@ jobs:
           name: ${{ steps.package.outputs.name }}
           path: packages/wisp-vscode/${{ steps.package.outputs.name }}.vsix
           if-no-files-found: error
+
+  wisp-pde:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/wisp-pde
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Declarative package: no dependencies, tests use node:test.
+      - run: npm test
+
+      - name: Package VSIX
+        id: package
+        run: |
+          name="wisp-pde-${GITHUB_SHA::7}"
+          npx --yes @vscode/vsce@4.1.1 package --no-dependencies -o "$name.vsix"
+          npx --yes @vscode/vsce@4.1.1 ls --no-dependencies
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: packages/wisp-pde/${{ steps.package.outputs.name }}.vsix
+          if-no-files-found: error
