@@ -16,9 +16,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -27,7 +27,12 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run compile
-      - run: npm audit --audit-level=high
+      # Gate only what ships; the VSIX is packaged with --no-dependencies.
+      - run: npm audit --omit=dev --audit-level=high
+
+      - name: Audit dev dependencies (report only)
+        run: npm audit --audit-level=high
+        continue-on-error: true
 
       - name: Package VSIX
         id: package
@@ -37,7 +42,7 @@ jobs:
           npx vsce ls --no-dependencies
           echo "name=wisp-vscode-${short_sha}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: ${{ steps.package.outputs.name }}
           path: ${{ steps.package.outputs.name }}.vsix
