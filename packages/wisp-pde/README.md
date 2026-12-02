@@ -37,7 +37,8 @@ Leader: `ctrl+b`, then the key.
 | `shift+b` | Toggle secondary side bar (chat) | |
 | `a` | Focus chat | |
 | `t` | New terminal | |
-| `o` / `shift+o` | Focus editor / focus terminal (opens the panel if hidden) | |
+| `o` | Toggle editor ↔ chat; from anywhere else, focus editor | next pane |
+| `shift+o` | Focus terminal (opens the panel if hidden) | |
 | `,` / `.` / `/` | Command palette / quick open / find in files | |
 
 In chat, lowercase opens a picker and `shift` cycles or varies:
@@ -51,7 +52,7 @@ In chat, lowercase opens a picker and `shift` cycles or varies:
 | `shift+p` | Start a `/plan ` prompt |
 | `z` | Maximize the secondary side bar when chat lives there (zoom) |
 
-`ctrl+b o` (focus editor) works from chat too.
+`ctrl+b o` goes back to the editor.
 
 Without the leader:
 
@@ -78,6 +79,7 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |
 | `ctrl+b shift+h` / `shift+l` | Shifted, not capital letters | VS Code keys ignore case, so capitals clash with `h` / `l` |
 | `ctrl+b shift+o` for the terminal | Replaces `ctrl+b enter` toggle | Pairs with `ctrl+b o` (editor); `ctrl+b p` hides the panel |
+| `ctrl+b o` | Toggles editor ↔ chat; the terminal is not in the cycle | tmux next pane. Cycling into the terminal would open a hidden panel; `ctrl+b shift+o` does that on purpose |
 | Chat keys under `ctrl+b` | Scoped to `inChat`; `a` and `c` do something else outside chat | One leader everywhere instead of the default `ctrl+.` / `ctrl+alt+.` pickers |
 | `ctrl+b shift+p` | Prefills `/plan ` and replaces any draft in the input | The Plan mode chip has no working command yet ([microsoft/vscode#339472](https://github.com/microsoft/vscode/issues/339472)) |
 | `ctrl+b z` in the secondary side bar | Maximizes the side bar instead of zen mode | tmux zoom for the chat pane |
