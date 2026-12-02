@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `ctrl+b shift+o` focuses the terminal, pairing with `ctrl+b o` for the editor. Replaces `ctrl+b enter` (toggle terminal); `ctrl+b p` still hides the panel.
+- `ctrl+b shift+o` toggles the terminal, pairing with `ctrl+b o` for the editor. Replaces `ctrl+b enter` (toggle terminal).
 - Chat keys: `ctrl+b a` focuses chat. In chat, `ctrl+b a` / `shift+a` pick / cycle the agent, `ctrl+b m` / `shift+m` pick / cycle the model, `ctrl+b c` starts a new chat and `ctrl+b shift+p` prefills `/plan `.
 - `ctrl+b shift+b` toggles the secondary side bar. `ctrl+b z` maximizes it when it has focus; zen mode elsewhere.
 - `ctrl+b s` in chat picks a chat session.
@@ -12,6 +12,13 @@
 - `ctrl+b` arrows move focus across every part (editor groups, side bar, panel, chat), not just editor groups.
 - `ctrl+b o` routes on part focus, so it reaches chat from webview tabs such as extension pages. `ctrl+b ;` (tmux last pane) does the same.
 - Removed bare `ctrl+arrow` focus keys; VS Code's word jumps work everywhere again. Use `ctrl+b` arrows.
+- tmux alignment:
+  - `ctrl+b n` / `p` next / previous editor. `p` no longer toggles the panel.
+  - `ctrl+b x` closes whatever has focus: chat side bar, terminal (killed), panel, side bar, else the editor. `ctrl+b &` is gone.
+  - `ctrl+b shift+o` toggles the terminal instead of only focusing it, which closes the panel from the terminal.
+  - `ctrl+b z` also maximizes the panel when it has focus.
+  - `ctrl+b :` command palette and `ctrl+b f` quick open replace `,` and `.`.
+  - New: `ctrl+b w` open editors, `ctrl+b s` recent folders (outside chat), `ctrl+b ?` keyboard shortcuts, `ctrl+b d` close window, `ctrl+b ctrl+b` in the terminal sends `ctrl+b` to the shell.
 
 ## 0.0.1
 

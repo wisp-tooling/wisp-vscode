@@ -23,23 +23,29 @@ Leader: `ctrl+b`, then the key.
 | --- | --- | --- |
 | `left` `down` `up` `right` | Focus the editor group, side bar, panel or chat in that direction | select-pane |
 | `h` `j` `k` `l` | Move editor to group in that direction | |
-| `shift+h` / `shift+l` | Previous / next editor | previous / next window |
+| `n` / `p` | Next / previous editor | next-window / previous-window |
+| `shift+l` / `shift+h` | Next / previous editor | |
+| `w` | Pick an open editor | choose-window |
 | `%` or `'` | Split right | `%` |
 | `"` | Split down | `"` |
 | `c` | New untitled file (new chat when in chat) | new-window |
-| `x` | Close editor | kill-pane |
-| `&` | Kill terminal | kill-window |
+| `x` | Close the focused pane: chat side bar, terminal (killed), panel, side bar, else the editor | kill-pane |
 | `ctrl+arrow` | Resize group | resize-pane |
-| `z` | Toggle zen mode (maximize the secondary side bar when it has focus) | zoom |
+| `z` | Maximize the secondary side bar or panel when focused; zen mode elsewhere | zoom |
 | `shift+z` | Toggle centred layout | |
 | `1`–`8`, `9` | Focus group N, last group | select-window |
-| `b` / `e` / `p` | Toggle sidebar / explorer / toggle panel | |
-| `shift+b` | Toggle secondary side bar (chat) | |
+| `b` / `shift+b` | Toggle side bar / secondary side bar (chat) | |
+| `e` | Explorer | |
 | `a` | Focus chat | |
 | `t` | New terminal | |
 | `o` / `;` | From the editor (or a webview tab), focus chat; from anywhere else, focus the editor | next pane / last pane |
-| `shift+o` | Focus terminal (opens the panel if hidden) | |
-| `,` / `.` / `/` | Command palette / quick open / find in files | |
+| `shift+o` | Toggle the terminal | |
+| `s` | Open a recent folder or workspace (a chat session when in chat) | choose-session |
+| `:` (`shift+;`) | Command palette | command-prompt |
+| `f` / `/` | Quick open / find in files | |
+| `?` (`shift+/`) | Keyboard shortcuts | list-keys |
+| `d` | Close the window | detach |
+| `ctrl+b` | In the terminal, send `ctrl+b` to the shell | send-prefix |
 
 In chat, lowercase opens a picker and `shift` cycles or varies:
 
@@ -49,6 +55,7 @@ In chat, lowercase opens a picker and `shift` cycles or varies:
 | `m` / `shift+m` | Model picker / next model |
 | `s` | Pick a chat session (tmux choose-session) |
 | `c` | New chat |
+| `x` | Close the secondary side bar |
 | `shift+p` | Start a `/plan ` prompt |
 | `z` | Maximize the secondary side bar when chat lives there (zoom) |
 
@@ -70,18 +77,21 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | Binding | Decision | Why |
 | --- | --- | --- |
 | `ctrl+b` leader | Replaces the default sidebar toggle (now `ctrl+b b`) | tmux prefix |
-| `ctrl+b` in the terminal | Captured by VS Code, not sent to the shell | Lets `ctrl+b o` leave the terminal. Nested tmux needs a different prefix |
+| `ctrl+b` in the terminal | Captured by VS Code; `ctrl+b ctrl+b` sends it to the shell | Lets `ctrl+b o` leave the terminal. tmux send-prefix, so nested tmux and readline still get `ctrl+b` |
 | `ctrl+arrow` | Not bound; VS Code's word jumps stay | `ctrl+b` arrows already cross every part, so a leaderless copy only cost word motion in text inputs |
 | `ctrl+[` in the editor | Owned by Wisp, including closing find, suggest, hints and peek | A terminal sends Escape for `ctrl+[`, so whoever owns Escape owns it; Helix owns the editor |
 | `ctrl+[` in the terminal | Not bound | Shells and terminal editors need Escape |
 | `ctrl+[` clearing selections | Not bound | Helix selection semantics belong to Wisp |
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |
 | `ctrl+b shift+h` / `shift+l` | Shifted, not capital letters | VS Code keys ignore case, so capitals clash with `h` / `l` |
-| `ctrl+b shift+o` for the terminal | Replaces `ctrl+b enter` toggle | Pairs with `ctrl+b o` (editor); `ctrl+b p` hides the panel |
+| `ctrl+b shift+o` for the terminal | Toggles the terminal; replaces `ctrl+b enter` and the `ctrl+b p` panel toggle | Pairs with `ctrl+b o`. `p` is previous editor, as in tmux. Problems and Output are reached through the palette or Helix `space d` |
+| `ctrl+b x` | Closes whatever has focus; kills the terminal | tmux kill-pane. Replaces `ctrl+b &` |
+| `ctrl+b :` / `f` | Command palette / quick open; replace `,` / `.` | tmux command-prompt; `f` matches Helix `space f` |
+| `ctrl+b d` | Closes the window | The only quit lives in the workbench manager. Wisp `:qa` closes editors but keeps the window, chat and terminal |
 | `ctrl+b o` / `ctrl+b ;` | Toggle editor ↔ chat, keyed on which part has focus; the terminal is not in the cycle | tmux next / last pane. Webview tabs (extension pages, settings) have no `editorFocus`, so routing on part focus is what makes `o` work there. Cycling into the terminal would open a hidden panel; `ctrl+b shift+o` does that on purpose |
-| Chat keys under `ctrl+b` | Scoped to `inChat`; `a` and `c` do something else outside chat | One leader everywhere instead of the default `ctrl+.` / `ctrl+alt+.` pickers |
+| Chat keys under `ctrl+b` | Scoped to `inChat`; `a`, `c`, `s` and `x` do something else outside chat | One leader everywhere instead of the default `ctrl+.` / `ctrl+alt+.` pickers |
 | `ctrl+b shift+p` | Prefills `/plan ` and replaces any draft in the input | The Plan mode chip has no working command yet ([microsoft/vscode#339472](https://github.com/microsoft/vscode/issues/339472)) |
-| `ctrl+b z` in the secondary side bar | Maximizes the side bar instead of zen mode | tmux zoom for the chat pane |
+| `ctrl+b z` in the secondary side bar or panel | Maximizes that part instead of zen mode | tmux zoom for the chat or terminal pane |
 
 ## Settings an extension cannot set
 
