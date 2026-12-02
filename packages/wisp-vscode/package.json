@@ -163,6 +163,26 @@
         "when": "editorTextFocus && !suggestWidgetVisible && !parameterHintsVisible && !findWidgetVisible && !referenceSearchVisible"
       },
       {
+        "key": "ctrl+[",
+        "command": "closeFindWidget",
+        "when": "editorFocus && findWidgetVisible"
+      },
+      {
+        "key": "ctrl+[",
+        "command": "hideSuggestWidget",
+        "when": "editorTextFocus && suggestWidgetVisible"
+      },
+      {
+        "key": "ctrl+[",
+        "command": "closeParameterHints",
+        "when": "editorTextFocus && parameterHintsVisible"
+      },
+      {
+        "key": "ctrl+[",
+        "command": "closeReferenceSearch",
+        "when": "referenceSearchVisible"
+      },
+      {
         "key": "ctrl+d",
         "command": "wisp-vscode.key",
         "args": "ctrl-d",

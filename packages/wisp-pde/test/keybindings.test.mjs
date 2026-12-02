@@ -34,15 +34,6 @@ const EDITOR_GUARD = '!editorTextFocus';
 const WISP_GUARD = '!(editorTextFocus && wisp.mode != insert)';
 const WISP_NON_INSERT = 'wisp.mode != insert';
 
-// Deliberate overlaps with wisp-vscode: editor overlays that ctrl+[ closes, matching VS Code's
-// own Escape. Each maps to the context key wisp-vscode must exclude so the two never both match.
-const SHADOW_ALLOWLIST = new Map([
-  ['ctrl+[ closeFindWidget', 'findWidgetVisible'],
-  ['ctrl+[ hideSuggestWidget', 'suggestWidgetVisible'],
-  ['ctrl+[ closeParameterHints', 'parameterHintsVisible'],
-  ['ctrl+[ closeReferenceSearch', 'referenceSearchVisible'],
-]);
-
 test('every key is written in canonical, parseable form', () => {
   for (const { key } of bindings) {
     const parts = key.split(' ');
@@ -92,32 +83,22 @@ test('leader chords bound more than once have disjoint when clauses', () => {
   }
 });
 
-test('no binding shadows wisp-vscode unless guarded or allowlisted', () => {
+test('no binding shadows wisp-vscode unless guarded', () => {
   const wispByKey = new Map();
   for (const b of wispBindings) {
     const key = normalizePart(b.key);
     wispByKey.set(key, [...(wispByKey.get(key) ?? []), b]);
   }
-  const used = new Set();
   for (const b of bindings) {
     const first = normalizeKey(b.key).split(' ')[0];
     const wisp = wispByKey.get(first);
     if (!wisp) continue;
     const id = `${b.key} ${b.command}`;
-    const widget = SHADOW_ALLOWLIST.get(id);
-    if (widget) {
-      used.add(id);
-      for (const w of wisp) {
-        assert.ok(whenTerms(w.when).includes(`!${widget}`), `${id}: wisp-vscode ${w.key} must exclude ${widget}`);
-      }
-      continue;
-    }
     const terms = whenTerms(b.when);
     const wispInInsert = wisp.some((w) => !whenTerms(w.when).includes(WISP_NON_INSERT));
     const guarded =
       terms.includes(EDITOR_GUARD) || (!wispInInsert && normalizeWhen(b.when).includes(WISP_GUARD));
     const need = wispInInsert ? `"${EDITOR_GUARD}"` : `"${EDITOR_GUARD}" or "${WISP_GUARD}"`;
-    assert.ok(guarded, `${id} shadows wisp-vscode; add ${need} or allowlist it`);
+    assert.ok(guarded, `${id} shadows wisp-vscode; add ${need}`);
   }
-  for (const id of SHADOW_ALLOWLIST.keys()) assert.ok(used.has(id), `stale allowlist entry: ${id}`);
 });

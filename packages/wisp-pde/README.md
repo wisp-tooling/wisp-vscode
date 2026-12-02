@@ -60,7 +60,7 @@ Without the leader:
 | --- | --- |
 | `ctrl+arrow` | Focus group in that direction (word jumps in the chat input) |
 | `ctrl+escape` | Focus editor |
-| `ctrl+[` | Close the open find, suggest, hints, peek, quick open, panel or notifications (Escape parity) |
+| `ctrl+[` | Close the open quick open, panel or notifications (Escape parity; Wisp handles editor widgets) |
 | `alt+left` / `alt+right` | Line start / end in text inputs |
 | `ctrl+shift+enter` | Run active file in terminal |
 
@@ -73,7 +73,7 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | `ctrl+b` leader | Replaces the default sidebar toggle (now `ctrl+b b`) | tmux prefix |
 | `ctrl+b` in the terminal | Captured by VS Code, not sent to the shell | Lets `ctrl+b o` leave the terminal. Nested tmux needs a different prefix |
 | `ctrl+arrow` | Focus groups instead of word jumps, except in the chat input | tmux-style pane movement; Wisp `w`/`b` cover words in the editor, but the chat input has no Wisp, so it keeps word jumps |
-| `ctrl+[` in the editor | Wisp keeps it in every mode; find, suggest, hints and peek close first | Helix owns the editor; overlays still close like Escape, then the next press leaves insert |
+| `ctrl+[` in the editor | Owned by Wisp, including closing find, suggest, hints and peek | A terminal sends Escape for `ctrl+[`, so whoever owns Escape owns it; Helix owns the editor |
 | `ctrl+[` in the terminal | Not bound | Shells and terminal editors need Escape |
 | `ctrl+[` clearing selections | Not bound | Helix selection semantics belong to Wisp |
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |

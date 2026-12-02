@@ -64,12 +64,20 @@ describe('extension keybindings', () => {
 
   test('escape and ctrl+[ yield to open editor widgets in every mode', () => {
     for (const key of ['escape', 'ctrl+[']) {
-      const bindings = keybindings.filter((k) => k.key === key)
+      const bindings = keybindings.filter((k) => k.key === key && k.command?.startsWith('wisp-vscode.'))
       expect(bindings).toHaveLength(1)
       const terms = whenTerms(bindings[0]?.when)
       expect(terms).toContain('editorTextFocus')
       for (const widget of WIDGET_CONTEXT_KEYS) expect(terms).toContain(`!${widget}`)
       expect(terms.some((term) => term.includes('wisp.mode'))).toBe(false)
+    }
+  })
+
+  // ctrl+[ is Escape to a terminal, so it closes the same editor widgets Escape does.
+  test('ctrl+[ closes each editor widget wisp yields to', () => {
+    const closers = keybindings.filter((k) => k.key === 'ctrl+[' && !k.command?.startsWith('wisp-vscode.'))
+    for (const widget of WIDGET_CONTEXT_KEYS) {
+      expect(closers.some((k) => whenTerms(k.when).includes(widget))).toBe(true)
     }
   })
 

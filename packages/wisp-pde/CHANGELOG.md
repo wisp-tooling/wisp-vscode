@@ -8,6 +8,7 @@
 - `ctrl+b s` in chat picks a chat session.
 - `ctrl+b o` toggles between the editor and chat; from the terminal or side bar it still focuses the editor.
 - `ctrl+arrow` no longer steals word jumps in the chat input.
+- `ctrl+[` closing find, suggest, hints and peek moved to Wisp, which owns the editor.
 
 ## 0.0.1
 
