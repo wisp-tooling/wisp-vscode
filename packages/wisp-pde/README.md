@@ -21,7 +21,7 @@ Leader: `ctrl+b`, then the key.
 
 | Key | Action | tmux analogue |
 | --- | --- | --- |
-| `left` `down` `up` `right` | Focus group in that direction | select-pane |
+| `left` `down` `up` `right` | Focus the editor group, side bar, panel or chat in that direction | select-pane |
 | `h` `j` `k` `l` | Move editor to group in that direction | |
 | `shift+h` / `shift+l` | Previous / next editor | previous / next window |
 | `%` or `'` | Split right | `%` |
@@ -37,7 +37,7 @@ Leader: `ctrl+b`, then the key.
 | `shift+b` | Toggle secondary side bar (chat) | |
 | `a` | Focus chat | |
 | `t` | New terminal | |
-| `o` | Toggle editor ↔ chat; from anywhere else, focus editor | next pane |
+| `o` / `;` | From the editor (or a webview tab), focus chat; from anywhere else, focus the editor | next pane / last pane |
 | `shift+o` | Focus terminal (opens the panel if hidden) | |
 | `,` / `.` / `/` | Command palette / quick open / find in files | |
 
@@ -58,7 +58,6 @@ Without the leader:
 
 | Key | Action |
 | --- | --- |
-| `ctrl+arrow` | Focus group in that direction (word jumps in the chat input) |
 | `ctrl+escape` | Focus editor |
 | `ctrl+[` | Close the open quick open, panel or notifications (Escape parity; Wisp handles editor widgets) |
 | `alt+left` / `alt+right` | Line start / end in text inputs |
@@ -72,14 +71,14 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | --- | --- | --- |
 | `ctrl+b` leader | Replaces the default sidebar toggle (now `ctrl+b b`) | tmux prefix |
 | `ctrl+b` in the terminal | Captured by VS Code, not sent to the shell | Lets `ctrl+b o` leave the terminal. Nested tmux needs a different prefix |
-| `ctrl+arrow` | Focus groups instead of word jumps, except in the chat input | tmux-style pane movement; Wisp `w`/`b` cover words in the editor, but the chat input has no Wisp, so it keeps word jumps |
+| `ctrl+arrow` | Not bound; VS Code's word jumps stay | `ctrl+b` arrows already cross every part, so a leaderless copy only cost word motion in text inputs |
 | `ctrl+[` in the editor | Owned by Wisp, including closing find, suggest, hints and peek | A terminal sends Escape for `ctrl+[`, so whoever owns Escape owns it; Helix owns the editor |
 | `ctrl+[` in the terminal | Not bound | Shells and terminal editors need Escape |
 | `ctrl+[` clearing selections | Not bound | Helix selection semantics belong to Wisp |
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |
 | `ctrl+b shift+h` / `shift+l` | Shifted, not capital letters | VS Code keys ignore case, so capitals clash with `h` / `l` |
 | `ctrl+b shift+o` for the terminal | Replaces `ctrl+b enter` toggle | Pairs with `ctrl+b o` (editor); `ctrl+b p` hides the panel |
-| `ctrl+b o` | Toggles editor ↔ chat; the terminal is not in the cycle | tmux next pane. Cycling into the terminal would open a hidden panel; `ctrl+b shift+o` does that on purpose |
+| `ctrl+b o` / `ctrl+b ;` | Toggle editor ↔ chat, keyed on which part has focus; the terminal is not in the cycle | tmux next / last pane. Webview tabs (extension pages, settings) have no `editorFocus`, so routing on part focus is what makes `o` work there. Cycling into the terminal would open a hidden panel; `ctrl+b shift+o` does that on purpose |
 | Chat keys under `ctrl+b` | Scoped to `inChat`; `a` and `c` do something else outside chat | One leader everywhere instead of the default `ctrl+.` / `ctrl+alt+.` pickers |
 | `ctrl+b shift+p` | Prefills `/plan ` and replaces any draft in the input | The Plan mode chip has no working command yet ([microsoft/vscode#339472](https://github.com/microsoft/vscode/issues/339472)) |
 | `ctrl+b z` in the secondary side bar | Maximizes the side bar instead of zen mode | tmux zoom for the chat pane |

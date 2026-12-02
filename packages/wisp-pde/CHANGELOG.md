@@ -9,6 +9,9 @@
 - `ctrl+b o` toggles between the editor and chat; from the terminal or side bar it still focuses the editor.
 - `ctrl+arrow` no longer steals word jumps in the chat input.
 - `ctrl+[` closing find, suggest, hints and peek moved to Wisp, which owns the editor.
+- `ctrl+b` arrows move focus across every part (editor groups, side bar, panel, chat), not just editor groups.
+- `ctrl+b o` routes on part focus, so it reaches chat from webview tabs such as extension pages. `ctrl+b ;` (tmux last pane) does the same.
+- Removed bare `ctrl+arrow` focus keys; VS Code's word jumps work everywhere again. Use `ctrl+b` arrows.
 
 ## 0.0.1
 
