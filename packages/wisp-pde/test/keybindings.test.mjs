@@ -71,6 +71,27 @@ test('commands are plain IDs, never removals', () => {
   }
 });
 
+// A leader chord may route by context (e.g. chat vs editor), but the variants must never both
+// match: one needs a term the other negates.
+test('leader chords bound more than once have disjoint when clauses', () => {
+  const byKey = new Map();
+  for (const b of bindings) {
+    const key = normalizeKey(b.key);
+    if (!key.includes(' ')) continue;
+    byKey.set(key, [...(byKey.get(key) ?? []), b]);
+  }
+  for (const [key, list] of byKey) {
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = whenTerms(list[i].when);
+        const b = whenTerms(list[j].when);
+        const disjoint = a.some((t) => (t.startsWith('!') ? b.includes(t.slice(1)) : b.includes(`!${t}`)));
+        assert.ok(disjoint, `${key}: ${list[i].command} and ${list[j].command} can both match`);
+      }
+    }
+  }
+});
+
 test('no binding shadows wisp-vscode unless guarded or allowlisted', () => {
   const wispByKey = new Map();
   for (const b of wispBindings) {

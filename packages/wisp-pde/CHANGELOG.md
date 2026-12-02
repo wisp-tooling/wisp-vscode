@@ -3,6 +3,8 @@
 ## Unreleased
 
 - `ctrl+b shift+o` focuses the terminal, pairing with `ctrl+b o` for the editor. Replaces `ctrl+b enter` (toggle terminal); `ctrl+b p` still hides the panel.
+- Chat keys: `ctrl+b a` focuses chat. In chat, `ctrl+b a` / `shift+a` pick / cycle the agent, `ctrl+b m` / `shift+m` pick / cycle the model, `ctrl+b c` starts a new chat and `ctrl+b shift+p` prefills `/plan `.
+- `ctrl+b shift+b` toggles the secondary side bar. `ctrl+b z` maximizes it when it has focus; zen mode elsewhere.
 
 ## 0.0.1
 

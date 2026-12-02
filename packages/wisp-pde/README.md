@@ -26,17 +26,29 @@ Leader: `ctrl+b`, then the key.
 | `shift+h` / `shift+l` | Previous / next editor | previous / next window |
 | `%` or `'` | Split right | `%` |
 | `"` | Split down | `"` |
-| `c` | New untitled file | new-window |
+| `c` | New untitled file (new chat when in chat) | new-window |
 | `x` | Close editor | kill-pane |
 | `&` | Kill terminal | kill-window |
 | `ctrl+arrow` | Resize group | resize-pane |
-| `z` | Toggle zen mode | zoom |
+| `z` | Toggle zen mode (maximize the secondary side bar when it has focus) | zoom |
 | `shift+z` | Toggle centred layout | |
 | `1`–`8`, `9` | Focus group N, last group | select-window |
 | `b` / `e` / `p` | Toggle sidebar / explorer / toggle panel | |
+| `shift+b` | Toggle secondary side bar (chat) | |
+| `a` | Focus chat | |
 | `t` | New terminal | |
 | `o` / `shift+o` | Focus editor / focus terminal (opens the panel if hidden) | |
 | `,` / `.` / `/` | Command palette / quick open / find in files | |
+
+In chat, lowercase opens a picker and `shift` cycles or varies:
+
+| Key | Action |
+| --- | --- |
+| `a` / `shift+a` | Agent picker / next agent |
+| `m` / `shift+m` | Model picker / next model |
+| `c` | New chat |
+| `shift+p` | Start a `/plan ` prompt |
+| `z` | Maximize the secondary side bar when chat lives there (zoom) |
 
 Without the leader:
 
@@ -63,6 +75,9 @@ Conflicts are resolved preferring tmux, then Helix, then VS Code defaults.
 | `ctrl+,` / `ctrl+.` indent | Not bound | Use Wisp `<` / `>`; `ctrl+,` stays Settings |
 | `ctrl+b shift+h` / `shift+l` | Shifted, not capital letters | VS Code keys ignore case, so capitals clash with `h` / `l` |
 | `ctrl+b shift+o` for the terminal | Replaces `ctrl+b enter` toggle | Pairs with `ctrl+b o` (editor); `ctrl+b p` hides the panel |
+| Chat keys under `ctrl+b` | Scoped to `inChat`; `a` and `c` do something else outside chat | One leader everywhere instead of the default `ctrl+.` / `ctrl+alt+.` pickers |
+| `ctrl+b shift+p` | Prefills `/plan ` and replaces any draft in the input | The Plan mode chip has no working command yet ([microsoft/vscode#339472](https://github.com/microsoft/vscode/issues/339472)) |
+| `ctrl+b z` in the secondary side bar | Maximizes the side bar instead of zen mode | tmux zoom for the chat pane |
 
 ## Settings an extension cannot set
 
