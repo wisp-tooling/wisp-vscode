@@ -4,6 +4,7 @@ All notable changes to this extension will be documented here.
 
 ## Unreleased
 
+- New icon, replacing the draft.
 - `space k` shows hover and `space h` selects references to the symbol, matching Helix. `space h` previously showed hover.
 - `:qa`, `:qa!` and `:wqa` close all editors instead of quitting VS Code, so chat and the terminal stay open. `:qa!` discards unsaved changes first.
 - `ctrl+[` closes find, suggest, parameter hints and peek like Escape. Moved here from Wisp PDE: `ctrl+[` is Escape to a terminal, so the editor's owner handles it.

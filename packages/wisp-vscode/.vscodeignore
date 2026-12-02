@@ -23,7 +23,7 @@ pnpm-debug.log*
 !README.md
 !CHANGELOG.md
 !LICENSE
-!images/wisp-draft-icon.png
+!images/final-wisp-icon.png
 
 dist/test
 dist/test/**

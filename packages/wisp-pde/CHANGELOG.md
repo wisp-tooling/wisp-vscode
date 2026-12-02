@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the Wisp icon. The Marketplace showed a default icon before.
 - `ctrl+b shift+o` toggles the terminal, pairing with `ctrl+b o` for the editor. Replaces `ctrl+b enter` (toggle terminal).
 - Chat keys: `ctrl+b a` focuses chat. In chat, `ctrl+b a` / `shift+a` pick / cycle the agent, `ctrl+b m` / `shift+m` pick / cycle the model, `ctrl+b c` starts a new chat and `ctrl+b shift+p` prefills `/plan `.
 - `ctrl+b shift+b` toggles the secondary side bar. `ctrl+b z` maximizes it when it has focus; zen mode elsewhere.

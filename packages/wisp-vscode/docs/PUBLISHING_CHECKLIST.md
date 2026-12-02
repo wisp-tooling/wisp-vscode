@@ -12,7 +12,7 @@ This project is intended to be publishable as a public, dependency-light VS Code
 - [x] Choose final extension display name: `Wisp: Helix Emulator`.
 - [x] Choose final extension identifier/package name: `wisp-vscode`.
 - [x] Choose license: MIT.
-- [x] Decide icon/branding: `images/wisp-draft-icon.png`.
+- [x] Decide icon/branding: `images/final-wisp-icon.png`.
 
 ## Repository readiness
 
