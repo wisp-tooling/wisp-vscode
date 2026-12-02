@@ -15,6 +15,27 @@ Install **Wisp PDE** from the Marketplace. VS Code installs the bundled extensio
 
 Everything here is a *default*. Your own `settings.json` and `keybindings.json` still win.
 
+## Boundary with Wisp
+
+Wisp PDE is tmux plus emacs for the workbench. [Wisp](https://marketplace.visualstudio.com/items?itemName=WispTooling.wisp-vscode) is Helix inside one editor pane.
+
+- **Wisp** owns everything inside a text editor: modes, motions, `space` mode, `:` commands, and editor overlays. It never changes the layout or closes the window.
+- **Wisp PDE** owns the `ctrl+b` leader, the layout, the parts (side bar, panel, chat), settings and theme. It routes on part focus (`inChat`, `sideBarFocus`, `panelFocus`, `auxiliaryBarFocus`, `terminalFocus`), never on `editorFocus`, which is false on webview tabs.
+- **Two leaders.** `space` is Helix's, scoped to the editor. `ctrl+b` is the leader everywhere, like Doom's `SPC`; `space` can't be global because the terminal and chat take raw text. Overlap such as `space f` and `ctrl+b f` is deliberate: the same tool from any pane.
+- **No leaderless keys** except `ctrl+[`, `ctrl+escape`, `alt+left` / `alt+right` and `ctrl+shift+enter`.
+- **`ctrl+[` is Escape.** A terminal sends the same byte for both, so whoever owns an Escape binding owns its `ctrl+[` twin: Wisp in the editor, Wisp PDE for quick open, the panel and notifications. The terminal gets Escape untouched.
+
+A test in `test/keybindings.test.mjs` enforces the leader and focus rules.
+
+## Navigation
+
+Move by direction, jump by name, `o` goes back, and keys act on whatever has focus.
+
+- **Direction:** `ctrl+b` arrows cross editor groups, the side bar, the panel and chat.
+- **Name:** `e` explorer, `a` chat, `shift+o` terminal, `ctrl+escape` editor.
+- **Back:** `o` or `;` goes from the editor to chat, and from anywhere else to the editor.
+- **Focus-scoped:** `c`, `x`, `z` and `s` act on the focused part, so `ctrl+b x` closes chat in chat and kills the terminal in the terminal.
+
 ## Keys
 
 Leader: `ctrl+b`, then the key.

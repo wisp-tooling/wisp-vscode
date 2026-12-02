@@ -102,3 +102,25 @@ test('no binding shadows wisp-vscode unless guarded', () => {
     assert.ok(guarded, `${id} shadows wisp-vscode; add ${need}`);
   }
 });
+
+// Boundary contract: wisp-pde is tmux + emacs for the workbench; wisp-vscode is Helix inside one
+// editor. The PDE reaches for keys through its leader and routes on part focus, never editor focus.
+const LEADER = 'ctrl+b ';
+const LEADERLESS = ['ctrl+[', 'ctrl+escape', 'alt+left', 'alt+right', 'ctrl+shift+enter'];
+const EDITOR_FOCUS_KEYS = ['editorFocus', 'editorTextFocus'];
+
+test('every binding sits under the ctrl+b leader, except the leaderless allow-list', () => {
+  for (const { key, command } of bindings) {
+    const k = normalizeKey(key);
+    assert.ok(k.startsWith(LEADER) || LEADERLESS.includes(k), `${key} ${command}: add the ctrl+b leader`);
+  }
+});
+
+test('no binding requires editor focus', () => {
+  for (const { key, command, when } of bindings) {
+    for (const term of whenTerms(when)) {
+      const bare = term.replace(/[()\s]/g, '');
+      assert.ok(!EDITOR_FOCUS_KEYS.includes(bare), `${key} ${command}: route on part focus, not ${bare}`);
+    }
+  }
+});

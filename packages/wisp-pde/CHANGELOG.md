@@ -19,6 +19,7 @@
   - `ctrl+b z` also maximizes the panel when it has focus.
   - `ctrl+b :` command palette and `ctrl+b f` quick open replace `,` and `.`.
   - New: `ctrl+b w` open editors, `ctrl+b s` recent folders (outside chat), `ctrl+b ?` keyboard shortcuts, `ctrl+b d` close window, `ctrl+b ctrl+b` in the terminal sends `ctrl+b` to the shell.
+- README documents the boundary with Wisp and the navigation model. A test keeps every key under `ctrl+b` (bar a short allow-list) and off `editorFocus`.
 
 ## 0.0.1
 

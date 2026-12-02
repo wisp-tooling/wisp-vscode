@@ -14,6 +14,16 @@ This directory is intended to be copied into a new repository.
 
 > Screenshot/GIF TODO: add a short Marketplace-friendly demo before public release.
 
+## Scope
+
+Wisp is Helix inside one editor pane. [Wisp PDE](https://marketplace.visualstudio.com/items?itemName=WispTooling.wisp-pde) is the tmux around it.
+
+- Wisp owns everything inside a text editor: modes, motions, `space` mode, `:` commands, and editor overlays (find, suggest, parameter hints, peek).
+- Wisp binds on editor focus and `wisp.mode`. It never changes the layout or closes the window; `:qa` closes editors only.
+- `space` is the Helix leader: editor-scoped, normal mode only, with Helix's meaning for Helix's keys. Extras are allowed only where Helix has no `space` binding.
+- `ctrl+[` is Escape. Wisp owns both inside the editor.
+- Moving between panes, the side bar, the panel and chat belongs to the workbench leader (`ctrl+b` in Wisp PDE).
+
 ## Goals
 
 - Implement a useful Helix/Wisp motion emulator for VS Code.
