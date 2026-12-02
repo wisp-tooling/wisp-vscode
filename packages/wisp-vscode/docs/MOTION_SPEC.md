@@ -225,7 +225,8 @@ Delegate to VS Code commands:
 - `g r`: references
 - `space r`: rename
 - `space a`: code actions
-- `space h`: hover
+- `space k`: hover
+- `space h`: select references to the symbol under the cursor
 
 ## Counts
 

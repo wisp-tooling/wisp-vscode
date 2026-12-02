@@ -38,6 +38,7 @@ export type DelegateCommand =
   | 'lsp.rename'
   | 'lsp.codeActions'
   | 'lsp.hover'
+  | 'lsp.selectReferences'
   | 'symbol.document'
   | 'diagnostic.picker'
   | 'file.save'

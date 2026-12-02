@@ -68,7 +68,8 @@ Priority table for the VS Code extension.
 | `space c` | comment.toggle | Delegate | P0 | `editor.action.commentLine`. |
 | `space r` | lsp.rename | Delegate | P1 | `editor.action.rename`. |
 | `space a` | lsp.codeActions | Delegate | P1 | `editor.action.quickFix`. |
-| `space h` | lsp.hover | Delegate | P1 | `editor.action.showHover`. |
+| `space k` | lsp.hover | Delegate | P1 | `editor.action.showHover`. |
+| `space h` | lsp.selectReferences | Delegate | P1 | `editor.action.changeAll`; selects every occurrence of the symbol under the cursor. |
 | `space s` | symbol.document | Delegate | P1 | `workbench.action.gotoSymbol`. |
 | `space d` | diagnostic.picker | Adapter/API | P1 | Current document diagnostic QuickPick. |
 | `:` `w` / `w!` / `write` | file.save | Delegate | P1 | Helix-style write/save current file. Force is equivalent for now. |

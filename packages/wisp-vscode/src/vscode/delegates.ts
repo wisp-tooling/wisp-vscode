@@ -22,6 +22,7 @@ export const delegateCommands: Record<DelegateCommand, string> = {
   'lsp.rename': 'editor.action.rename',
   'lsp.codeActions': 'editor.action.quickFix',
   'lsp.hover': 'editor.action.showHover',
+  'lsp.selectReferences': 'editor.action.changeAll',
   'symbol.document': 'workbench.action.gotoSymbol',
   'diagnostic.picker': 'workbench.actions.view.problems',
   'file.save': 'workbench.action.files.save',
