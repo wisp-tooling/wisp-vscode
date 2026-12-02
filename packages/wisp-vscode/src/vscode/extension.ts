@@ -108,9 +108,13 @@ async function handleKey(key: string): Promise<void> {
       await vscode.commands.executeCommand(result.command === 'file.saveAndForceClose' ? delegateCommands['file.forceClose'] : delegateCommands['file.close'])
       return
     }
-    if (result.command === 'workbench.saveAllAndQuit') {
+    if (result.command === 'file.forceCloseAll') {
+      await forceCloseAllEditors()
+      return
+    }
+    if (result.command === 'file.saveAllAndCloseAll') {
       await vscode.commands.executeCommand(delegateCommands['file.saveAll'])
-      await vscode.commands.executeCommand(delegateCommands['workbench.quit'])
+      await vscode.commands.executeCommand(delegateCommands['file.closeAll'])
       return
     }
     if (result.command === 'search.selectInSelections') {
@@ -119,6 +123,18 @@ async function handleKey(key: string): Promise<void> {
     }
     await vscode.commands.executeCommand(delegateCommands[result.command])
   }
+}
+
+// VS Code has no revert-all command: revert and close the active editor until none remain or one
+// refuses to close, then close the rest normally (which still prompts for anything unsaved).
+async function forceCloseAllEditors(): Promise<void> {
+  const openTabs = (): number => vscode.window.tabGroups.all.reduce((count, group) => count + group.tabs.length, 0)
+  for (let remaining = openTabs(); remaining > 0; remaining--) {
+    const before = openTabs()
+    await vscode.commands.executeCommand(delegateCommands['file.forceCloseAll'])
+    if (openTabs() >= before) break
+  }
+  await vscode.commands.executeCommand(delegateCommands['file.closeAll'])
 }
 
 function editorToState(editor: vscode.TextEditor): EditorState {

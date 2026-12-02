@@ -9,7 +9,7 @@ This directory is intended to be copied into a new repository.
 - Helix/Wisp-style normal, insert, and select modes.
 - Word, WORD, line, file, goto, search, surround, match, diagnostic, and visible word jump motions.
 - Shared search state for `/`, `?`, `*`, `s`, `n`, and `N`.
-- Command-mode write/quit combinations such as `:w`, `:wa`, `:q`, `:wq`, and `:wqa!`.
+- Command-mode write/quit combinations such as `:w`, `:wa`, `:q`, `:wq`, and `:wqa!`. Quitting closes editors, never the VS Code window: Wisp is the editor in one pane, not the whole workbench.
 - Native VS Code integration with zero runtime dependencies.
 
 > Screenshot/GIF TODO: add a short Marketplace-friendly demo before public release.

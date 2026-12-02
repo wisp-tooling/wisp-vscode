@@ -75,10 +75,11 @@ Priority table for the VS Code extension.
 | `:` `wa` / `wa!` / `write-all` | file.saveAll | Delegate | P2 | Helix-style write all/save all files. Force is equivalent for now. |
 | `:` `q` / `quit` | file.close | Delegate | P1 | Helix-style quit/close active editor. |
 | `:` `q!` | file.forceClose | Delegate | P1 | Revert and close active editor. |
-| `:` `qa` / `qa!` / `quit-all` | workbench.quit | Delegate | P2 | Helix-style quit all approximation. |
+| `:` `qa` / `quit-all` | file.closeAll | Delegate | P2 | Close all editors; the window, chat and terminal stay (Helix quits itself, not tmux). |
+| `:` `qa!` | file.forceCloseAll | Adapter | P2 | Revert and close the active editor until none remain (VS Code has no revert-all). |
 | `:` `wq` / `write-quit` | file.saveAndClose | Adapter | P1 | Helix-style write then quit. |
 | `:` `wq!` | file.saveAndForceClose | Adapter | P1 | Save then force close active editor. |
-| `:` `wqa` / `wqa!` | workbench.saveAllAndQuit | Adapter | P2 | Write all, then quit VS Code/window approximation. |
+| `:` `wqa` / `wqa!` | file.saveAllAndCloseAll | Adapter | P2 | Save all, then close all editors. |
 | `] d` | diagnostic.next | Delegate | P1 | VS Code marker nav. |
 | `[ d` | diagnostic.prev | Delegate | P1 | VS Code marker nav. |
 | `] D` | diagnostic.last | Delegate/API | P1 | Uses VS Code diagnostics API. |
