@@ -18,6 +18,7 @@ Each folder under `packages/` is a separate Marketplace extension under publishe
 - **Gate:** each package job re-runs `npm test` and, where present, `typecheck`, `compile` and the production audit before publishing.
 - **README links:** publishing passes `--baseContentUrl`/`--baseImagesUrl` for `packages/<package>`, so relative links in a package README resolve on the Marketplace.
 - **vsce version:** the publish step pins `@vscode/vsce@4.1.1`, because `--oidc` needs 4.1.0 or later and the wisp-vscode lockfile is still on 3.9.1.
+- **Dependency updates:** `.github/dependabot.yml` opens grouped monthly PRs for wisp-vscode npm dev dependencies and for GitHub Actions. Merging an npm PR changes `packages/wisp-vscode`, so it publishes a wisp-vscode pre-release. `@types/vscode` is ignored (it must match `engines.vscode`) and so are `@types/node` majors. The pinned `@vscode/vsce@4.1.1` in `publish.yml` is not updated by Dependabot. Dependabot alerts and security updates are enabled in the repo settings, not by this file.
 
 To release a package as stable:
 1. Set its `package.json` version (even minor, e.g. `0.2.0`) and update its `CHANGELOG.md`.
