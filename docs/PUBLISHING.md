@@ -84,25 +84,19 @@ Each release from `0.0.2` onwards follows this pattern:
 
 ## Known gaps
 
-- **Tags are not on GitHub.** `v0.0.2`–`v0.0.5` exist only locally. To push them:
-  ```sh
-  git push origin --tags
-  ```
+- **No version tags exist.** The local `v0.0.2`–`v0.0.5` tags were never pushed and are gone. Stable releases are now tagged `<package>-v<version>` (see above).
 - No GitHub releases have been created, and no `.vsix` artifacts are attached anywhere.
-- `CHANGELOG.md` still says "has not published a public release yet" and has only an `Unreleased` section.
-- `PUBLISHING_CHECKLIST.md` is out of date:
-  - It still lists the publisher ID as `wisp-tooling`.
-  - Several items are already done (packaging tool added, `.vsix` built, published) but are not ticked.
 - `private: true` is still set in `package.json`. This does not block `vsce`.
-- Validation for `0.0.1`–`0.0.5` and the manual smoke pass (`ADAPTER_SMOKE_CHECKLIST.md`) are not recorded per release.
-- The published `.vsix` for `0.0.1`–`0.0.5` was built locally, not taken from CI. Fixed by `publish.yml` (see above).
+- Validation for `0.0.1`–`0.0.5` and the manual smoke pass (`ADAPTER_SMOKE_CHECKLIST.md`) are not recorded per release. CI now gates every publish.
 
-## Login / credentials
+## Login / credentials (historical)
 
-`vsce` uses a Marketplace Personal Access Token (Azure DevOps, Marketplace › Manage scope). It was stored locally with:
+Not needed any more: publishing uses Trusted Publishing (see above), and Azure DevOps global PATs were retired on 2026-12-01.
+
+`vsce` used a Marketplace Personal Access Token (Azure DevOps, Marketplace › Manage scope). It was stored locally with:
 
 ```sh
 npx vsce login WispTooling
 ```
 
-Never commit the token.
+Never commit a token.

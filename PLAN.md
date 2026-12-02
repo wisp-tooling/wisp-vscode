@@ -204,11 +204,11 @@ Goal: define a pure core boundary for delegated commands, then build the minimal
 
 ### VS Code extension shell
 
-- Add VS Code extension entrypoint under `src/vscode/`.
-- Add `package.json` extension contributions and keybindings.
-- Add activation events and commands.
-- Add mode status bar.
-- Add prefix status display.
+- [x] Add VS Code extension entrypoint under `src/vscode/`.
+- [x] Add `package.json` extension contributions and keybindings.
+- [x] Add activation events and commands.
+- [x] Add mode status bar.
+- [x] Add prefix status display.
 
 ### Picker/UI
 
@@ -219,28 +219,26 @@ Goal: define a pure core boundary for delegated commands, then build the minimal
 
 ### VS Code adapter
 
-- Map VS Code document text/selections to `EditorState`.
-- Dispatch core keys from VS Code commands.
-- Apply MVP full-document replacement on text edits.
-- Restore VS Code selections from core selections.
-- Set VS Code context keys for mode-specific keybindings.
+- [x] Map VS Code document text/selections to `EditorState`.
+- [x] Dispatch core keys from VS Code commands.
+- [x] Apply MVP full-document replacement on text edits.
+- [x] Restore VS Code selections from core selections.
+- [x] Set VS Code context keys for mode-specific keybindings.
 
 ### VS Code delegation
 
-- Delegate undo/redo.
-- Delegate definition/references.
-- Delegate diagnostics navigation.
-- Delegate comment toggle.
-- Delegate rename, code actions, hover.
-- Delegate quick open and command palette.
+- [x] Delegate undo/redo.
+- [x] Delegate definition/references.
+- [x] Delegate diagnostics navigation.
+- [x] Delegate comment toggle.
+- [x] Delegate rename, code actions, hover.
+- [x] Delegate quick open and command palette.
 
 ### Publishing/readiness
 
 - Add Marketplace demo screenshot/GIF to README.
 - Add configurable Opinionated Wisp Mode vs standard Helix mode toggle/docs.
-- Add `@vscode/vsce` only after explicit dependency approval.
-- Package and test local `.vsix` before publishing.
-- Authenticate locally with `npx vsce login wisp-tooling` using an Azure DevOps PAT with Marketplace Publish scope.
+- Packaging and publishing run in CI via Trusted Publishing; see `docs/PUBLISHING.md`.
 
 ### Performance/security/auditability
 

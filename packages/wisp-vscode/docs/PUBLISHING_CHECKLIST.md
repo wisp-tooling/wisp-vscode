@@ -7,8 +7,8 @@ This project is intended to be publishable as a public, dependency-light VS Code
 - [x] Choose GitHub organization: `wisp-tooling`.
 - [x] Create/confirm the `wisp-tooling` organization before any remote push.
 - [x] Choose repository name: `wisp-vscode`.
-- [x] Choose VS Code Marketplace publisher ID: `wisp-tooling`.
-- [x] Record publisher display name: `Wisp Tooling`.
+- [x] Choose VS Code Marketplace publisher ID: `WispTooling` (differs from the GitHub org name).
+- [x] Record publisher display name: `Wisp-Tooling`.
 - [x] Choose final extension display name: `Wisp: Helix Emulator`.
 - [x] Choose final extension identifier/package name: `wisp-vscode`.
 - [x] Choose license: MIT.
@@ -16,8 +16,8 @@ This project is intended to be publishable as a public, dependency-light VS Code
 
 ## Repository readiness
 
-- [ ] Create public GitHub repository under `wisp-tooling` after organization setup.
-- [ ] Do not push anything to the internet until explicitly approved.
+- [x] Create public GitHub repository under `wisp-tooling` after organization setup.
+- [x] Do not push anything to the internet until explicitly approved.
 - [x] Add `LICENSE` after license decision.
 - [x] Add `CHANGELOG.md` with unreleased release notes placeholder.
 - [x] Add `SECURITY.md` with temporary vulnerability reporting guidance.
@@ -35,9 +35,9 @@ This project is intended to be publishable as a public, dependency-light VS Code
 
 ## Packaging
 
-- [ ] Add packaging tool only after approval under the dependency policy, likely `@vscode/vsce` as a dev dependency.
+- [x] Add packaging tool only after approval under the dependency policy, likely `@vscode/vsce` as a dev dependency.
 - [x] Add `.vscodeignore` package exclusions for source/tests/docs/local files while keeping `dist/**`, package metadata, changelog, license, security policy, and icon.
-- [ ] Build a local `.vsix`.
+- [x] Build a local `.vsix`.
 - [ ] Install the `.vsix` into a clean VS Code profile.
 - [ ] Run `docs/ADAPTER_SMOKE_CHECKLIST.md` against the packaged extension.
 
@@ -62,9 +62,8 @@ Release candidate must have:
 
 ## Marketplace publishing
 
-- [x] Create or confirm Marketplace publisher: `wisp-tooling` (`Wisp Tooling`).
-- [ ] Generate an Azure DevOps Personal Access Token locally with Marketplace Publish scope; do not commit secrets.
-- [ ] Run `npx vsce login wisp-tooling` and paste the PAT when prompted.
-- [ ] Publish pre-release or initial stable release with `npx vsce publish`.
-- [ ] Tag the matching Git commit.
+- [x] Create or confirm Marketplace publisher: `WispTooling` (`Wisp-Tooling`).
+- [x] Publish via CI with Marketplace Trusted Publishing (no PAT); see `docs/PUBLISHING.md` at the repo root.
+- [x] Publish pre-release or initial stable release.
+- [ ] Tag the matching Git commit (`wisp-vscode-v<version>` for stable).
 - [ ] Create GitHub release with `.vsix` artifact if desired.

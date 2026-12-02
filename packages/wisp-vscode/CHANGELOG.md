@@ -2,8 +2,6 @@
 
 All notable changes to this extension will be documented here.
 
-This project has not published a public release yet.
-
 ## Unreleased
 
 - Fixed Escape and `ctrl+[` overriding VS Code's close for suggest, parameter hints, find and peek. The first press closes the widget; the next enters normal mode.
