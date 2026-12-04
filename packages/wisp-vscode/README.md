@@ -77,6 +77,7 @@ The pure TypeScript core currently includes:
 - `,` keep primary selection and `;` collapse selections
 - Helix selection and case keys: `~`, `` ` ``, `` alt-` ``, `C`/`alt-C`, `X`/`alt-x`, `alt-s`, `_`, `alt-;`, `alt-:`, `alt-,`, `(`/`)`, `alt-minus`, `]`/`[` `space`
 - `ctrl-a` / `ctrl-x` increment/decrement of integers and dates/times, ported from Helix
+- `S` / `K` / `alt-K` split, keep and remove selections by regex; `&` align selections
 - `d` delete and `c` change edits, plus `alt-d` / `alt-c` without yanking
 - match/surround foundation: `mm`, `ms<char>`, `mi<char>`, `ma<char>`, `md<char>`, `mr<from><to>`
 - textobjects for `miw`/`maw`, `miW`/`maW`, and `mip`/`maP`

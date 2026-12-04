@@ -3,6 +3,7 @@ import { dispatch } from '../core/commands.js'
 import { changedSpan } from '../core/diff.js'
 import { gotoLine, moveVertical, windowLine } from '../core/motions.js'
 import { prefixHints } from '../core/prefixes.js'
+import { alignSelections, helixRegex, keepOrRemoveMatches, splitOnMatches } from '../core/transforms.js'
 import type { EditorState, Mode, Selection } from '../core/types.js'
 import { delegateCommands } from './delegates.js'
 import { cancelJump, handleJumpInput, jumpActive, startJump } from './jumpController.js'
@@ -125,6 +126,14 @@ async function handleKey(key: string): Promise<void> {
     }
     if (result.command === 'search.selectInSelections') {
       await selectMatchesInSelections(editor)
+      return
+    }
+    if (result.command === 'selection.split' || result.command === 'selection.keep' || result.command === 'selection.remove') {
+      await reshapeByRegex(editor, result.command === 'selection.split' ? 'split' : result.command === 'selection.keep' ? 'keep' : 'remove')
+      return
+    }
+    if (result.command === 'selection.align') {
+      await alignInEditor(editor, result.state)
       return
     }
     if (result.command === 'page.halfUp' || result.command === 'page.halfDown') {
@@ -537,6 +546,38 @@ async function selectMatchesInSelections(editor: vscode.TextEditor): Promise<voi
 }
 
 type Matcher = { kind: 'literal'; value: string } | { kind: 'regex'; value: RegExp }
+
+// Helix split_selection / keep_selections / remove_selections (S / K / alt-K). Like Helix, the
+// input is a regex and is remembered for n / N.
+async function reshapeByRegex(editor: vscode.TextEditor, action: 'split' | 'keep' | 'remove'): Promise<void> {
+  const input = await vscode.window.showInputBox({
+    prompt: `${action}:`,
+    placeHolder: 'regex',
+    validateInput: (value) => (value === '' || helixRegex(value) ? undefined : 'Invalid regex'),
+  })
+  const regex = input ? helixRegex(input) : undefined
+  if (!input || !regex) return
+  lastSearchQuery = `/${input}/`
+  const state = editorToState(editor)
+  const next = action === 'split' ? splitOnMatches(state, regex) : keepOrRemoveMatches(state, regex, action === 'remove')
+  if (!next) {
+    void vscode.window.setStatusBarMessage('no selections remaining', 1500)
+    return
+  }
+  await applyState(editor, state, next)
+}
+
+// Helix align_selections (&), with VS Code's tab size for tab stops.
+async function alignInEditor(editor: vscode.TextEditor, state: EditorState): Promise<void> {
+  const tabSize = typeof editor.options.tabSize === 'number' ? editor.options.tabSize : 4
+  const next = alignSelections(state, tabSize)
+  if (!next) {
+    void vscode.window.setStatusBarMessage('align cannot work with multi line selections', 1500)
+    return
+  }
+  await applyState(editor, state, next)
+  await setMode(next.mode, undefined)
+}
 
 function createMatcher(query: string): Matcher {
   if (query.length > 2 && query.startsWith('/') && query.endsWith('/')) {

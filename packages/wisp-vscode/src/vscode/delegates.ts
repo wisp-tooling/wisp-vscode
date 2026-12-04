@@ -1,7 +1,14 @@
 import type { DelegateCommand } from '../core/types.js'
 
 // Handled entirely by the adapter with no single VS Code command behind them.
-export type AdapterCommand = 'window.top' | 'window.center' | 'window.bottom'
+export type AdapterCommand =
+  | 'window.top'
+  | 'window.center'
+  | 'window.bottom'
+  | 'selection.split'
+  | 'selection.keep'
+  | 'selection.remove'
+  | 'selection.align'
 
 export const delegateCommands: Record<Exclude<DelegateCommand, AdapterCommand>, string> = {
   undo: 'undo',

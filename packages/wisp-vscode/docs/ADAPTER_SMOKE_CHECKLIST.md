@@ -42,6 +42,9 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `_` trims whitespace; `alt-;` flips, `alt-:` makes selections forward; `alt-,` drops the primary; `(` / `)` cycle the primary; `alt-minus` merges.
 - [ ] `] space` / `[ space` (type a space in the popup) add a blank line below/above without moving the cursor.
 - [ ] `alt-s`, `alt-x`, `alt-c`, `alt-d` aren't swallowed by the menu bar (`window.enableMenuBarMnemonics`).
+- [ ] `%` then `S` with `, ` splits on commas; `K` with `foo` keeps only selections containing `foo` (any case); `alt-K` with `Foo` drops ones containing `Foo` (case-sensitive); an invalid regex shows an error in the prompt; `n` then repeats the regex.
+- [ ] `K` / `alt-K` that would drop every selection keeps them and shows "no selections remaining".
+- [ ] `&` with cursors on `a = 1` / `long = 2` (on the `=`) pads so the `=` signs line up; with a multi-line selection it shows "align cannot work with multi line selections".
 - [ ] `ctrl-a` / `ctrl-x` on the `5` of `15` give `16` / `14`; `miw` then `10 ctrl-a` on `15` gives `25`; on a selected `2021-03-01`, `ctrl-x` gives `2021-02-28`. In insert mode they still select all / cut.
 
 ## Match/surround

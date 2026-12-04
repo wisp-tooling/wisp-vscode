@@ -69,6 +69,13 @@ describe('extension keybindings', () => {
     expect(has('ctrl+x', 'ctrl-x')).toBe(true)
   })
 
+  test('captures helix regex selection keys', () => {
+    expect(has('shift+s', 'S')).toBe(true)
+    expect(has('shift+k', 'K')).toBe(true)
+    expect(has('alt+shift+k', 'alt-K')).toBe(true)
+    expect(has('shift+7', '&')).toBe(true)
+  })
+
   test('captures search keys', () => {
     expect(has('/', '/')).toBe(true)
     expect(has('shift+/', '?')).toBe(true)

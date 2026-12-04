@@ -12,7 +12,8 @@ All notable changes to this extension will be documented here.
 - Helix selection and case keys: `~` switch case, `` ` ``/`` alt-` `` lower/upper case, `alt-d`/`alt-c` delete/change without yanking, `C`/`alt-C` copy selection to next/previous line, `X`/`alt-x` extend/shrink to line bounds, `alt-s` split on newlines, `_` trim, `alt-;` flip, `alt-:` make forward, `alt-,` remove primary, `(`/`)` rotate primary, `alt-minus` merge, `] space`/`[ space` add blank line below/above.
 - Overlapping cursors that start at the same place merge into one, like Helix.
 - `ctrl-a`/`ctrl-x` increment/decrement integers (binary, octal, hex, `_` separators) and dates/times in each selection by the count, like Helix. In normal and select mode they replace VS Code select all (use `%`) and cut.
-- `.` and `S` no longer type text in normal and select mode; they do nothing until their Helix commands land.
+- `S` split, `K` keep and `alt-K` remove selections by regex (smart-case, remembered for `n`/`N`), and `&` align selections, like Helix.
+- `.` no longer types text in normal and select mode; it does nothing until its Helix command lands.
 - `ctrl-u`/`ctrl-d` move half a page, scrolling the view with every cursor, like Helix. They moved a full page.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.
 - `<n>G` and `<n>gg` go to line n, like Helix. Plain `G` still goes to the last line (Helix's `G` needs a count).

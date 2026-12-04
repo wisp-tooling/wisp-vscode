@@ -566,6 +566,24 @@
         "when": "editorTextFocus && wisp.mode != insert"
       },
       {
+        "key": "shift+k",
+        "command": "wisp-vscode.key",
+        "args": "K",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+shift+k",
+        "command": "wisp-vscode.key",
+        "args": "alt-K",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+7",
+        "command": "wisp-vscode.key",
+        "args": "&",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
         "key": "shift+c",
         "command": "wisp-vscode.key",
         "args": "C",

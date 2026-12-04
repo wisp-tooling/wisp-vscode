@@ -104,6 +104,10 @@ const cases: Array<{ keys: string[]; command: DelegateCommand }> = [
   { keys: ['space', 'w', 'J'], command: 'group.moveDown' },
   { keys: ['space', 'w', 'K'], command: 'group.moveUp' },
   { keys: ['space', 'w', 'L'], command: 'group.moveRight' },
+  { keys: ['S'], command: 'selection.split' },
+  { keys: ['K'], command: 'selection.keep' },
+  { keys: ['alt-K'], command: 'selection.remove' },
+  { keys: ['&'], command: 'selection.align' },
 ]
 
 describe('delegate dispatch', () => {

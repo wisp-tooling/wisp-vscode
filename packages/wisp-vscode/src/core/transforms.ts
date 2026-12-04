@@ -277,3 +277,119 @@ export function incrementSelections(state: EditorState, amount: number): EditorS
   text += state.text.slice(last)
   return { ...withSelections({ ...state, text }, selections, state.primary), mode: 'normal' }
 }
+
+// Helix regex_prompt: input is always a regex, multi-line, and smart-case (case-insensitive
+// unless it has an uppercase char). Invalid input gives undefined.
+export function helixRegex(input: string): RegExp | undefined {
+  try {
+    return new RegExp(input, /\p{Uppercase}/u.test(input) ? 'gmu' : 'gimu')
+  } catch {
+    return undefined
+  }
+}
+
+function withFlags(regex: RegExp, global: boolean): RegExp {
+  const flags = regex.flags.replace(/[gy]/g, '')
+  return new RegExp(regex.source, global ? `${flags}g` : flags)
+}
+
+// Helix split_selection (S): split each selection on the regex matches, dropping the matched
+// text. Results are forward and the first becomes primary; cursors are left alone.
+export function splitOnMatches(state: EditorState, regex: RegExp): EditorState {
+  const global = withFlags(regex, true)
+  const selections: Selection[] = []
+  for (const sel of state.selections) {
+    if (isCollapsed(sel)) {
+      selections.push(sel)
+      continue
+    }
+    const from = startOf(sel)
+    const to = endOf(sel)
+    let start = from
+    for (const match of state.text.slice(from, to).matchAll(global)) {
+      const matchStart = from + (match.index ?? 0)
+      selections.push({ anchor: start, head: matchStart })
+      start = matchStart + match[0].length
+    }
+    if (start < to) selections.push({ anchor: start, head: to })
+  }
+  return withSelections(state, selections, 0)
+}
+
+// Helix keep_selections / remove_selections (K / alt-K): keep the selections whose text (a
+// cursor: its char) matches, or doesn't when removing. The first kept becomes primary; nothing
+// kept gives undefined so the caller can report "no selections remaining".
+export function keepOrRemoveMatches(state: EditorState, regex: RegExp, remove: boolean): EditorState | undefined {
+  const test = withFlags(regex, false)
+  const kept = state.selections.filter((sel) => {
+    const start = startOf(sel)
+    const end = isCollapsed(sel) ? Math.min(state.text.length, start + 1) : endOf(sel)
+    return test.test(state.text.slice(start, end)) !== remove
+  })
+  return kept.length === 0 ? undefined : withSelections(state, kept, 0)
+}
+
+// Helix align_selections (&): insert spaces before each selection so the selection heads on each
+// line line up in columns. Tabs expand to tabWidth. Multi-line selections give undefined.
+export function alignSelections(state: EditorState, tabWidth: number): EditorState | undefined {
+  const starts = lineStarts(state.text)
+  const coords = (offset: number) => {
+    const row = lineIndex(starts, offset)
+    let col = 0
+    for (const ch of state.text.slice(starts[row]!, offset)) col = ch === '\t' ? col + tabWidth - (col % tabWidth) : col + 1
+    return { row, col }
+  }
+  const order = state.selections.map((sel, index) => ({ sel, index })).sort((a, b) => startOf(a.sel) - startOf(b.sel))
+
+  const widths: number[] = []
+  const heads: Array<{ row: number; col: number }> = []
+  let previousRow = -1
+  let column = 0
+  let running = 0
+  for (const { sel } of order) {
+    // A cursor is Helix's 1-wide range, whose head is the next char.
+    const head = coords(isCollapsed(sel) ? Math.min(state.text.length, sel.head + 1) : sel.head)
+    if (head.row !== coords(sel.anchor).row) return undefined
+    if (head.row !== previousRow) {
+      column = 0
+      running = 0
+      previousRow = head.row
+    }
+    const width = head.col - running
+    widths[column] = Math.max(widths[column] ?? 0, width)
+    heads.push(head)
+    running += width
+    column++
+  }
+  const positions = widths.map((_, i) => widths.slice(0, i + 1).reduce((sum, width) => sum + width, 0))
+
+  const inserts: Array<{ pos: number; length: number }> = []
+  previousRow = -1
+  order.forEach(({ sel }, i) => {
+    const head = heads[i]!
+    if (head.row !== previousRow) {
+      column = 0
+      running = 0
+      previousRow = head.row
+    }
+    const length = Math.max(0, positions[column]! - head.col - running)
+    inserts.push({ pos: startOf(sel), length })
+    column++
+    running += length
+  })
+
+  let text = ''
+  let last = 0
+  for (const { pos, length } of inserts) {
+    text += state.text.slice(last, pos) + ' '.repeat(length)
+    last = pos
+  }
+  text += state.text.slice(last)
+  // Starts move past text inserted at them; ends only past text inserted before them.
+  const shift = (offset: number, atStart: boolean): number =>
+    offset + inserts.reduce((sum, { pos, length }) => sum + ((atStart ? pos <= offset : pos < offset) ? length : 0), 0)
+  const selections = state.selections.map((sel) =>
+    isCollapsed(sel) ? cursor(shift(sel.head, true)) : directed(shift(startOf(sel), true), shift(endOf(sel), false), isBackward(sel)),
+  )
+  return { ...withSelections({ ...state, text }, selections, state.primary), mode: 'normal' }
+}

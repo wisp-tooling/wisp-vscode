@@ -52,6 +52,9 @@ Priority table for the VS Code extension.
 | `alt-,` | selection.removePrimary | Core | P1 | Drop the primary selection. |
 | `(` / `)` | selection.rotatePrimary | Core | P1 | Make the previous / next selection primary; `<n>` steps n. |
 | `alt-minus` | selection.merge | Core | P1 | Merge all selections into one, first start to last end. |
+| `S` | selection.split | Adapter | P1 | Prompt `split:` for a regex; split each selection on its matches. |
+| `K` / `alt-K` | selection.keep / remove | Adapter | P1 | Prompt `keep:` / `remove:` for a regex; keep / drop selections whose text matches (a cursor: its char). |
+| `&` | selection.align | Adapter | P1 | Pad with spaces so selection heads on each line line up in columns; single-line selections only; exits select mode. |
 | `ctrl-a` / `ctrl-x` | number.increment / decrement | Core | P1 | Add / subtract `<n>` to each selection that is exactly an integer (`0b`/`0o`/`0x`, `_` separators) or a date/time (days, or minutes when it has a time); a cursor uses its char. Replaces VS Code select all / cut in normal and select mode. |
 | `u` | undo | Delegate | P0 | `undo`. |
 | `U` | redo | Delegate | P1 | `redo`. |
@@ -172,6 +175,8 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `C`/`alt-C` measure columns in characters; Helix uses visual columns, so they differ on lines with tabs.
 - `] space`/`[ space` add lines once per line when several selections share it; Helix adds them once per selection.
 - `ctrl-a`/`ctrl-x` have no `#` register form (Helix's `"#` adds 1 more per selection); Wisp has no registers.
+- `S`/`K`/`alt-K` use JavaScript regex syntax (Helix uses Rust's) and only search each selection's text, so `^`/`$` also match at selection edges. The prompt has no live preview or history.
+- `&` counts each character as one column (tabs expand to the tab size); Helix counts wide characters as two.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.
