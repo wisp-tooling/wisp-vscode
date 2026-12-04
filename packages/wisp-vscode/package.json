@@ -686,18 +686,6 @@
         "when": "editorTextFocus && wisp.mode != insert"
       },
       {
-        "key": "alt+up",
-        "command": "wisp-vscode.key",
-        "args": "alt-up",
-        "when": "editorTextFocus && wisp.mode != insert"
-      },
-      {
-        "key": "alt+down",
-        "command": "wisp-vscode.key",
-        "args": "alt-down",
-        "when": "editorTextFocus && wisp.mode != insert"
-      },
-      {
         "key": "ctrl+o",
         "command": "wisp-vscode.key",
         "args": "ctrl-o",

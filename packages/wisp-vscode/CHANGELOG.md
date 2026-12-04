@@ -4,7 +4,7 @@ All notable changes to this extension will be documented here.
 
 ## Unreleased
 
-- Helix keys delegated to VS Code: `>` `<` indent, `=` format, `J` join lines, `alt-o`/`alt-i` (and `alt-up`/`alt-down`) expand/shrink selection, `ctrl-o`/`ctrl-i` jump back/forward, `ctrl-c` toggle comment.
+- Helix keys delegated to VS Code: `>` `<` indent, `=` format, `J` join lines, `alt-o`/`alt-i` expand/shrink selection, `ctrl-o`/`ctrl-i` jump back/forward, `ctrl-c` toggle comment.
 - `g` gains `y` type definition, `i` implementation, `t`/`c`/`b` window top/center/bottom (with scrolloff and count), `a` last accessed file, `n`/`p` next/previous buffer, `.` last modification.
 - `z` gains `z`/`c`/`t`/`b` align view and `j`/`k` scroll; `]g`/`[g` go to next/previous change.
 - `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment.

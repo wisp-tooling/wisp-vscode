@@ -80,8 +80,8 @@ Priority table for the VS Code extension.
 | `<` | edit.unindent | Delegate | P1 | `editor.action.outdentLines`. |
 | `=` | edit.format | Delegate | P1 | `editor.action.formatSelection`. |
 | `J` | edit.joinLines | Delegate | P1 | `editor.action.joinLines`. |
-| `alt-o` / `alt-up` | selection.expand | Delegate | P1 | `editor.action.smartSelect.expand`. |
-| `alt-i` / `alt-down` | selection.shrink | Delegate | P1 | `editor.action.smartSelect.shrink`. |
+| `alt-o` | selection.expand | Delegate | P1 | `editor.action.smartSelect.expand`. |
+| `alt-i` | selection.shrink | Delegate | P1 | `editor.action.smartSelect.shrink`. |
 | `ctrl-o` | jump.back | Delegate | P1 | `workbench.action.navigateBack`. |
 | `ctrl-i` | jump.forward | Delegate | P1 | `workbench.action.navigateForward`. |
 | `ctrl-c` | comment.toggle | Delegate | P1 | `editor.action.commentLine`. Replaces VS Code copy in normal and select mode. |
@@ -184,6 +184,7 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
   - `ctrl-s` (Helix save selection to jumplist): save.
   - `ctrl-w` (Helix window mode): close editor. Use `space w`.
   - `tab` (Helix jump forward): indent and snippets. Use `ctrl-i`.
+  - `alt-up` / `alt-down` (Helix expand/shrink selection): move line up/down. Use `alt-o` / `alt-i`.
 
 ## Prefix popup
 

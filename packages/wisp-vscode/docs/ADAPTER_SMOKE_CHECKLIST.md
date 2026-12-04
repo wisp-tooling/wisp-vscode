@@ -69,7 +69,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `space s` opens document symbols picker.
 - [ ] `space c` toggles comment.
 - [ ] `>` / `<` indent/outdent, `=` formats the selection, `J` joins lines.
-- [ ] `alt-o` / `alt-i` (and `alt-up` / `alt-down`) expand/shrink the selection; `ctrl-o` / `ctrl-i` jump back/forward; `ctrl-c` toggles comment.
+- [ ] `alt-o` / `alt-i` expand/shrink the selection; `alt-up` / `alt-down` still move lines; `ctrl-o` / `ctrl-i` jump back/forward; `ctrl-c` toggles comment.
 - [ ] `gy` / `gi` go to type definition / implementation; `gn` / `gp` cycle editors; `ga` twice returns to the starting file; `g.` goes to the last edit.
 - [ ] `gt` / `gc` / `gb` put the cursor on the top/middle/bottom visible line (respecting `editor.cursorSurroundingLines`); `3gt` lands 2 lines below `gt`; in select mode they extend.
 - [ ] `zz` / `zc`, `zt`, `zb` align the view on the cursor; `zj` / `zk` scroll by a line (`3zj` by three) and keep a single cursor in view.
