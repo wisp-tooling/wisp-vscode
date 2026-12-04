@@ -7,6 +7,8 @@ Priority table for the VS Code extension.
 - Core: implement in pure TS core.
 - Delegate: call VS Code command/API.
 - Later: defer.
+- **Wisp extra**: not a Helix default key; kept on purpose.
+- **Deviation**: behaves differently from Helix; see [Deviations from Helix](#deviations-from-helix).
 
 | Key | Command | Type | Priority | Notes |
 | --- | --- | --- | --- | --- |
@@ -34,12 +36,15 @@ Priority table for the VS Code extension.
 | `E` | move.WORD.end | Core | P1 | Non-whitespace WORD semantics. |
 | `x` | select.line | Core | P0 | Include newline if possible. |
 | `%` | select.file | Core | P0 | Whole file. |
+| `,` | selection.keepPrimary | Core | P0 | Keep only the primary selection. |
+| `;` | selection.collapse | Core | P0 | Collapse every selection to a cursor at its head. |
 | `d` | edit.delete | Core | P0 | Delete selections. |
 | `c` | edit.change | Core | P0 | Delete then insert. |
 | `u` | undo | Delegate | P0 | `undo`. |
 | `U` | redo | Delegate | P1 | `redo`. |
-| `g g` | goto.file.start | Core | P0 | Prefix handling needed. |
-| `G` | goto.file.end | Core | P0 | Start of last line. |
+| `g g` | goto.file.start | Core | P0 | `<n>gg` goes to the start of line n. |
+| `G` | goto.line | Core | P0 | `<n>G` goes to the start of line n. **Deviation:** plain `G` goes to the start of the last line. |
+| `g e` | goto.file.end | Core | P0 | End of file. |
 | `g h` | goto.line.start | Core | P0 | |
 | `g l` | goto.line.end | Core | P0 | Before newline. |
 | `g s` | goto.line.firstNonWhitespace | Core | P0 | |
@@ -53,7 +58,7 @@ Priority table for the VS Code extension.
 | `r <char>` | replace.char | Core | P0 | Replace each selected character/range with char. |
 | `R` | replace.yanked | Core | P0 | Replace selections with extension yank register. |
 | `y` | yank | Core | P0 | Yank selections to extension register. |
-| `Y` | yank.joined | Core | P1 | Yank selections into one newline-joined extension register. |
+| `Y` | yank.joined | Core | P1 | **Wisp extra.** Yank selections into one newline-joined extension register. |
 | `p` | paste.after | Core | P0 | Paste extension register after selections/cursors. |
 | `P` | paste.before | Core | P0 | Paste extension register before selections/cursors. |
 | `space y` | clipboard.yank | Adapter | P0 | Yank selections to system clipboard. |
@@ -94,12 +99,24 @@ Priority table for the VS Code extension.
 | `m i w` / `m a w` | textobject.word | Core | P1 | Select inside/around word. |
 | `m i W` / `m a W` | textobject.WORD | Core | P1 | Select inside/around WORD. |
 | `m i p` / `m a p` | textobject.paragraph | Core | P1 | Select inside/around paragraph. |
-| `z f` | fold.close | Delegate | P2 | VS Code fold command. |
-| `z o` | fold.open | Delegate | P2 | VS Code unfold command. |
-| `ctrl-u` | page.up | Delegate | P1 | VS Code `cursorPageUp`. |
-| `ctrl-d` | page.down | Delegate | P1 | VS Code `cursorPageDown`. |
+| `z f` | fold.close | Delegate | P2 | **Wisp extra** (Helix has no folding). VS Code fold command. |
+| `z o` | fold.open | Delegate | P2 | **Wisp extra.** VS Code unfold command. |
+| `ctrl-u` | page.halfUp | Adapter | P1 | Scroll the view half a page up and move every cursor by the same lines; extends in select mode. |
+| `ctrl-d` | page.halfDown | Adapter | P1 | Scroll the view half a page down and move every cursor by the same lines; extends in select mode. |
 | `ctrl-n` | snippet.next/completion.next | Delegate | P2 | Context dependent. |
 | `ctrl-p` | snippet.prev/completion.prev | Delegate | P2 | Context dependent. |
+
+## Deviations from Helix
+
+Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) and `helix-term/src/keymap/default.rs`.
+
+- `G` without a count goes to the last line. Helix's `G` (`goto_line`) does nothing without a count.
+- Half-page moves (`ctrl-u`/`ctrl-d`) count logical lines; Helix counts visual (wrapped) lines.
+- These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
+  - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
+  - `ctrl-s` (Helix save selection to jumplist): save.
+  - `ctrl-w` (Helix window mode): close editor.
+  - `tab` (Helix jump forward): indent and snippets.
 
 ## Prefix popup
 

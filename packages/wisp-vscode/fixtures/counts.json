@@ -30,5 +30,45 @@
     "selections": [{ "anchor": 6, "head": 6 }],
     "keys": ["1", "0", "h"],
     "want": { "text": "abcdef\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 0 }] }
+  },
+  {
+    "name": "count G goes to line n start",
+    "text": "abc\n  def\nghi\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["2", "G"],
+    "want": { "text": "abc\n  def\nghi\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "count G clamps to last line, skipping empty line after trailing newline",
+    "text": "abc\ndef\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["9", "G"],
+    "want": { "text": "abc\ndef\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "count gg goes to line n start",
+    "text": "abc\ndef\nghi\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 9, "head": 9 }],
+    "keys": ["2", "g", "g"],
+    "want": { "text": "abc\ndef\nghi\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "count G extends in select mode",
+    "text": "abc\ndef\nghi\n",
+    "mode": "select",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["3", "G"],
+    "want": { "text": "abc\ndef\nghi\n", "mode": "select", "selections": [{ "anchor": 1, "head": 8 }] }
+  },
+  {
+    "name": "count is consumed by G",
+    "text": "abc\ndef\nghi\njkl\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["2", "G", "j"],
+    "want": { "text": "abc\ndef\nghi\njkl\n", "mode": "normal", "selections": [{ "anchor": 8, "head": 8 }] }
   }
 ]

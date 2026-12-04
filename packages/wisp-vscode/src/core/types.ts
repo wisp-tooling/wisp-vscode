@@ -56,8 +56,8 @@ export type DelegateCommand =
   | 'diagnostic.last'
   | 'fold.close'
   | 'fold.open'
-  | 'page.up'
-  | 'page.down'
+  | 'page.halfUp'
+  | 'page.halfDown'
 
 export type DispatchResult =
   | { kind: 'state'; state: EditorState }

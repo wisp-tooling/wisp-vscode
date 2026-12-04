@@ -70,10 +70,11 @@ The current project has no runtime dependencies. Development dependencies are li
 The pure TypeScript core currently includes:
 
 - normal, insert, and select modes
-- `h`, `j`, `k`, `l`, arrow-equivalent movement, and delegated `ctrl-u` / `ctrl-d` page movement
+- `h`, `j`, `k`, `l`, arrow-equivalent movement, and Helix half-page `ctrl-u` / `ctrl-d` (view and cursors move together)
 - `w`, `b`, `e` word motions and `W`, `B`, `E` WORD motions with line-boundary behavior
-- count prefixes for core motions, including multi-digit counts
+- count prefixes for core motions, including multi-digit counts and `<n>G` / `<n>gg` to go to line n
 - `x`, `%`, `gg`, `G`, `ge`, `gh`, `gl`, `gs`, `gw` line/file/jump motions
+- `,` keep primary selection and `;` collapse selections
 - `d` delete and `c` change edits
 - match/surround foundation: `mm`, `ms<char>`, `mi<char>`, `ma<char>`, `md<char>`, `mr<from><to>`
 - textobjects for `miw`/`maw`, `miW`/`maW`, and `mip`/`maP`

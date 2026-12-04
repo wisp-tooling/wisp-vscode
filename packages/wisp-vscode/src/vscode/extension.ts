@@ -1,6 +1,7 @@
 import * as vscode from 'vscode'
 import { dispatch } from '../core/commands.js'
 import { changedSpan } from '../core/diff.js'
+import { moveVertical } from '../core/motions.js'
 import { prefixHints } from '../core/prefixes.js'
 import type { EditorState, Mode, Selection } from '../core/types.js'
 import { delegateCommands } from './delegates.js'
@@ -122,8 +123,20 @@ async function handleKey(key: string): Promise<void> {
       await selectMatchesInSelections(editor)
       return
     }
+    if (result.command === 'page.halfUp' || result.command === 'page.halfDown') {
+      await scrollHalfPage(editor, result.state, result.command === 'page.halfDown' ? 1 : -1)
+      return
+    }
     await vscode.commands.executeCommand(delegateCommands[result.command])
   }
+}
+
+// Helix page_cursor_half_*: scroll the view half a page and move every selection by the same lines.
+async function scrollHalfPage(editor: vscode.TextEditor, state: EditorState, direction: 1 | -1): Promise<void> {
+  const visible = editor.visibleRanges.reduce((lines, range) => lines + range.end.line - range.start.line + 1, 0)
+  const lines = Math.max(1, Math.floor(visible / 2))
+  await vscode.commands.executeCommand(delegateCommands['page.halfDown'], { to: direction === 1 ? 'down' : 'up', by: 'line', value: lines })
+  await applyState(editor, state, moveVertical(state, direction * lines))
 }
 
 // VS Code has no revert-all command: revert and close the active editor until none remain or one

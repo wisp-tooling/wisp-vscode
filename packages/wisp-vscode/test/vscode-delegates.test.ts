@@ -42,8 +42,8 @@ const expected: DelegateCommand[] = [
   'diagnostic.last',
   'fold.close',
   'fold.open',
-  'page.up',
-  'page.down',
+  'page.halfUp',
+  'page.halfDown',
 ]
 
 describe('vscode delegate command map', () => {

@@ -25,13 +25,13 @@
     "want": { "text": "abc def\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 7 }] }
   },
   {
-    "name": "semicolon keeps only primary selection",
+    "name": "semicolon collapses every selection to its head",
     "text": "abc def\n",
     "mode": "normal",
-    "selections": [{ "anchor": 0, "head": 3 }, { "anchor": 4, "head": 7 }],
+    "selections": [{ "anchor": 0, "head": 3 }, { "anchor": 7, "head": 4 }],
     "primary": 1,
     "keys": [";"],
-    "want": { "text": "abc def\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 7 }] }
+    "want": { "text": "abc def\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 3 }, { "anchor": 4, "head": 4 }], "primary": 1 }
   },
   {
     "name": "y yanks selections without changing text",

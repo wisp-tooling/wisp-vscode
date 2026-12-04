@@ -1,4 +1,4 @@
-import { lastLineStart, lineColToOffset, lineRangeAt, offsetToLineCol } from './buffer.js'
+import { clamp, lastLineStart, lineColToOffset, lineRangeAt, lineStarts, offsetToLineCol } from './buffer.js'
 import { cursor, endOf, replaceSelections, startOf } from './selection.js'
 import type { EditorState, Selection } from './types.js'
 
@@ -36,7 +36,7 @@ export function moveRight(state: EditorState): EditorState {
   })
 }
 
-export function moveVertical(state: EditorState, delta: -1 | 1): EditorState {
+export function moveVertical(state: EditorState, delta: number): EditorState {
   const preferred = state.preferredColumns ? [...state.preferredColumns] : []
   const selections = state.selections.map((sel, i) => {
     const lc = offsetToLineCol(state.text, sel.head)
@@ -176,6 +176,14 @@ export function gotoFileStart(state: EditorState): EditorState {
 
 export function gotoFileEnd(state: EditorState): EditorState {
   return replaceSelections(state, (sel) => gotoTarget(state, sel, lastLineStart(state.text)))
+}
+
+// Helix goto_line: 1-based line, clamped to the last line, skipping the empty line after a trailing newline.
+export function gotoLine(state: EditorState, line: number): EditorState {
+  const starts = lineStarts(state.text)
+  const last = starts.length > 1 && starts[starts.length - 1] === state.text.length ? starts.length - 2 : starts.length - 1
+  const target = starts[clamp(line - 1, 0, last)]!
+  return replaceSelections(state, (sel) => gotoTarget(state, sel, target))
 }
 
 export function gotoFileLastLineEnd(state: EditorState): EditorState {

@@ -55,8 +55,8 @@ const cases: Array<{ keys: string[]; command: DelegateCommand }> = [
   { keys: ['[', 'D'], command: 'diagnostic.first' },
   { keys: ['z', 'f'], command: 'fold.close' },
   { keys: ['z', 'o'], command: 'fold.open' },
-  { keys: ['ctrl-u'], command: 'page.up' },
-  { keys: ['ctrl-d'], command: 'page.down' },
+  { keys: ['ctrl-u'], command: 'page.halfUp' },
+  { keys: ['ctrl-d'], command: 'page.halfDown' },
 ]
 
 describe('delegate dispatch', () => {

@@ -1,6 +1,6 @@
-import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWordEnd, moveLongWordNext, moveLongWordPrev, moveLongWordEnd, selectLine, selectFile, gotoFileStart, gotoFileEnd, gotoFileLastLineEnd, gotoLineStart, gotoLineEnd, gotoFirstNonWhitespace, insertAtLineStart, insertAtLineEnd, findChar } from './motions.js'
+import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWordEnd, moveLongWordNext, moveLongWordPrev, moveLongWordEnd, selectLine, selectFile, gotoFileStart, gotoFileEnd, gotoFileLastLineEnd, gotoLine, gotoLineStart, gotoLineEnd, gotoFirstNonWhitespace, insertAtLineStart, insertAtLineEnd, findChar } from './motions.js'
 import { lineRangeAt } from './buffer.js'
-import { cursor, endOf, normalizeState, startOf } from './selection.js'
+import { cursor, endOf, normalizeState, replaceSelections, startOf } from './selection.js'
 import { deleteSurround, gotoMatchingBracket, replaceSurround, selectSurround, selectTextObject, surroundSelections } from './surround.js'
 import type { DelegateCommand, DispatchResult, EditorState, Selection } from './types.js'
 
@@ -182,8 +182,8 @@ const delegates: Record<string, DelegateCommand> = {
   '[ D': 'diagnostic.first',
   'z f': 'fold.close',
   'z o': 'fold.open',
-  'ctrl-u': 'page.up',
-  'ctrl-d': 'page.down',
+  'ctrl-u': 'page.halfUp',
+  'ctrl-d': 'page.halfDown',
 }
 
 export function dispatch(input: EditorState, key: string): DispatchResult {
@@ -248,8 +248,9 @@ export function dispatch(input: EditorState, key: string): DispatchResult {
     case '%':
       return { kind: 'state', state: selectFile(commandState) }
     case ',':
-    case ';':
       return { kind: 'state', state: { ...withCountCleared(commandState), selections: [commandState.selections[commandState.primary]!], primary: 0 } }
+    case ';':
+      return { kind: 'state', state: replaceSelections(withCountCleared(commandState), (sel) => cursor(sel.head)) }
     case 'y':
       return { kind: 'state', state: yankSelections(commandState) }
     case 'Y':
@@ -264,10 +265,14 @@ export function dispatch(input: EditorState, key: string): DispatchResult {
       return { kind: 'state', state: withMode(deleteSelections(commandState), 'normal') }
     case 'c':
       return { kind: 'state', state: withMode(deleteSelections(commandState), 'insert') }
-    case 'G':
-      return { kind: 'state', state: gotoFileEnd(commandState) }
-    case 'g g':
-      return { kind: 'state', state: gotoFileStart(commandState) }
+    case 'G': {
+      const cleared = withCountCleared(commandState)
+      return { kind: 'state', state: commandState.count === undefined ? gotoFileEnd(cleared) : gotoLine(cleared, commandState.count) }
+    }
+    case 'g g': {
+      const cleared = withCountCleared(commandState)
+      return { kind: 'state', state: commandState.count === undefined ? gotoFileStart(cleared) : gotoLine(cleared, commandState.count) }
+    }
     case 'g e':
       return { kind: 'state', state: gotoFileLastLineEnd(commandState) }
     case 'g h':
