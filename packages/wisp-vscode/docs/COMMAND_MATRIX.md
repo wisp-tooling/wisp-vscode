@@ -40,6 +40,18 @@ Priority table for the VS Code extension.
 | `;` | selection.collapse | Core | P0 | Collapse every selection to a cursor at its head. |
 | `d` | edit.delete | Core | P0 | Delete selections. |
 | `c` | edit.change | Core | P0 | Delete then insert. |
+| `alt-d` / `alt-c` | edit.delete/change.noYank | Core | P1 | Like `d` / `c` but keep the yank register. |
+| `~` | case.switch | Core | P1 | Switch case of each selection (a cursor: the char under it); exits select mode. |
+| `` ` `` / `` alt-` `` | case.lower / case.upper | Core | P1 | Lower / upper case each selection; exits select mode. |
+| `C` / `alt-C` | selection.copyNextLine / copyPrevLine | Core | P1 | Copy each selection to the next / previous line that is long enough; `<n>` copies n times. |
+| `X` | selection.extendToLineBounds | Core | P1 | Extend each selection to whole lines. |
+| `alt-x` | selection.shrinkToLineBounds | Core | P1 | Shrink multi-line selections to the lines they fully cover. |
+| `alt-s` | selection.splitOnNewline | Core | P1 | One selection per line, line endings excluded. |
+| `_` | selection.trim | Core | P1 | Trim whitespace from both ends; drop whitespace-only selections. |
+| `alt-;` / `alt-:` | selection.flip / ensureForward | Core | P1 | Swap anchor and head / make every selection forward. |
+| `alt-,` | selection.removePrimary | Core | P1 | Drop the primary selection. |
+| `(` / `)` | selection.rotatePrimary | Core | P1 | Make the previous / next selection primary; `<n>` steps n. |
+| `alt-minus` | selection.merge | Core | P1 | Merge all selections into one, first start to last end. |
 | `u` | undo | Delegate | P0 | `undo`. |
 | `U` | redo | Delegate | P1 | `redo`. |
 | `g g` | goto.file.start | Core | P0 | `<n>gg` goes to the start of line n. |
@@ -122,6 +134,7 @@ Priority table for the VS Code extension.
 | `[ D` | diagnostic.first | Delegate/API | P1 | Uses VS Code diagnostics API. |
 | `] g` | change.next | Delegate | P1 | `workbench.action.editor.nextChange`. |
 | `[ g` | change.prev | Delegate | P1 | `workbench.action.editor.previousChange`. |
+| `] space` / `[ space` | edit.newlineBelow / Above | Core | P1 | Add `<n>` blank lines below / above each selection's lines; selections stay put. In the prefix popup, type a space. |
 | `m m` | match.bracket | Core | P1 | Jump to matching bracket. |
 | `m s <char>` | surround.add | Core | P1 | Surround selection with pair/quote. |
 | `m i <char>` | surround.selectInside | Core | P1 | Select inside nearest surrounding pair. |
@@ -155,6 +168,8 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `space F` is the same as `space f`; `space D` opens the Problems panel and `space g` the Source Control view instead of pickers.
 - `Z` (Helix's sticky view mode) is not bound; press `z` before each view command.
 - `space w` has no `ctrl-` or arrow aliases (the prefix popup can't capture them) and skips `f`/`F` (open file under cursor in a split) and `n` (new scratch split).
+- `C`/`alt-C` measure columns in characters; Helix uses visual columns, so they differ on lines with tabs.
+- `] space`/`[ space` add lines once per line when several selections share it; Helix adds them once per selection.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.

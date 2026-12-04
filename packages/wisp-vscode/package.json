@@ -612,6 +612,84 @@
         "command": "wisp-vscode.key",
         "args": "ctrl-c",
         "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+`",
+        "command": "wisp-vscode.key",
+        "args": "~",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+`",
+        "command": "wisp-vscode.key",
+        "args": "alt-`",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+d",
+        "command": "wisp-vscode.key",
+        "args": "alt-d",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+c",
+        "command": "wisp-vscode.key",
+        "args": "alt-c",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+shift+c",
+        "command": "wisp-vscode.key",
+        "args": "alt-C",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+x",
+        "command": "wisp-vscode.key",
+        "args": "X",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+x",
+        "command": "wisp-vscode.key",
+        "args": "alt-x",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+s",
+        "command": "wisp-vscode.key",
+        "args": "alt-s",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+-",
+        "command": "wisp-vscode.key",
+        "args": "_",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+;",
+        "command": "wisp-vscode.key",
+        "args": "alt-;",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+shift+;",
+        "command": "wisp-vscode.key",
+        "args": "alt-:",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+,",
+        "command": "wisp-vscode.key",
+        "args": "alt-,",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+-",
+        "command": "wisp-vscode.key",
+        "args": "alt-minus",
+        "when": "editorTextFocus && wisp.mode != insert"
       }
     ]
   },

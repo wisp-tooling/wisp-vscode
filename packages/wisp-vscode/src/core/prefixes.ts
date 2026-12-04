@@ -79,11 +79,13 @@ const hints: Record<string, PrefixHint[]> = {
     { key: 'd', label: 'previous diagnostic' },
     { key: 'D', label: 'first diagnostic' },
     { key: 'g', label: 'previous change' },
+    { key: 'space', label: 'add newline above' },
   ],
   ']': [
     { key: 'd', label: 'next diagnostic' },
     { key: 'D', label: 'last diagnostic' },
     { key: 'g', label: 'next change' },
+    { key: 'space', label: 'add newline below' },
   ],
   z: [
     { key: 'z', label: 'align view center' },

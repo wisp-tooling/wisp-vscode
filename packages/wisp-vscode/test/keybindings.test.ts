@@ -44,6 +44,26 @@ describe('extension keybindings', () => {
     expect(has('ctrl+c', 'ctrl-c')).toBe(true)
   })
 
+  test('captures helix selection and case keys', () => {
+    expect(has('shift+`', '~')).toBe(true)
+    expect(has('`', '`')).toBe(true)
+    expect(has('alt+`', 'alt-`')).toBe(true)
+    expect(has('alt+d', 'alt-d')).toBe(true)
+    expect(has('alt+c', 'alt-c')).toBe(true)
+    expect(has('shift+c', 'C')).toBe(true)
+    expect(has('alt+shift+c', 'alt-C')).toBe(true)
+    expect(has('shift+x', 'X')).toBe(true)
+    expect(has('alt+x', 'alt-x')).toBe(true)
+    expect(has('alt+s', 'alt-s')).toBe(true)
+    expect(has('shift+-', '_')).toBe(true)
+    expect(has('alt+;', 'alt-;')).toBe(true)
+    expect(has('alt+shift+;', 'alt-:')).toBe(true)
+    expect(has('alt+,', 'alt-,')).toBe(true)
+    expect(has('shift+9', '(')).toBe(true)
+    expect(has('shift+0', ')')).toBe(true)
+    expect(has('alt+-', 'alt-minus')).toBe(true)
+  })
+
   test('captures search keys', () => {
     expect(has('/', '/')).toBe(true)
     expect(has('shift+/', '?')).toBe(true)

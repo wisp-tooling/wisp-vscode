@@ -75,7 +75,8 @@ The pure TypeScript core currently includes:
 - count prefixes for core motions, including multi-digit counts and `<n>G` / `<n>gg` to go to line n
 - `x`, `%`, `gg`, `G`, `ge`, `gh`, `gl`, `gs`, `gw` line/file/jump motions, and `gt` / `gc` / `gb` window top/center/bottom with scrolloff
 - `,` keep primary selection and `;` collapse selections
-- `d` delete and `c` change edits
+- Helix selection and case keys: `~`, `` ` ``, `` alt-` ``, `C`/`alt-C`, `X`/`alt-x`, `alt-s`, `_`, `alt-;`, `alt-:`, `alt-,`, `(`/`)`, `alt-minus`, `]`/`[` `space`
+- `d` delete and `c` change edits, plus `alt-d` / `alt-c` without yanking
 - match/surround foundation: `mm`, `ms<char>`, `mi<char>`, `ma<char>`, `md<char>`, `mr<from><to>`
 - textobjects for `miw`/`maw`, `miW`/`maW`, and `mip`/`maP`
 - search foundation for `/`, `?`, `*`, `s`, `n`, `N` with shared query state

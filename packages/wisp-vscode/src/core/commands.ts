@@ -2,6 +2,7 @@ import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWord
 import { lineRangeAt } from './buffer.js'
 import { cursor, endOf, normalizeState, replaceSelections, startOf } from './selection.js'
 import { deleteSurround, gotoMatchingBracket, replaceSurround, selectSurround, selectTextObject, surroundSelections } from './surround.js'
+import { addNewlines, changeCase, copySelectionOnLine, ensureForward, extendToLineBounds, flipSelections, mergeSelections, removePrimary, rotatePrimary, shrinkToLineBounds, splitOnNewline, switchCase, trimSelections } from './transforms.js'
 import type { DelegateCommand, DispatchResult, EditorState, Selection } from './types.js'
 
 function withMode(state: EditorState, mode: EditorState['mode']): EditorState {
@@ -312,6 +313,44 @@ export function dispatch(input: EditorState, key: string): DispatchResult {
       return { kind: 'state', state: withMode(deleteSelections(commandState), 'normal') }
     case 'c':
       return { kind: 'state', state: withMode(deleteSelections(commandState), 'insert') }
+    case 'alt-d':
+      return { kind: 'state', state: withMode({ ...deleteSelections(commandState), yanked: commandState.yanked }, 'normal') }
+    case 'alt-c':
+      return { kind: 'state', state: withMode({ ...deleteSelections(commandState), yanked: commandState.yanked }, 'insert') }
+    case '~':
+      return { kind: 'state', state: changeCase(commandState, switchCase) }
+    case '`':
+      return { kind: 'state', state: changeCase(commandState, (text) => text.toLowerCase()) }
+    case 'alt-`':
+      return { kind: 'state', state: changeCase(commandState, (text) => text.toUpperCase()) }
+    case 'C':
+      return { kind: 'state', state: copySelectionOnLine(commandState, 1, count) }
+    case 'alt-C':
+      return { kind: 'state', state: copySelectionOnLine(commandState, -1, count) }
+    case 'X':
+      return { kind: 'state', state: extendToLineBounds(commandState) }
+    case 'alt-x':
+      return { kind: 'state', state: shrinkToLineBounds(commandState) }
+    case 'alt-s':
+      return { kind: 'state', state: splitOnNewline(commandState) }
+    case '_':
+      return { kind: 'state', state: trimSelections(commandState) }
+    case 'alt-;':
+      return { kind: 'state', state: flipSelections(commandState) }
+    case 'alt-:':
+      return { kind: 'state', state: ensureForward(commandState) }
+    case 'alt-,':
+      return { kind: 'state', state: removePrimary(commandState) }
+    case '(':
+      return { kind: 'state', state: rotatePrimary(commandState, -1, count) }
+    case ')':
+      return { kind: 'state', state: rotatePrimary(commandState, 1, count) }
+    case 'alt-minus':
+      return { kind: 'state', state: mergeSelections(commandState) }
+    case '[ space':
+      return { kind: 'state', state: addNewlines(commandState, 'above', count) }
+    case '] space':
+      return { kind: 'state', state: addNewlines(commandState, 'below', count) }
     case 'G': {
       const cleared = withCountCleared(commandState)
       return { kind: 'state', state: commandState.count === undefined ? gotoFileEnd(cleared) : gotoLine(cleared, commandState.count) }

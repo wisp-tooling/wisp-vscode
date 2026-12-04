@@ -31,6 +31,11 @@ describe('prefix hints', () => {
     expect(prefixHints(['space', 'w']).map((hint) => hint.key)).toEqual(['w', 's', 'v', 't', 'q', 'o', 'h', 'j', 'k', 'l', 'H', 'J', 'K', 'L'])
   })
 
+  test('[ and ] expose add-newline hints for a typed space', () => {
+    expect(prefixHints(['[']).map((hint) => hint.key)).toContain('space')
+    expect(prefixHints([']']).map((hint) => hint.key)).toContain('space')
+  })
+
   test('replace surround exposes target delimiter hints after source delimiter', () => {
     expect(prefixHints(['m', 'r', '(']).map((hint) => hint.key)).toContain('[')
   })

@@ -9,7 +9,9 @@ All notable changes to this extension will be documented here.
 - `z` gains `z`/`c`/`t`/`b` align view and `j`/`k` scroll; `]g`/`[g` go to next/previous change.
 - `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment.
 - `space w` window mode, like Helix: `w` next, `s`/`v` split below/right, `t` transpose, `q` close, `o` only, `h`/`j`/`k`/`l` focus, `H`/`J`/`K`/`L` move.
-- `.`, `S` and `C` no longer type text in normal and select mode; they do nothing until their Helix commands land.
+- Helix selection and case keys: `~` switch case, `` ` ``/`` alt-` `` lower/upper case, `alt-d`/`alt-c` delete/change without yanking, `C`/`alt-C` copy selection to next/previous line, `X`/`alt-x` extend/shrink to line bounds, `alt-s` split on newlines, `_` trim, `alt-;` flip, `alt-:` make forward, `alt-,` remove primary, `(`/`)` rotate primary, `alt-minus` merge, `] space`/`[ space` add blank line below/above.
+- Overlapping cursors that start at the same place merge into one, like Helix.
+- `.` and `S` no longer type text in normal and select mode; they do nothing until their Helix commands land.
 - `ctrl-u`/`ctrl-d` move half a page, scrolling the view with every cursor, like Helix. They moved a full page.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.
 - `<n>G` and `<n>gg` go to line n, like Helix. Plain `G` still goes to the last line (Helix's `G` needs a count).

@@ -275,7 +275,8 @@ function showPrefixPicker(nextPending: string[] | undefined): void {
   }))
   picker.onDidChangeValue((value) => {
     if (isCommandMode) return
-    const typed = value.trim()
+    // A typed space would trim to nothing, so it maps to the `space` hint (`[ space`, `] space`).
+    const typed = value === ' ' ? 'space' : value.trim()
     const matched = picker.items.find((item) => item.key === typed)
     if (!matched) return
     dispatched = true

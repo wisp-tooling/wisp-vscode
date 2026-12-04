@@ -30,7 +30,8 @@ export function normalizeState(state: EditorState): EditorState {
   const merged: Array<{ selection: Selection; primary: boolean }> = []
   for (const item of normalized) {
     const previous = merged[merged.length - 1]
-    if (!previous || startOf(item.selection) >= endOf(previous.selection)) {
+    // Like Helix Range::overlaps: ranges sharing a start merge, so duplicate cursors collapse.
+    if (!previous || (startOf(item.selection) >= endOf(previous.selection) && startOf(item.selection) !== startOf(previous.selection))) {
       merged.push({ selection: item.selection, primary: item.primary })
       continue
     }

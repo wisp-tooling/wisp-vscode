@@ -33,6 +33,16 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `%` selects full file.
 - [ ] `ctrl-u` / `ctrl-d` move half a page in normal mode.
 
+## Selection and case keys
+
+- [ ] `~`, `` ` ``, `` alt-` `` switch/lower/upper case of the selection (a cursor: one char) and leave select mode.
+- [ ] `alt-d` / `alt-c` delete/change without replacing what `p` pastes.
+- [ ] `C` / `alt-C` add a cursor on the next/previous line at the same column, skipping short lines; `3C` adds three.
+- [ ] `X` selects whole lines; `alt-x` drops partial first/last lines; `alt-s` splits a multi-line selection per line.
+- [ ] `_` trims whitespace; `alt-;` flips, `alt-:` makes selections forward; `alt-,` drops the primary; `(` / `)` cycle the primary; `alt-minus` merges.
+- [ ] `] space` / `[ space` (type a space in the popup) add a blank line below/above without moving the cursor.
+- [ ] `alt-s`, `alt-x`, `alt-c`, `alt-d` aren't swallowed by the menu bar (`window.enableMenuBarMnemonics`).
+
 ## Match/surround
 
 - [ ] `m m` jumps between matching brackets.
@@ -74,7 +84,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `:` then `qa` / `qa!` then Enter quits all / quits VS Code.
 - [ ] `:` then `wq` / `wq!` then Enter saves and closes active editor.
 - [ ] `:` then `wqa` / `wqa!` then Enter saves all and quits.
-- [ ] `;` collapses to the primary selection.
+- [ ] `;` collapses every selection to a cursor.
 - [ ] `u` invokes undo delegate.
 - [ ] `/`, `?`, `*`, `s`, `n`, `N` share extension search state.
 - [ ] `*` stores current selection/word without jumping until `n` or `N`.

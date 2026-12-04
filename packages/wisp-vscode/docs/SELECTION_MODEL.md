@@ -99,4 +99,4 @@ After every command:
 - `0 <= primary < selections.length`
 - selections array is non-empty
 - selections are sorted by range start
-- overlapping selections are merged during normalization
+- overlapping selections, and selections sharing a start (like Helix), are merged during normalization
