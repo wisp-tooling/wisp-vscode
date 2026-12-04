@@ -1,7 +1,7 @@
 import * as vscode from 'vscode'
 import { dispatch } from '../core/commands.js'
 import { changedSpan } from '../core/diff.js'
-import { moveVertical } from '../core/motions.js'
+import { gotoLine, moveVertical, windowLine } from '../core/motions.js'
 import { prefixHints } from '../core/prefixes.js'
 import type { EditorState, Mode, Selection } from '../core/types.js'
 import { delegateCommands } from './delegates.js'
@@ -15,6 +15,8 @@ let prefixPicker: vscode.QuickPick<PrefixPickItem> | undefined
 let lastSearchQuery: string | undefined
 let searchDirection: -1 | 1 = 1
 let yanked: string[] | undefined
+let activeUri: vscode.Uri | undefined
+let lastAccessedUri: vscode.Uri | undefined
 
 type PrefixPickItem = vscode.QuickPickItem & { key: string }
 
@@ -26,9 +28,11 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(vscode.commands.registerCommand('wisp-vscode.key', (key: string) => handleKey(key)))
   context.subscriptions.push(vscode.commands.registerCommand('wisp-vscode.enterNormal', () => handleKey('escape')))
   context.subscriptions.push(vscode.window.onDidChangeActiveTextEditor(() => cancelJump()))
+  context.subscriptions.push(vscode.window.onDidChangeActiveTextEditor(trackAccess))
   context.subscriptions.push(vscode.workspace.onDidChangeTextDocument(() => cancelJump(vscode.window.activeTextEditor)))
   context.subscriptions.push(vscode.window.onDidChangeTextEditorVisibleRanges((event) => cancelJump(event.textEditor)))
 
+  trackAccess(vscode.window.activeTextEditor)
   void setMode('normal')
 }
 
@@ -127,8 +131,51 @@ async function handleKey(key: string): Promise<void> {
       await scrollHalfPage(editor, result.state, result.command === 'page.halfDown' ? 1 : -1)
       return
     }
+    if (result.command === 'window.top' || result.command === 'window.center' || result.command === 'window.bottom') {
+      await gotoWindow(editor, result.state, state.count ?? 1, result.command === 'window.top' ? 'top' : result.command === 'window.center' ? 'center' : 'bottom')
+      return
+    }
+    if (result.command === 'view.top' || result.command === 'view.center' || result.command === 'view.bottom') {
+      const at = result.command === 'view.top' ? 'top' : result.command === 'view.center' ? 'center' : 'bottom'
+      await vscode.commands.executeCommand(delegateCommands[result.command], { lineNumber: editor.selection.active.line, at })
+      return
+    }
+    if (result.command === 'view.scrollUp' || result.command === 'view.scrollDown') {
+      // revealCursor keeps the cursor in view like Helix, but VS Code then drops secondary cursors.
+      await vscode.commands.executeCommand(delegateCommands[result.command], {
+        to: result.command === 'view.scrollDown' ? 'down' : 'up',
+        by: 'line',
+        value: state.count ?? 1,
+        revealCursor: editor.selections.length === 1,
+        select: state.mode === 'select',
+      })
+      return
+    }
+    if (result.command === 'buffer.lastAccessed') {
+      if (lastAccessedUri) await vscode.commands.executeCommand(delegateCommands[result.command], lastAccessedUri)
+      return
+    }
     await vscode.commands.executeCommand(delegateCommands[result.command])
   }
+}
+
+// Helix goto_window_*: move every cursor to the start of a visible line, kept `editor.cursorSurroundingLines`
+// (VS Code's scrolloff) from the edges; extends in select mode.
+async function gotoWindow(editor: vscode.TextEditor, state: EditorState, count: number, align: 'top' | 'center' | 'bottom'): Promise<void> {
+  const ranges = editor.visibleRanges
+  if (ranges.length === 0) return
+  const scrolloff = vscode.workspace.getConfiguration('editor', editor.document.uri).get<number>('cursorSurroundingLines', 0)
+  const line = windowLine(ranges[0]!.start.line, ranges[ranges.length - 1]!.end.line, scrolloff, count, align)
+  await applyState(editor, state, gotoLine(state, line + 1))
+}
+
+// Helix goto_last_accessed_file toggles between the two most recent files, so track them here:
+// VS Code's openPreviousRecentlyUsedEditor walks further back on each press.
+function trackAccess(editor: vscode.TextEditor | undefined): void {
+  if (!editor || !['file', 'untitled', 'vscode-remote', 'vscode-userdata'].includes(editor.document.uri.scheme)) return
+  const uri = editor.document.uri
+  if (activeUri && activeUri.toString() !== uri.toString()) lastAccessedUri = activeUri
+  activeUri = uri
 }
 
 // Helix page_cursor_half_*: scroll the view half a page and move every selection by the same lines.

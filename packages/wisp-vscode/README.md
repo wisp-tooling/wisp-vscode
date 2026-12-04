@@ -73,7 +73,7 @@ The pure TypeScript core currently includes:
 - `h`, `j`, `k`, `l`, arrow-equivalent movement, and Helix half-page `ctrl-u` / `ctrl-d` (view and cursors move together)
 - `w`, `b`, `e` word motions and `W`, `B`, `E` WORD motions with line-boundary behavior
 - count prefixes for core motions, including multi-digit counts and `<n>G` / `<n>gg` to go to line n
-- `x`, `%`, `gg`, `G`, `ge`, `gh`, `gl`, `gs`, `gw` line/file/jump motions
+- `x`, `%`, `gg`, `G`, `ge`, `gh`, `gl`, `gs`, `gw` line/file/jump motions, and `gt` / `gc` / `gb` window top/center/bottom with scrolloff
 - `,` keep primary selection and `;` collapse selections
 - `d` delete and `c` change edits
 - match/surround foundation: `mm`, `ms<char>`, `mi<char>`, `ma<char>`, `md<char>`, `mr<from><to>`
@@ -83,6 +83,7 @@ The pure TypeScript core currently includes:
 - selection normalization with clamping, sorting, and overlap merging
 - replay fixtures and invariant tests for edge cases
 - extension prototype with status bar/QuickPick prefix hints, keybindings, command delegation, diagnostics navigation, viewport reveal on cursor jumps
+- Helix keys delegated to VS Code: indent/format/join, smart select, jumplist, buffers, view alignment (`z`), changes (`[g`/`]g`) and `space` pickers (see `docs/COMMAND_MATRIX.md`)
 - visible word jump labels for `gw` using VS Code decorations
 
 ## Important docs

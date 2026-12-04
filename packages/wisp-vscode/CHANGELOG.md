@@ -4,6 +4,11 @@ All notable changes to this extension will be documented here.
 
 ## Unreleased
 
+- Helix keys delegated to VS Code: `>` `<` indent, `=` format, `J` join lines, `alt-o`/`alt-i` (and `alt-up`/`alt-down`) expand/shrink selection, `ctrl-o`/`ctrl-i` jump back/forward, `ctrl-c` toggle comment.
+- `g` gains `y` type definition, `i` implementation, `t`/`c`/`b` window top/center/bottom (with scrolloff and count), `a` last accessed file, `n`/`p` next/previous buffer, `.` last modification.
+- `z` gains `z`/`c`/`t`/`b` align view and `j`/`k` scroll; `]g`/`[g` go to next/previous change.
+- `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment.
+- `.`, `S` and `C` no longer type text in normal and select mode; they do nothing until their Helix commands land.
 - `ctrl-u`/`ctrl-d` move half a page, scrolling the view with every cursor, like Helix. They moved a full page.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.
 - `<n>G` and `<n>gg` go to line n, like Helix. Plain `G` still goes to the last line (Helix's `G` needs a count).

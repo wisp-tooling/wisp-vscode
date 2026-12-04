@@ -50,7 +50,25 @@ Priority table for the VS Code extension.
 | `g s` | goto.line.firstNonWhitespace | Core | P0 | |
 | `g w` | jump.visibleWord | Adapter/Core helpers | P1 | Decoration-based visible word jump. |
 | `g d` | lsp.definition | Delegate | P0 | `editor.action.revealDefinition`. |
+| `g y` | lsp.typeDefinition | Delegate | P1 | `editor.action.goToTypeDefinition`. |
 | `g r` | lsp.references | Delegate | P1 | VS Code references command. |
+| `g i` | lsp.implementation | Delegate | P1 | `editor.action.goToImplementation`. |
+| `g t` | window.top | Adapter/Core | P1 | First visible line plus `editor.cursorSurroundingLines` (scrolloff); `<n>gt` goes n-1 lines lower. Extends in select mode. |
+| `g c` | window.center | Adapter/Core | P1 | Middle visible line. Extends in select mode. |
+| `g b` | window.bottom | Adapter/Core | P1 | Last visible line minus scrolloff; `<n>gb` goes n-1 lines higher. Extends in select mode. |
+| `g a` | buffer.lastAccessed | Adapter | P1 | Toggle between the two most recently active files (`vscode.open`). |
+| `g n` | buffer.next | Delegate | P1 | `workbench.action.nextEditor`. |
+| `g p` | buffer.prev | Delegate | P1 | `workbench.action.previousEditor`. |
+| `g .` | edit.lastModification | Delegate | P1 | `workbench.action.navigateToLastEditLocation`. |
+| `>` | edit.indent | Delegate | P1 | `editor.action.indentLines`. |
+| `<` | edit.unindent | Delegate | P1 | `editor.action.outdentLines`. |
+| `=` | edit.format | Delegate | P1 | `editor.action.formatSelection`. |
+| `J` | edit.joinLines | Delegate | P1 | `editor.action.joinLines`. |
+| `alt-o` / `alt-up` | selection.expand | Delegate | P1 | `editor.action.smartSelect.expand`. |
+| `alt-i` / `alt-down` | selection.shrink | Delegate | P1 | `editor.action.smartSelect.shrink`. |
+| `ctrl-o` | jump.back | Delegate | P1 | `workbench.action.navigateBack`. |
+| `ctrl-i` | jump.forward | Delegate | P1 | `workbench.action.navigateForward`. |
+| `ctrl-c` | comment.toggle | Delegate | P1 | `editor.action.commentLine`. Replaces VS Code copy in normal and select mode. |
 | `/` | search.forward | Adapter | P0 | Prompt and store last query. |
 | `?` | search.backward | Adapter | P1 | Prompt and search backward. |
 | `*` | search.selection | Adapter | P1 | Search current selection/word. |
@@ -68,15 +86,20 @@ Priority table for the VS Code extension.
 | `N` | search.prev | Adapter | P1 | Previous extension search match. |
 | `space /` | search.workspace | Adapter | P1 | Live grouped QuickPick workspace search showing query, file groups, line/column, and line preview. |
 | `space f` | file.quickOpen | Delegate | P0 | `workbench.action.quickOpen`. |
+| `space F` | file.quickOpen | Delegate | P1 | Same as `space f`: VS Code quick open always searches the workspace. |
 | `space b` | buffer.quickOpen | Delegate | P1 | `workbench.action.showAllEditors`. |
 | `space ?` | command.palette | Delegate | P0 | `workbench.action.showCommands`. |
 | `space c` | comment.toggle | Delegate | P0 | `editor.action.commentLine`. |
+| `space C` | comment.block | Delegate | P1 | `editor.action.blockComment`. |
 | `space r` | lsp.rename | Delegate | P1 | `editor.action.rename`. |
 | `space a` | lsp.codeActions | Delegate | P1 | `editor.action.quickFix`. |
 | `space k` | lsp.hover | Delegate | P1 | `editor.action.showHover`. |
 | `space h` | lsp.selectReferences | Delegate | P1 | `editor.action.changeAll`; selects every occurrence of the symbol under the cursor. |
 | `space s` | symbol.document | Delegate | P1 | `workbench.action.gotoSymbol`. |
+| `space S` | symbol.workspace | Delegate | P1 | `workbench.action.showAllSymbols`. |
 | `space d` | diagnostic.picker | Adapter/API | P1 | Current document diagnostic QuickPick. |
+| `space D` | diagnostic.workspace | Delegate | P1 | `workbench.actions.view.problems` (Problems panel). |
+| `space g` | scm.changedFiles | Delegate | P1 | `workbench.view.scm` (Source Control view). |
 | `:` `w` / `w!` / `write` | file.save | Delegate | P1 | Helix-style write/save current file. Force is equivalent for now. |
 | `:` `wa` / `wa!` / `write-all` | file.saveAll | Delegate | P2 | Helix-style write all/save all files. Force is equivalent for now. |
 | `:` `q` / `quit` | file.close | Delegate | P1 | Helix-style quit/close active editor. |
@@ -90,6 +113,8 @@ Priority table for the VS Code extension.
 | `[ d` | diagnostic.prev | Delegate | P1 | VS Code marker nav. |
 | `] D` | diagnostic.last | Delegate/API | P1 | Uses VS Code diagnostics API. |
 | `[ D` | diagnostic.first | Delegate/API | P1 | Uses VS Code diagnostics API. |
+| `] g` | change.next | Delegate | P1 | `workbench.action.editor.nextChange`. |
+| `[ g` | change.prev | Delegate | P1 | `workbench.action.editor.previousChange`. |
 | `m m` | match.bracket | Core | P1 | Jump to matching bracket. |
 | `m s <char>` | surround.add | Core | P1 | Surround selection with pair/quote. |
 | `m i <char>` | surround.selectInside | Core | P1 | Select inside nearest surrounding pair. |
@@ -101,6 +126,11 @@ Priority table for the VS Code extension.
 | `m i p` / `m a p` | textobject.paragraph | Core | P1 | Select inside/around paragraph. |
 | `z f` | fold.close | Delegate | P2 | **Wisp extra** (Helix has no folding). VS Code fold command. |
 | `z o` | fold.open | Delegate | P2 | **Wisp extra.** VS Code unfold command. |
+| `z z` / `z c` | view.center | Adapter | P1 | `revealLine` at center for the primary cursor. |
+| `z t` | view.top | Adapter | P1 | `revealLine` at top for the primary cursor. |
+| `z b` | view.bottom | Adapter | P1 | `revealLine` at bottom for the primary cursor. |
+| `z j` | view.scrollDown | Adapter | P1 | `editorScroll` down `<n>` lines, keeping the cursor in view. |
+| `z k` | view.scrollUp | Adapter | P1 | `editorScroll` up `<n>` lines, keeping the cursor in view. |
 | `ctrl-u` | page.halfUp | Adapter | P1 | Scroll the view half a page up and move every cursor by the same lines; extends in select mode. |
 | `ctrl-d` | page.halfDown | Adapter | P1 | Scroll the view half a page down and move every cursor by the same lines; extends in select mode. |
 | `ctrl-n` | snippet.next/completion.next | Delegate | P2 | Context dependent. |
@@ -112,11 +142,16 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 
 - `G` without a count goes to the last line. Helix's `G` (`goto_line`) does nothing without a count.
 - Half-page moves (`ctrl-u`/`ctrl-d`) count logical lines; Helix counts visual (wrapped) lines.
+- Delegated keys ignore counts, except `z j`/`z k` and `g t`/`g b`. Helix repeats `g n`/`g p`, `>`/`<`, `J`, `alt-o`/`alt-i` and `ctrl-o`/`ctrl-i` by the count.
+- `alt-o`/`alt-i` use VS Code smart select, which follows language-server ranges rather than Helix's tree-sitter nodes.
+- `z j`/`z k` with several cursors keep them all but may leave them off-screen: VS Code's keep-cursor-in-view drops secondary cursors, so it only applies to one cursor.
+- `space F` is the same as `space f`; `space D` opens the Problems panel and `space g` the Source Control view instead of pickers.
+- `Z` (Helix's sticky view mode) is not bound; press `z` before each view command.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.
   - `ctrl-w` (Helix window mode): close editor.
-  - `tab` (Helix jump forward): indent and snippets.
+  - `tab` (Helix jump forward): indent and snippets. Use `ctrl-i`.
 
 ## Prefix popup
 

@@ -540,6 +540,78 @@
         "command": "wisp-vscode.key",
         "args": "T",
         "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "=",
+        "command": "wisp-vscode.key",
+        "args": "=",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": ".",
+        "command": "wisp-vscode.key",
+        "args": ".",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+j",
+        "command": "wisp-vscode.key",
+        "args": "J",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+s",
+        "command": "wisp-vscode.key",
+        "args": "S",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+c",
+        "command": "wisp-vscode.key",
+        "args": "C",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+o",
+        "command": "wisp-vscode.key",
+        "args": "alt-o",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+i",
+        "command": "wisp-vscode.key",
+        "args": "alt-i",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+up",
+        "command": "wisp-vscode.key",
+        "args": "alt-up",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "alt+down",
+        "command": "wisp-vscode.key",
+        "args": "alt-down",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "ctrl+o",
+        "command": "wisp-vscode.key",
+        "args": "ctrl-o",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "ctrl+i",
+        "command": "wisp-vscode.key",
+        "args": "ctrl-i",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "ctrl+c",
+        "command": "wisp-vscode.key",
+        "args": "ctrl-c",
+        "when": "editorTextFocus && wisp.mode != insert"
       }
     ]
   },

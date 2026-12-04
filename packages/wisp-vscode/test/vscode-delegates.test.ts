@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
-import { delegateCommands } from '../src/vscode/delegates.js'
+import { delegateCommands, type AdapterCommand } from '../src/vscode/delegates.js'
 import type { DelegateCommand } from '../src/core/types.js'
 
-const expected: DelegateCommand[] = [
+const expected: Exclude<DelegateCommand, AdapterCommand>[] = [
   'undo',
   'redo',
   'find.open',
@@ -44,6 +44,31 @@ const expected: DelegateCommand[] = [
   'fold.open',
   'page.halfUp',
   'page.halfDown',
+  'edit.indent',
+  'edit.unindent',
+  'edit.format',
+  'edit.joinLines',
+  'edit.lastModification',
+  'selection.expand',
+  'selection.shrink',
+  'jump.back',
+  'jump.forward',
+  'comment.block',
+  'lsp.typeDefinition',
+  'lsp.implementation',
+  'buffer.next',
+  'buffer.prev',
+  'buffer.lastAccessed',
+  'view.top',
+  'view.center',
+  'view.bottom',
+  'view.scrollUp',
+  'view.scrollDown',
+  'change.next',
+  'change.prev',
+  'symbol.workspace',
+  'diagnostic.workspace',
+  'scm.changedFiles',
 ]
 
 describe('vscode delegate command map', () => {

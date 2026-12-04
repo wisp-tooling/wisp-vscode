@@ -31,7 +31,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `h`/`l` and left/right arrows move from selection head without skipping active selections.
 - [ ] repeated `x` extends by full lines.
 - [ ] `%` selects full file.
-- [ ] `ctrl-u` / `ctrl-d` page up/down in normal mode.
+- [ ] `ctrl-u` / `ctrl-d` move half a page in normal mode.
 
 ## Match/surround
 
@@ -53,6 +53,13 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `space d` opens document diagnostics picker.
 - [ ] `space s` opens document symbols picker.
 - [ ] `space c` toggles comment.
+- [ ] `>` / `<` indent/outdent, `=` formats the selection, `J` joins lines.
+- [ ] `alt-o` / `alt-i` (and `alt-up` / `alt-down`) expand/shrink the selection; `ctrl-o` / `ctrl-i` jump back/forward; `ctrl-c` toggles comment.
+- [ ] `gy` / `gi` go to type definition / implementation; `gn` / `gp` cycle editors; `ga` twice returns to the starting file; `g.` goes to the last edit.
+- [ ] `gt` / `gc` / `gb` put the cursor on the top/middle/bottom visible line (respecting `editor.cursorSurroundingLines`); `3gt` lands 2 lines below `gt`; in select mode they extend.
+- [ ] `zz` / `zc`, `zt`, `zb` align the view on the cursor; `zj` / `zk` scroll by a line (`3zj` by three) and keep a single cursor in view.
+- [ ] `]g` / `[g` jump to the next/previous changed hunk.
+- [ ] `space F`, `space S`, `space D`, `space g`, `space C` open quick open, workspace symbols, Problems, Source Control, and toggle block comment.
 - [ ] `r<char>` replaces selections with a repeated character.
 - [ ] `R` replaces selections with the extension-local yank register.
 - [ ] `y`, `Y`, `p`, and `P` use the extension-local yank register.

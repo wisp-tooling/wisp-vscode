@@ -32,6 +32,18 @@ describe('extension keybindings', () => {
     expect(has('ctrl+d', 'ctrl-d')).toBe(true)
   })
 
+  test('captures helix delegate keys', () => {
+    expect(has('=', '=')).toBe(true)
+    expect(has('shift+j', 'J')).toBe(true)
+    expect(has('alt+o', 'alt-o')).toBe(true)
+    expect(has('alt+i', 'alt-i')).toBe(true)
+    expect(has('alt+up', 'alt-up')).toBe(true)
+    expect(has('alt+down', 'alt-down')).toBe(true)
+    expect(has('ctrl+o', 'ctrl-o')).toBe(true)
+    expect(has('ctrl+i', 'ctrl-i')).toBe(true)
+    expect(has('ctrl+c', 'ctrl-c')).toBe(true)
+  })
+
   test('captures search keys', () => {
     expect(has('/', '/')).toBe(true)
     expect(has('shift+/', '?')).toBe(true)

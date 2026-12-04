@@ -1,6 +1,9 @@
 import type { DelegateCommand } from '../core/types.js'
 
-export const delegateCommands: Record<DelegateCommand, string> = {
+// Handled entirely by the adapter with no single VS Code command behind them.
+export type AdapterCommand = 'window.top' | 'window.center' | 'window.bottom'
+
+export const delegateCommands: Record<Exclude<DelegateCommand, AdapterCommand>, string> = {
   undo: 'undo',
   redo: 'redo',
   'find.open': 'actions.find',
@@ -42,4 +45,29 @@ export const delegateCommands: Record<DelegateCommand, string> = {
   'fold.open': 'editor.unfold',
   'page.halfUp': 'editorScroll',
   'page.halfDown': 'editorScroll',
+  'edit.indent': 'editor.action.indentLines',
+  'edit.unindent': 'editor.action.outdentLines',
+  'edit.format': 'editor.action.formatSelection',
+  'edit.joinLines': 'editor.action.joinLines',
+  'edit.lastModification': 'workbench.action.navigateToLastEditLocation',
+  'selection.expand': 'editor.action.smartSelect.expand',
+  'selection.shrink': 'editor.action.smartSelect.shrink',
+  'jump.back': 'workbench.action.navigateBack',
+  'jump.forward': 'workbench.action.navigateForward',
+  'comment.block': 'editor.action.blockComment',
+  'lsp.typeDefinition': 'editor.action.goToTypeDefinition',
+  'lsp.implementation': 'editor.action.goToImplementation',
+  'buffer.next': 'workbench.action.nextEditor',
+  'buffer.prev': 'workbench.action.previousEditor',
+  'buffer.lastAccessed': 'vscode.open',
+  'view.top': 'revealLine',
+  'view.center': 'revealLine',
+  'view.bottom': 'revealLine',
+  'view.scrollUp': 'editorScroll',
+  'view.scrollDown': 'editorScroll',
+  'change.next': 'workbench.action.editor.nextChange',
+  'change.prev': 'workbench.action.editor.previousChange',
+  'symbol.workspace': 'workbench.action.showAllSymbols',
+  'diagnostic.workspace': 'workbench.actions.view.problems',
+  'scm.changedFiles': 'workbench.view.scm',
 }
