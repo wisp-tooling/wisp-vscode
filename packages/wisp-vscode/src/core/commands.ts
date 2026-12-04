@@ -238,7 +238,15 @@ const delegates: Record<string, DelegateCommand> = {
   'space w L': 'group.moveRight',
 }
 
+// A count applies to the next command only; keep it while it is being typed or a prefix is pending.
 export function dispatch(input: EditorState, key: string): DispatchResult {
+  const result = dispatchCommand(input, key)
+  const typingCount = (input.pending ?? []).length === 0 && /^[0-9]$/.test(key)
+  if (typingCount || result.state.pending !== undefined || result.state.count === undefined) return result
+  return { ...result, state: { ...result.state, count: undefined } }
+}
+
+function dispatchCommand(input: EditorState, key: string): DispatchResult {
   let state = normalizeState(input)
 
   if (key === 'escape' || key === 'ctrl-[') return { kind: 'state', state: withMode(state, 'normal') }

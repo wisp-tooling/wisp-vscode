@@ -239,4 +239,6 @@ Counts are supported for core motions:
 
 Multi-digit counts are supported, e.g. `10h`.
 
+A count applies to the next command only, whether or not that command uses it. It survives prefix keys (`g`, `m`, `f`, …) until the command completes.
+
 Full operator/motion count semantics are deferred.

@@ -70,5 +70,29 @@
     "selections": [{ "anchor": 0, "head": 0 }],
     "keys": ["2", "G", "j"],
     "want": { "text": "abc\ndef\nghi\njkl\n", "mode": "normal", "selections": [{ "anchor": 8, "head": 8 }] }
+  },
+  {
+    "name": "count is consumed by g h",
+    "text": "abc\ndef\nghi\njkl\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["2", "g", "h", "j"],
+    "want": { "text": "abc\ndef\nghi\njkl\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "count is consumed by y",
+    "text": "abc\ndef\nghi\njkl\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["2", "y", "j"],
+    "want": { "text": "abc\ndef\nghi\njkl\n", "mode": "normal", "selections": [{ "anchor": 5, "head": 5 }] }
+  },
+  {
+    "name": "count is consumed by r",
+    "text": "abcdef\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["2", "r", "x", "l"],
+    "want": { "text": "axcdef\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 3 }] }
   }
 ]
