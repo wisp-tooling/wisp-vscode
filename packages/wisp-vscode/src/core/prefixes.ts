@@ -6,7 +6,7 @@ export type PrefixHint = {
 const hints: Record<string, PrefixHint[]> = {
   g: [
     { key: 'g', label: 'go to file start' },
-    { key: 'e', label: 'go to file end' },
+    { key: 'e', label: 'go to last line' },
     { key: 'h', label: 'go to line start' },
     { key: 'l', label: 'go to line end' },
     { key: 's', label: 'go to first non-whitespace' },

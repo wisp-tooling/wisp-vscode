@@ -1,4 +1,4 @@
-import { clamp, lastLineStart, lineColToOffset, lineRangeAt, lineStarts, offsetToLineCol } from './buffer.js'
+import { clamp, lineColToOffset, lineRangeAt, lineStarts, offsetToLineCol } from './buffer.js'
 import { cursor, endOf, replaceSelections, startOf } from './selection.js'
 import type { EditorState, Selection } from './types.js'
 
@@ -174,8 +174,9 @@ export function gotoFileStart(state: EditorState): EditorState {
   return replaceSelections(state, (sel) => gotoTarget(state, sel, 0))
 }
 
+// Helix goto_last_line (ge): start of the last line, skipping the empty line after a trailing newline.
 export function gotoFileEnd(state: EditorState): EditorState {
-  return replaceSelections(state, (sel) => gotoTarget(state, sel, lastLineStart(state.text)))
+  return gotoLine(state, Number.MAX_SAFE_INTEGER)
 }
 
 // Helix goto_line: 1-based line, clamped to the last line, skipping the empty line after a trailing newline.
@@ -192,10 +193,6 @@ export function windowLine(top: number, bottom: number, scrolloff: number, count
   const off = Math.min(scrolloff, Math.floor((bottom - top) / 2))
   const line = align === 'top' ? top + off + count - 1 : align === 'center' ? top + Math.floor((bottom - top) / 2) : bottom - off - (count - 1)
   return clamp(line, top + off, bottom - off)
-}
-
-export function gotoFileLastLineEnd(state: EditorState): EditorState {
-  return replaceSelections(state, (sel) => gotoTarget(state, sel, state.text.length))
 }
 
 export function gotoLineStart(state: EditorState): EditorState {

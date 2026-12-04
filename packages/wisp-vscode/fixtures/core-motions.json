@@ -112,12 +112,28 @@
     "want": { "text": "abc\ndef", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
   },
   {
-    "name": "ge goes to end of file",
+    "name": "G skips the blank line after a trailing newline",
+    "text": "abc\ndef\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["G"],
+    "want": { "text": "abc\ndef\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "ge goes to last line start, skipping a blank last line",
     "text": "abc\ndef\n",
     "mode": "normal",
     "selections": [{ "anchor": 1, "head": 1 }],
     "keys": ["g", "e"],
-    "want": { "text": "abc\ndef\n", "mode": "normal", "selections": [{ "anchor": 8, "head": 8 }] }
+    "want": { "text": "abc\ndef\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "ge extends to last line start in select mode",
+    "text": "abc\ndef\nghi",
+    "mode": "select",
+    "selections": [{ "anchor": 1, "head": 1 }],
+    "keys": ["g", "e"],
+    "want": { "text": "abc\ndef\nghi", "mode": "select", "selections": [{ "anchor": 1, "head": 8 }] }
   },
   {
     "name": "gh goes to line start",

@@ -16,7 +16,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 
 - [ ] Press `g` and confirm concise pending indicator appears in status bar and richer QuickPick opens.
 - [ ] `g g` moves to file start without requiring Enter in the QuickPick.
-- [ ] `g e` moves to file end.
+- [ ] `g e` moves to the start of the last line (not the blank line after a trailing newline).
 - [ ] `g h` / `g l` / `g s` execute correctly without requiring Enter.
 - [ ] `g w` shows visible word jump labels.
 - [ ] Typing a valid two-character `g w` label selects the target word.

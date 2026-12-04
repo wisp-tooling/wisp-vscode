@@ -59,8 +59,8 @@ Priority table for the VS Code extension.
 | `u` | undo | Delegate | P0 | `undo`. |
 | `U` | redo | Delegate | P1 | `redo`. |
 | `g g` | goto.file.start | Core | P0 | `<n>gg` goes to the start of line n. |
-| `G` | goto.line | Core | P0 | `<n>G` goes to the start of line n. **Deviation:** plain `G` goes to the start of the last line. |
-| `g e` | goto.file.end | Core | P0 | End of file. |
+| `G` | goto.line | Core | P0 | `<n>G` goes to the start of line n. **Deviation:** plain `G` goes to the start of the last line, like `g e`. |
+| `g e` | goto.lastLine | Core | P0 | Start of the last line, skipping a blank last line. |
 | `g h` | goto.line.start | Core | P0 | |
 | `g l` | goto.line.end | Core | P0 | Before newline. |
 | `g s` | goto.line.firstNonWhitespace | Core | P0 | |

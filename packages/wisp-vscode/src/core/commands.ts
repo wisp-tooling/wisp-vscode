@@ -1,4 +1,4 @@
-import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWordEnd, moveLongWordNext, moveLongWordPrev, moveLongWordEnd, selectLine, selectFile, gotoFileStart, gotoFileEnd, gotoFileLastLineEnd, gotoLine, gotoLineStart, gotoLineEnd, gotoFirstNonWhitespace, insertAtLineStart, insertAtLineEnd, findChar } from './motions.js'
+import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWordEnd, moveLongWordNext, moveLongWordPrev, moveLongWordEnd, selectLine, selectFile, gotoFileStart, gotoFileEnd, gotoLine, gotoLineStart, gotoLineEnd, gotoFirstNonWhitespace, insertAtLineStart, insertAtLineEnd, findChar } from './motions.js'
 import { lineRangeAt } from './buffer.js'
 import { cursor, endOf, normalizeState, replaceSelections, startOf } from './selection.js'
 import { deleteSurround, gotoMatchingBracket, replaceSurround, selectSurround, selectTextObject, surroundSelections } from './surround.js'
@@ -376,7 +376,7 @@ function dispatchCommand(input: EditorState, key: string): DispatchResult {
       return { kind: 'state', state: commandState.count === undefined ? gotoFileStart(cleared) : gotoLine(cleared, commandState.count) }
     }
     case 'g e':
-      return { kind: 'state', state: gotoFileLastLineEnd(commandState) }
+      return { kind: 'state', state: gotoFileEnd(commandState) }
     case 'g h':
       return { kind: 'state', state: gotoLineStart(commandState) }
     case 'g l':

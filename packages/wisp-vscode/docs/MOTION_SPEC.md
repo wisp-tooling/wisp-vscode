@@ -116,13 +116,11 @@ MVP: in normal mode collapse to offset `0`; in select mode extend `head` to offs
 
 ### `G`
 
-Move/select last line.
-
-MVP: in normal mode collapse to start of last line; in select mode extend `head` to start of last line.
+`<n>G` goes to the start of line n. Plain `G` goes to the start of the last line, like `g e`.
 
 ### `g e`
 
-Go to end of file.
+Go to the start of the last line, skipping the empty line after a trailing newline (Helix `goto_last_line`). In select mode, keep `anchor` fixed and move `head`.
 
 ### `g h`
 
