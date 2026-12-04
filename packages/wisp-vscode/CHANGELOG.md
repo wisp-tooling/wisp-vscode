@@ -18,7 +18,8 @@ All notable changes to this extension will be documented here.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.
 - `g e` goes to the start of the last line (skipping a blank last line), like Helix. It went to the end of the file. Plain `G` skips the blank last line too.
 - `<n>G` and `<n>gg` go to line n, like Helix. Plain `G` still goes to the last line (Helix's `G` needs a count).
-- Fixed a count carrying over to the next key after commands that don't use it (`x`, `%`, `y`, `p`, `r`, `f`, `g h`, `m m`, …), e.g. `3x` then `j` moved 3 lines.
+- Counts for `x` (select n lines), `f`/`t`/`F`/`T` (nth match) and `p`/`P`/`R` (paste n times), like Helix. `x` now selects every line a selection touches, not just the cursor's line.
+- Fixed a count carrying over to the next key after commands that don't use it (`%`, `y`, `r`, `g h`, `m m`, …), e.g. `2y` then `j` moved 2 lines.
 - Edits (`d`, `c`, `p`, `r`, surround, …) replace only the changed text instead of the whole document, so breakpoints, folds, markers and other views keep their place and large files stay fast.
 - New icon, replacing the draft.
 - `space k` shows hover and `space h` selects references to the symbol, matching Helix. `space h` previously showed hover.

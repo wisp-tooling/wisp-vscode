@@ -102,7 +102,7 @@ Line-boundary behavior matches lowercase word motions: trailing whitespace does 
 
 ### `x`
 
-Select current line including newline when available.
+Select every line the selection touches, including the newline when available. If those lines are already fully selected, extend by one more line. A count selects count − 1 extra lines (or count more when already line-selected), stopping at the end of the file.
 
 ### `%`
 
@@ -234,6 +234,10 @@ Counts are supported for core motions:
 - `h/j/k/l`
 - `w/b/e`
 - `W/B/E`
+- `x`: select count lines
+- `f/t/F/T`: go to the nth match on the line; stay put if there are fewer
+- `p/P/R`: paste the yanked text count times
+- `G`/`g g`: go to line count
 
 Multi-digit counts are supported, e.g. `10h`.
 

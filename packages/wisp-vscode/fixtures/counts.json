@@ -94,5 +94,77 @@
     "selections": [{ "anchor": 1, "head": 1 }],
     "keys": ["2", "r", "x", "l"],
     "want": { "text": "axcdef\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 3 }] }
+  },
+  {
+    "name": "count x selects count lines",
+    "text": "a\nb\nc\nd\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["3", "x"],
+    "want": { "text": "a\nb\nc\nd\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 6 }] }
+  },
+  {
+    "name": "count x on selected lines extends count more lines",
+    "text": "a\nb\nc\nd\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["x", "2", "x"],
+    "want": { "text": "a\nb\nc\nd\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 6 }] }
+  },
+  {
+    "name": "count x stops at the last line",
+    "text": "a\nb\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["5", "x"],
+    "want": { "text": "a\nb\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 4 }] }
+  },
+  {
+    "name": "count f goes to the nth match",
+    "text": "a-b-c-d\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["2", "f", "-"],
+    "want": { "text": "a-b-c-d\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 3 }] }
+  },
+  {
+    "name": "count t stops before the nth match",
+    "text": "a-b-c-d\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["3", "t", "-"],
+    "want": { "text": "a-b-c-d\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 4 }] }
+  },
+  {
+    "name": "count F goes to the nth previous match",
+    "text": "a-b-c-d\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 6, "head": 6 }],
+    "keys": ["2", "F", "-"],
+    "want": { "text": "a-b-c-d\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 3 }] }
+  },
+  {
+    "name": "count f stays put with fewer matches",
+    "text": "a-b\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 0 }],
+    "keys": ["3", "f", "-"],
+    "want": { "text": "a-b\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 0 }] }
+  },
+  {
+    "name": "count p pastes count times",
+    "text": "abc def\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 3 }],
+    "keys": ["y", "3", "p"],
+    "want": { "text": "abcabcabcabc def\n", "mode": "normal", "selections": [{ "anchor": 3, "head": 12 }], "yanked": ["abc"] }
+  },
+  {
+    "name": "count R replaces with the yanked text count times",
+    "text": "abc def ghi\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 0, "head": 3 }],
+    "keys": ["y", "l", "w", "2", "R"],
+    "want": { "text": "abc abcabcghi\n", "mode": "normal", "selections": [{ "anchor": 4, "head": 10 }], "yanked": ["abc"] }
   }
 ]

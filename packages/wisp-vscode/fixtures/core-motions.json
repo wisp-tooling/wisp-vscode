@@ -80,6 +80,14 @@
     "want": { "text": "abc\ndef\nghi\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 12 }] }
   },
   {
+    "name": "x selects every line a partial selection touches",
+    "text": "abc\ndef\nghi\n",
+    "mode": "normal",
+    "selections": [{ "anchor": 1, "head": 5 }],
+    "keys": ["x"],
+    "want": { "text": "abc\ndef\nghi\n", "mode": "normal", "selections": [{ "anchor": 0, "head": 8 }] }
+  },
+  {
     "name": "percent selects whole file",
     "text": "abc\ndef\n",
     "mode": "normal",

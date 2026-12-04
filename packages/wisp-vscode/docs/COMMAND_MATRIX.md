@@ -27,14 +27,14 @@ Priority table for the VS Code extension.
 | `w` | move.word.next | Core | P0 | Selection-first. |
 | `b` | move.word.prev | Core | P0 | Selection-first. |
 | `e` | move.word.end | Core | P1 | Selection-first. |
-| `f<char>` | find.nextChar | Core | P0 | Find next char on current line. |
-| `F<char>` | find.prevChar | Core | P0 | Find previous char on current line. |
-| `t<char>` | find.tillNextChar | Core | P0 | Move before next char on current line. |
-| `T<char>` | find.tillPrevChar | Core | P0 | Move after previous char on current line. |
+| `f<char>` | find.nextChar | Core | P0 | Find next char on current line; count finds the nth. **Deviation** |
+| `F<char>` | find.prevChar | Core | P0 | Find previous char on current line; count finds the nth. **Deviation** |
+| `t<char>` | find.tillNextChar | Core | P0 | Move before next char on current line; count uses the nth. **Deviation** |
+| `T<char>` | find.tillPrevChar | Core | P0 | Move after previous char on current line; count uses the nth. **Deviation** |
 | `W` | move.WORD.next | Core | P1 | Non-whitespace WORD semantics. |
 | `B` | move.WORD.prev | Core | P1 | Non-whitespace WORD semantics. |
 | `E` | move.WORD.end | Core | P1 | Non-whitespace WORD semantics. |
-| `x` | select.line | Core | P0 | Include newline if possible. |
+| `x` | select.line | Core | P0 | Select the lines the selection touches; extend if already line-selected. Count selects n lines. |
 | `%` | select.file | Core | P0 | Whole file. |
 | `,` | selection.keepPrimary | Core | P0 | Keep only the primary selection. |
 | `;` | selection.collapse | Core | P0 | Collapse every selection to a cursor at its head. |
@@ -90,11 +90,11 @@ Priority table for the VS Code extension.
 | `*` | search.selection | Adapter | P1 | Search current selection/word. |
 | `s` | search.selectInSelections | Adapter | P1 | Select matches inside selections. |
 | `r <char>` | replace.char | Core | P0 | Replace each selected character/range with char. |
-| `R` | replace.yanked | Core | P0 | Replace selections with extension yank register. |
+| `R` | replace.yanked | Core | P0 | Replace selections with extension yank register, count times. |
 | `y` | yank | Core | P0 | Yank selections to extension register. |
 | `Y` | yank.joined | Core | P1 | **Wisp extra.** Yank selections into one newline-joined extension register. |
-| `p` | paste.after | Core | P0 | Paste extension register after selections/cursors. |
-| `P` | paste.before | Core | P0 | Paste extension register before selections/cursors. |
+| `p` | paste.after | Core | P0 | Paste extension register after selections/cursors, count times. |
+| `P` | paste.before | Core | P0 | Paste extension register before selections/cursors, count times. |
 | `space y` | clipboard.yank | Adapter | P0 | Yank selections to system clipboard. |
 | `space p` | clipboard.pasteAfter | Adapter | P1 | Paste system clipboard after selections/cursors. |
 | `space P` | clipboard.pasteBefore | Adapter | P1 | Paste system clipboard before selections. |
@@ -177,6 +177,7 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `ctrl-a`/`ctrl-x` have no `#` register form (Helix's `"#` adds 1 more per selection); Wisp has no registers.
 - `S`/`K`/`alt-K` use JavaScript regex syntax (Helix uses Rust's) and only search each selection's text, so `^`/`$` also match at selection edges. The prompt has no live preview or history.
 - `&` counts each character as one column (tabs expand to the tab size); Helix counts wide characters as two.
+- `f`/`t`/`F`/`T` search only the current line and move the cursor in normal mode. Helix searches past the line and selects from the cursor to the target.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.

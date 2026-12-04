@@ -81,16 +81,17 @@ function replaceSelectionsWithChar(state: EditorState, char: string): EditorStat
   return replaceSelectionsWithTexts(state, state.selections.map((sel) => char.repeat(Math.max(1, endOf(sel) - startOf(sel)))))
 }
 
-function replaceSelectionsWithYanked(state: EditorState): EditorState {
+// Helix replace_with_yanked (R) and paste (p/P) repeat the register value count times.
+function replaceSelectionsWithYanked(state: EditorState, count = 1): EditorState {
   const yanked = state.yanked && state.yanked.length > 0 ? state.yanked : ['']
-  return replaceSelectionsWithTexts(state, yanked)
+  return replaceSelectionsWithTexts(state, yanked.map((text) => text.repeat(count)))
 }
 
-function pasteSelections(state: EditorState, where: 'after' | 'before'): EditorState {
+function pasteSelections(state: EditorState, where: 'after' | 'before', count = 1): EditorState {
   const yanked = state.yanked && state.yanked.length > 0 ? state.yanked : ['']
   if (yanked.every((text) => text.length === 0)) return { ...withCountCleared(state), pending: undefined }
   const ordered = state.selections
-    .map((sel, index) => ({ sel, index, at: pastePoint(sel, where, state.text.length), text: yanked[index] ?? yanked[state.primary] ?? yanked[0]! }))
+    .map((sel, index) => ({ sel, index, at: pastePoint(sel, where, state.text.length), text: (yanked[index] ?? yanked[state.primary] ?? yanked[0]!).repeat(count) }))
     .sort((a, b) => b.at - a.at)
   let text = state.text
   const nextSelections = state.selections.map((selection) => ({ ...selection }))
@@ -304,7 +305,7 @@ function dispatchCommand(input: EditorState, key: string): DispatchResult {
     case 'E':
       return { kind: 'state', state: withCountCleared(repeatMotion(commandState, count, moveLongWordEnd)) }
     case 'x':
-      return { kind: 'state', state: selectLine(commandState) }
+      return { kind: 'state', state: selectLine(commandState, count) }
     case '%':
       return { kind: 'state', state: selectFile(commandState) }
     case ',':
@@ -316,11 +317,11 @@ function dispatchCommand(input: EditorState, key: string): DispatchResult {
     case 'Y':
       return { kind: 'state', state: yankJoinedSelections(commandState) }
     case 'R':
-      return { kind: 'state', state: replaceSelectionsWithYanked(commandState) }
+      return { kind: 'state', state: replaceSelectionsWithYanked(commandState, count) }
     case 'p':
-      return { kind: 'state', state: pasteSelections(commandState, 'after') }
+      return { kind: 'state', state: pasteSelections(commandState, 'after', count) }
     case 'P':
-      return { kind: 'state', state: pasteSelections(commandState, 'before') }
+      return { kind: 'state', state: pasteSelections(commandState, 'before', count) }
     case 'd':
       return { kind: 'state', state: withMode(deleteSelections(commandState), 'normal') }
     case 'c':
@@ -394,7 +395,7 @@ function dispatchCommand(input: EditorState, key: string): DispatchResult {
   if (pending.length === 1 && ['f', 'F', 't', 'T'].includes(pending[0]!)) {
     const direction = pending[0] === 'f' || pending[0] === 't' ? 1 : -1
     const till = pending[0] === 't' || pending[0] === 'T'
-    return { kind: 'state', state: findChar(commandState, key, direction, till) }
+    return { kind: 'state', state: findChar(commandState, key, direction, till, count) }
   }
 
   if (pending.length === 2 && pending[0] === 'm' && pending[1] === 's') {

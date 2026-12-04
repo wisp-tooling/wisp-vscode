@@ -148,17 +148,21 @@ export function moveLongWordEnd(state: EditorState): EditorState {
   })
 }
 
-export function selectLine(state: EditorState): EditorState {
+// Helix extend_line_below (x): select every line the selection touches plus count - 1 more,
+// or count more when those lines are already fully selected.
+export function selectLine(state: EditorState, count = 1): EditorState {
+  const starts = lineStarts(state.text)
+  const lineStart = (line: number) => (line < starts.length ? starts[line]! : state.text.length)
+  const lineOf = (offset: number) => offsetToLineCol(state.text, offset).line
   return replaceSelections(state, (sel) => {
-    const start = startOf(sel)
-    const end = endOf(sel)
-    const selectedEndLine = lineRangeAt(state.text, Math.max(start, end - 1))
-    if (start === lineRangeAt(state.text, start).start && end === selectedEndLine.end && end < state.text.length) {
-      return { anchor: start, head: lineRangeAt(state.text, end).end }
-    }
-
-    const current = lineRangeAt(state.text, sel.head)
-    return { anchor: current.start, head: current.end }
+    const from = startOf(sel)
+    const to = endOf(sel)
+    const startLine = lineOf(from)
+    const endLine = lineOf(Math.max(from, to - 1))
+    const start = lineStart(startLine)
+    const end = lineStart(endLine + 1)
+    const extra = from === start && to === end && to > from ? count : count - 1
+    return { anchor: start, head: lineStart(endLine + 1 + extra) }
   })
 }
 
@@ -220,13 +224,15 @@ export function insertAtLineEnd(state: EditorState): EditorState {
   return replaceSelections(state, (sel) => cursor(lineRangeAt(state.text, sel.head).endNoNewline))
 }
 
-export function findChar(state: EditorState, char: string, direction: -1 | 1, till: boolean): EditorState {
+// Helix find_char with a count goes to the nth match and stays put when there are fewer.
+export function findChar(state: EditorState, char: string, direction: -1 | 1, till: boolean, count = 1): EditorState {
   return replaceSelections(state, (sel) => {
     const line = lineRangeAt(state.text, sel.head)
     let pos = sel.head + direction
+    let remaining = count
     const limit = direction > 0 ? line.endNoNewline : line.start - 1
     while (direction > 0 ? pos < limit : pos > limit) {
-      if (state.text[pos] === char) {
+      if (state.text[pos] === char && --remaining === 0) {
         const target = till ? pos - direction : pos
         return state.mode === 'select' ? { anchor: sel.anchor, head: target } : cursor(target)
       }

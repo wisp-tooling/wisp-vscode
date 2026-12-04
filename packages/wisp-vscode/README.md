@@ -72,7 +72,7 @@ The pure TypeScript core currently includes:
 - normal, insert, and select modes
 - `h`, `j`, `k`, `l`, arrow-equivalent movement, and Helix half-page `ctrl-u` / `ctrl-d` (view and cursors move together)
 - `w`, `b`, `e` word motions and `W`, `B`, `E` WORD motions with line-boundary behavior
-- count prefixes for core motions, including multi-digit counts and `<n>G` / `<n>gg` to go to line n
+- count prefixes for core motions, `x`, `f`/`t`, `p`/`P`/`R`, including multi-digit counts and `<n>G` / `<n>gg` to go to line n
 - `x`, `%`, `gg`, `G`, `ge`, `gh`, `gl`, `gs`, `gw` line/file/jump motions, and `gt` / `gc` / `gb` window top/center/bottom with scrolloff
 - `,` keep primary selection and `;` collapse selections
 - Helix selection and case keys: `~`, `` ` ``, `` alt-` ``, `C`/`alt-C`, `X`/`alt-x`, `alt-s`, `_`, `alt-;`, `alt-:`, `alt-,`, `(`/`)`, `alt-minus`, `]`/`[` `space`
