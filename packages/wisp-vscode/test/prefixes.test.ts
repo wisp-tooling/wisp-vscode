@@ -26,6 +26,11 @@ describe('prefix hints', () => {
     expect(prefixHints(['m', 's']).map((hint) => hint.key)).toContain('(')
   })
 
+  test('space w exposes Helix window mode hints', () => {
+    expect(prefixHints(['space']).map((hint) => hint.key)).toContain('w')
+    expect(prefixHints(['space', 'w']).map((hint) => hint.key)).toEqual(['w', 's', 'v', 't', 'q', 'o', 'h', 'j', 'k', 'l', 'H', 'J', 'K', 'L'])
+  })
+
   test('replace surround exposes target delimiter hints after source delimiter', () => {
     expect(prefixHints(['m', 'r', '(']).map((hint) => hint.key)).toContain('[')
   })

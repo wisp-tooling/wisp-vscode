@@ -8,6 +8,7 @@ All notable changes to this extension will be documented here.
 - `g` gains `y` type definition, `i` implementation, `t`/`c`/`b` window top/center/bottom (with scrolloff and count), `a` last accessed file, `n`/`p` next/previous buffer, `.` last modification.
 - `z` gains `z`/`c`/`t`/`b` align view and `j`/`k` scroll; `]g`/`[g` go to next/previous change.
 - `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment.
+- `space w` window mode, like Helix: `w` next, `s`/`v` split below/right, `t` transpose, `q` close, `o` only, `h`/`j`/`k`/`l` focus, `H`/`J`/`K`/`L` move.
 - `.`, `S` and `C` no longer type text in normal and select mode; they do nothing until their Helix commands land.
 - `ctrl-u`/`ctrl-d` move half a page, scrolling the view with every cursor, like Helix. They moved a full page.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.

@@ -86,6 +86,20 @@ export type DelegateCommand =
   | 'symbol.workspace'
   | 'diagnostic.workspace'
   | 'scm.changedFiles'
+  | 'group.next'
+  | 'group.splitDown'
+  | 'group.splitRight'
+  | 'group.transpose'
+  | 'group.close'
+  | 'group.only'
+  | 'group.focusLeft'
+  | 'group.focusDown'
+  | 'group.focusUp'
+  | 'group.focusRight'
+  | 'group.moveLeft'
+  | 'group.moveDown'
+  | 'group.moveUp'
+  | 'group.moveRight'
 
 export type DispatchResult =
   | { kind: 'state'; state: EditorState }

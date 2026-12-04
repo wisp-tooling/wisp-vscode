@@ -217,6 +217,20 @@ const delegates: Record<string, DelegateCommand> = {
   'space D': 'diagnostic.workspace',
   'space g': 'scm.changedFiles',
   'space C': 'comment.block',
+  'space w w': 'group.next',
+  'space w s': 'group.splitDown',
+  'space w v': 'group.splitRight',
+  'space w t': 'group.transpose',
+  'space w q': 'group.close',
+  'space w o': 'group.only',
+  'space w h': 'group.focusLeft',
+  'space w j': 'group.focusDown',
+  'space w k': 'group.focusUp',
+  'space w l': 'group.focusRight',
+  'space w H': 'group.moveLeft',
+  'space w J': 'group.moveDown',
+  'space w K': 'group.moveUp',
+  'space w L': 'group.moveRight',
 }
 
 export function dispatch(input: EditorState, key: string): DispatchResult {
@@ -368,6 +382,10 @@ export function dispatch(input: EditorState, key: string): DispatchResult {
 
   if (seq === 'm s' || seq === 'm i' || seq === 'm a' || seq === 'm d') {
     return { kind: 'state', state: { ...state, pending: ['m', key] } }
+  }
+
+  if (seq === 'space w') {
+    return { kind: 'state', state: { ...state, pending: ['space', 'w'] } }
   }
 
   if (seq === 'm r') {

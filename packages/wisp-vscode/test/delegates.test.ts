@@ -90,6 +90,20 @@ const cases: Array<{ keys: string[]; command: DelegateCommand }> = [
   { keys: ['space', 'D'], command: 'diagnostic.workspace' },
   { keys: ['space', 'g'], command: 'scm.changedFiles' },
   { keys: ['space', 'C'], command: 'comment.block' },
+  { keys: ['space', 'w', 'w'], command: 'group.next' },
+  { keys: ['space', 'w', 's'], command: 'group.splitDown' },
+  { keys: ['space', 'w', 'v'], command: 'group.splitRight' },
+  { keys: ['space', 'w', 't'], command: 'group.transpose' },
+  { keys: ['space', 'w', 'q'], command: 'group.close' },
+  { keys: ['space', 'w', 'o'], command: 'group.only' },
+  { keys: ['space', 'w', 'h'], command: 'group.focusLeft' },
+  { keys: ['space', 'w', 'j'], command: 'group.focusDown' },
+  { keys: ['space', 'w', 'k'], command: 'group.focusUp' },
+  { keys: ['space', 'w', 'l'], command: 'group.focusRight' },
+  { keys: ['space', 'w', 'H'], command: 'group.moveLeft' },
+  { keys: ['space', 'w', 'J'], command: 'group.moveDown' },
+  { keys: ['space', 'w', 'K'], command: 'group.moveUp' },
+  { keys: ['space', 'w', 'L'], command: 'group.moveRight' },
 ]
 
 describe('delegate dispatch', () => {

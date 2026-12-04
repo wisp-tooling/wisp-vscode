@@ -100,6 +100,13 @@ Priority table for the VS Code extension.
 | `space d` | diagnostic.picker | Adapter/API | P1 | Current document diagnostic QuickPick. |
 | `space D` | diagnostic.workspace | Delegate | P1 | `workbench.actions.view.problems` (Problems panel). |
 | `space g` | scm.changedFiles | Delegate | P1 | `workbench.view.scm` (Source Control view). |
+| `space w w` | group.next | Delegate | P1 | `workbench.action.focusNextGroup`. |
+| `space w s` / `space w v` | group.splitDown / group.splitRight | Delegate | P1 | `workbench.action.splitEditorDown` / `splitEditorRight` (Helix hsplit / vsplit). |
+| `space w t` | group.transpose | Delegate | P2 | `workbench.action.toggleEditorGroupLayout`. |
+| `space w q` | group.close | Delegate | P1 | `workbench.action.closeGroup`. |
+| `space w o` | group.only | Delegate | P1 | `workbench.action.joinAllGroups`; keeps every editor open, like Helix keeps buffers. |
+| `space w h/j/k/l` | group.focusLeft/Down/Up/Right | Delegate | P1 | `workbench.action.focusLeftGroup` / `focusBelowGroup` / `focusAboveGroup` / `focusRightGroup`. |
+| `space w H/J/K/L` | group.moveLeft/Down/Up/Right | Delegate | P2 | `workbench.action.moveActiveEditorGroupLeft` / `Down` / `Up` / `Right`. |
 | `:` `w` / `w!` / `write` | file.save | Delegate | P1 | Helix-style write/save current file. Force is equivalent for now. |
 | `:` `wa` / `wa!` / `write-all` | file.saveAll | Delegate | P2 | Helix-style write all/save all files. Force is equivalent for now. |
 | `:` `q` / `quit` | file.close | Delegate | P1 | Helix-style quit/close active editor. |
@@ -147,10 +154,11 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `z j`/`z k` with several cursors keep them all but may leave them off-screen: VS Code's keep-cursor-in-view drops secondary cursors, so it only applies to one cursor.
 - `space F` is the same as `space f`; `space D` opens the Problems panel and `space g` the Source Control view instead of pickers.
 - `Z` (Helix's sticky view mode) is not bound; press `z` before each view command.
+- `space w` has no `ctrl-` or arrow aliases (the prefix popup can't capture them) and skips `f`/`F` (open file under cursor in a split) and `n` (new scratch split).
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.
-  - `ctrl-w` (Helix window mode): close editor.
+  - `ctrl-w` (Helix window mode): close editor. Use `space w`.
   - `tab` (Helix jump forward): indent and snippets. Use `ctrl-i`.
 
 ## Prefix popup
