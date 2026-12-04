@@ -42,6 +42,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `_` trims whitespace; `alt-;` flips, `alt-:` makes selections forward; `alt-,` drops the primary; `(` / `)` cycle the primary; `alt-minus` merges.
 - [ ] `] space` / `[ space` (type a space in the popup) add a blank line below/above without moving the cursor.
 - [ ] `alt-s`, `alt-x`, `alt-c`, `alt-d` aren't swallowed by the menu bar (`window.enableMenuBarMnemonics`).
+- [ ] `ctrl-a` / `ctrl-x` on the `5` of `15` give `16` / `14`; `miw` then `10 ctrl-a` on `15` gives `25`; on a selected `2021-03-01`, `ctrl-x` gives `2021-02-28`. In insert mode they still select all / cut.
 
 ## Match/surround
 

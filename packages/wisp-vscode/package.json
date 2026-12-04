@@ -690,6 +690,18 @@
         "command": "wisp-vscode.key",
         "args": "alt-minus",
         "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "ctrl+a",
+        "command": "wisp-vscode.key",
+        "args": "ctrl-a",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "ctrl+x",
+        "command": "wisp-vscode.key",
+        "args": "ctrl-x",
+        "when": "editorTextFocus && wisp.mode != insert"
       }
     ]
   },

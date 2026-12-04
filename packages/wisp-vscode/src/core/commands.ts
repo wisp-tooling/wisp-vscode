@@ -2,7 +2,7 @@ import { moveLeft, moveRight, moveVertical, moveWordNext, moveWordPrev, moveWord
 import { lineRangeAt } from './buffer.js'
 import { cursor, endOf, normalizeState, replaceSelections, startOf } from './selection.js'
 import { deleteSurround, gotoMatchingBracket, replaceSurround, selectSurround, selectTextObject, surroundSelections } from './surround.js'
-import { addNewlines, changeCase, copySelectionOnLine, ensureForward, extendToLineBounds, flipSelections, mergeSelections, removePrimary, rotatePrimary, shrinkToLineBounds, splitOnNewline, switchCase, trimSelections } from './transforms.js'
+import { addNewlines, changeCase, copySelectionOnLine, ensureForward, extendToLineBounds, flipSelections, incrementSelections, mergeSelections, removePrimary, rotatePrimary, shrinkToLineBounds, splitOnNewline, switchCase, trimSelections } from './transforms.js'
 import type { DelegateCommand, DispatchResult, EditorState, Selection } from './types.js'
 
 function withMode(state: EditorState, mode: EditorState['mode']): EditorState {
@@ -351,6 +351,10 @@ export function dispatch(input: EditorState, key: string): DispatchResult {
       return { kind: 'state', state: addNewlines(commandState, 'above', count) }
     case '] space':
       return { kind: 'state', state: addNewlines(commandState, 'below', count) }
+    case 'ctrl-a':
+      return { kind: 'state', state: incrementSelections(commandState, count) }
+    case 'ctrl-x':
+      return { kind: 'state', state: incrementSelections(commandState, -count) }
     case 'G': {
       const cleared = withCountCleared(commandState)
       return { kind: 'state', state: commandState.count === undefined ? gotoFileEnd(cleared) : gotoLine(cleared, commandState.count) }

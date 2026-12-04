@@ -52,6 +52,7 @@ Priority table for the VS Code extension.
 | `alt-,` | selection.removePrimary | Core | P1 | Drop the primary selection. |
 | `(` / `)` | selection.rotatePrimary | Core | P1 | Make the previous / next selection primary; `<n>` steps n. |
 | `alt-minus` | selection.merge | Core | P1 | Merge all selections into one, first start to last end. |
+| `ctrl-a` / `ctrl-x` | number.increment / decrement | Core | P1 | Add / subtract `<n>` to each selection that is exactly an integer (`0b`/`0o`/`0x`, `_` separators) or a date/time (days, or minutes when it has a time); a cursor uses its char. Replaces VS Code select all / cut in normal and select mode. |
 | `u` | undo | Delegate | P0 | `undo`. |
 | `U` | redo | Delegate | P1 | `redo`. |
 | `g g` | goto.file.start | Core | P0 | `<n>gg` goes to the start of line n. |
@@ -170,6 +171,7 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `space w` has no `ctrl-` or arrow aliases (the prefix popup can't capture them) and skips `f`/`F` (open file under cursor in a split) and `n` (new scratch split).
 - `C`/`alt-C` measure columns in characters; Helix uses visual columns, so they differ on lines with tabs.
 - `] space`/`[ space` add lines once per line when several selections share it; Helix adds them once per selection.
+- `ctrl-a`/`ctrl-x` have no `#` register form (Helix's `"#` adds 1 more per selection); Wisp has no registers.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:
   - `ctrl-b` / `ctrl-f` (Helix page up/down): `ctrl-b` is the Wisp PDE prefix; `ctrl-f` is find.
   - `ctrl-s` (Helix save selection to jumplist): save.

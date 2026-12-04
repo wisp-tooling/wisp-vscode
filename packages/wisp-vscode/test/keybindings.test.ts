@@ -64,6 +64,11 @@ describe('extension keybindings', () => {
     expect(has('alt+-', 'alt-minus')).toBe(true)
   })
 
+  test('captures helix increment keys', () => {
+    expect(has('ctrl+a', 'ctrl-a')).toBe(true)
+    expect(has('ctrl+x', 'ctrl-x')).toBe(true)
+  })
+
   test('captures search keys', () => {
     expect(has('/', '/')).toBe(true)
     expect(has('shift+/', '?')).toBe(true)

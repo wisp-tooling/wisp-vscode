@@ -1,4 +1,5 @@
 import { lineStarts } from './buffer.js'
+import { incrementDateTime, incrementInteger } from './increment.js'
 import { cursor, endOf, normalizeState, startOf } from './selection.js'
 import type { EditorState, Selection } from './types.js'
 
@@ -246,4 +247,33 @@ export function addNewlines(state: EditorState, where: 'above' | 'below', count:
     return directed(shift(startOf(sel), true), shift(endOf(sel), false), isBackward(sel))
   })
   return withSelections({ ...state, text }, selections, state.primary)
+}
+
+// Helix increment/decrement (ctrl-a / ctrl-x): each selection's whole text (a cursor: its char)
+// changes by amount if it is an integer or date/time. Helix makes every selection forward and
+// exits select mode, but only when something changed.
+export function incrementSelections(state: EditorState, amount: number): EditorState {
+  const order = state.selections.map((sel, index) => ({ sel, index })).sort((a, b) => startOf(a.sel) - startOf(b.sel))
+  const selections = state.selections.map((sel) => ({ ...sel }))
+  let text = ''
+  let last = 0
+  let delta = 0
+  let changed = false
+  for (const { sel, index } of order) {
+    const start = startOf(sel)
+    const end = isCollapsed(sel) ? Math.min(state.text.length, start + 1) : endOf(sel)
+    const fragment = state.text.slice(start, end)
+    const next = incrementInteger(fragment, amount) ?? incrementDateTime(fragment, amount)
+    const newStart = start + delta
+    const length = next === undefined ? end - start : next.length
+    selections[index] = isCollapsed(sel) && length <= 1 ? cursor(newStart) : { anchor: newStart, head: newStart + length }
+    if (next === undefined) continue
+    changed = true
+    text += state.text.slice(last, start) + next
+    last = end
+    delta += next.length - fragment.length
+  }
+  if (!changed) return { ...state, count: undefined, pending: undefined }
+  text += state.text.slice(last)
+  return { ...withSelections({ ...state, text }, selections, state.primary), mode: 'normal' }
 }
