@@ -15,11 +15,13 @@ VS Code positions use line + UTF-16 character. Convert to absolute UTF-16 offset
 
 ### core -> VS Code
 
-- If text changed, apply a single full-document replacement first for MVP.
+- If text changed, replace only the changed span: `changedSpan` (`src/core/diff.ts`) trims the
+  common prefix and suffix, never splitting `\r\n` or a surrogate pair. Multi-cursor edits become
+  one span from the first change to the last.
 - Then set `editor.selections` from core selections.
-- Later optimize edits to minimal ranges.
 
-Full replacement is acceptable for early correctness tests but may affect undo grouping. Optimize after MVP.
+Untouched text keeps its markers, breakpoints, folds and other views' cursors, and language servers
+receive a small incremental change.
 
 ## Insert mode
 
@@ -112,5 +114,5 @@ WISP NORMAL  space …
 - VS Code keybinding conflicts.
 - Some keys cannot be captured reliably on all platforms.
 - Multi-cursor behavior may differ from Wisp.
-- Full-document replacement can affect undo/performance.
+- Multi-cursor edits far apart still replace the whole span between them.
 - VS Code extensions use UTF-16 positions, not bytes.

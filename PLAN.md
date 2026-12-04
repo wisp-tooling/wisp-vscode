@@ -221,7 +221,7 @@ Goal: define a pure core boundary for delegated commands, then build the minimal
 
 - [x] Map VS Code document text/selections to `EditorState`.
 - [x] Dispatch core keys from VS Code commands.
-- [x] Apply MVP full-document replacement on text edits.
+- [x] Apply text edits as the minimal changed span (was full-document replacement).
 - [x] Restore VS Code selections from core selections.
 - [x] Set VS Code context keys for mode-specific keybindings.
 
@@ -245,4 +245,4 @@ Goal: define a pure core boundary for delegated commands, then build the minimal
 - Review per-keypress allocations and hot paths.
 - Avoid external executables and runtime dependencies.
 - Keep dependency list minimal and explicitly justified.
-- Optimize full-document replacement after MVP if needed.
+- Split far-apart multi-cursor edits into one edit per change if the single span proves costly.

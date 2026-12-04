@@ -1,5 +1,6 @@
 import * as vscode from 'vscode'
 import { dispatch } from '../core/commands.js'
+import { changedSpan } from '../core/diff.js'
 import { prefixHints } from '../core/prefixes.js'
 import type { EditorState, Mode, Selection } from '../core/types.js'
 import { delegateCommands } from './delegates.js'
@@ -158,9 +159,11 @@ function selectionToCore(document: vscode.TextDocument, selection: vscode.Select
 }
 
 async function applyState(editor: vscode.TextEditor, previous: EditorState, next: EditorState): Promise<void> {
-  if (previous.text !== next.text) {
-    const fullRange = new vscode.Range(editor.document.positionAt(0), editor.document.positionAt(previous.text.length))
-    await editor.edit((edit) => edit.replace(fullRange, next.text))
+  const change = changedSpan(previous.text, next.text)
+  if (change) {
+    const document = editor.document
+    const range = new vscode.Range(document.positionAt(change.start), document.positionAt(change.end))
+    await editor.edit((edit) => edit.replace(range, change.text))
   }
 
   editor.selections = next.selections.map((selection) => coreToSelection(editor.document, selection))
