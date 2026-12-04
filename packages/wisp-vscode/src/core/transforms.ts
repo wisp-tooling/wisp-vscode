@@ -288,6 +288,47 @@ export function helixRegex(input: string): RegExp | undefined {
   }
 }
 
+export type Match = { start: number; end: number }
+
+// Non-empty, non-overlapping matches of a global regex.
+export function regexMatches(text: string, regex: RegExp): Match[] {
+  const matches: Match[] = []
+  for (const match of text.matchAll(withFlags(regex, true))) {
+    const start = match.index ?? 0
+    if (match[0].length > 0) matches.push({ start, end: start + match[0].length })
+  }
+  return matches
+}
+
+// Helix search_impl: forward takes the first match from the end of the primary selection (a cursor
+// covers its char), backward the last match ending before its start; both wrap around.
+export function nextSearchMatch(matches: Match[], primary: Match, direction: -1 | 1): { match: Match; wrapped: boolean } | undefined {
+  if (direction > 0) {
+    const from = primary.end > primary.start ? primary.end : primary.start + 1
+    const match = matches.find((candidate) => candidate.start >= from)
+    if (match) return { match, wrapped: false }
+    return matches[0] && { match: matches[0], wrapped: true }
+  }
+  const before = matches.filter((candidate) => candidate.end <= primary.start)
+  const match = before[before.length - 1]
+  if (match) return { match, wrapped: false }
+  const last = matches[matches.length - 1]
+  return last && { match: last, wrapped: true }
+}
+
+const isSearchWordChar = (ch: string | undefined) => ch !== undefined && /[\p{L}\p{N}_]/u.test(ch)
+
+// Helix search_selection_detect_word_boundaries (*): escape each selection's text, add \b where it
+// starts or ends on a word boundary, drop duplicates and join with |.
+export function selectionSearchPattern(text: string, ranges: Match[]): string {
+  const patterns = ranges.map(({ start, end }) => {
+    const prefix = start < text.length && isSearchWordChar(text[start]) && !isSearchWordChar(text[start - 1]) ? '\\b' : ''
+    const suffix = end > 0 && end < text.length && isSearchWordChar(text[end - 1]) && !isSearchWordChar(text[end]) ? '\\b' : ''
+    return prefix + text.slice(start, end).replace(/[\\^$.*+?()[\]{}|]/g, '\\$&') + suffix
+  })
+  return [...new Set(patterns)].join('|')
+}
+
 function withFlags(regex: RegExp, global: boolean): RegExp {
   const flags = regex.flags.replace(/[gy]/g, '')
   return new RegExp(regex.source, global ? `${flags}g` : flags)

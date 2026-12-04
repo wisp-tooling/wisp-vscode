@@ -92,9 +92,10 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `;` collapses every selection to a cursor.
 - [ ] `u` invokes undo delegate.
 - [ ] `/`, `?`, `*`, `s`, `n`, `N` share extension search state.
-- [ ] `*` stores current selection/word without jumping until `n` or `N`.
-- [ ] `?` sets reverse direction so `n` moves backward and `N` moves forward.
-- [ ] `s` selects literal/regex matches inside current selections and defaults to previous query.
+- [ ] `/` with `fo+` selects the next `foo`; `Foo` only matches capitalised text; `(` shows `Invalid regex`.
+- [ ] `*` stores current selection/word without jumping until `n` or `N`; on `foo` it skips `foobar`.
+- [ ] After `?`, `n` still moves forward and `N` backward; passing the end shows `Wrapped around document`.
+- [ ] `s` selects regex matches inside current selections and defaults to previous query.
 - [ ] `g d` delegates to definition command.
 
 ## Viewport reveal

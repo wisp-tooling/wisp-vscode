@@ -193,18 +193,16 @@ MVP limitations:
 
 ## Search motions
 
-Current adapter keeps an extension-level last search query so `/`, `?`, `*`, `n`, and `N` share predictable state.
+The adapter keeps one last search pattern (Helix's `/` register) shared by `/`, `?`, `*`, `s`, `S`, `K`, `alt-K`, `n` and `N`.
 
-MVP behavior:
+- `/`: prompt for a regex and select the next match after the selection, wrapping around the document
+- `?`: prompt for a regex and select the previous match before the selection, wrapping around
+- `*`: set the pattern to the selections' escaped text, with `\b` where a selection starts or ends at a word boundary, without jumping; an empty selection uses the word under the cursor
+- `s`: defaults to the last pattern and updates it
+- `n`: next match, always forward
+- `N`: previous match, always backward
 
-- `/`: prompt for search query and select next match
-- `?`: prompt for search query, set reverse search direction, and select previous match
-- `*`: store current selection or word under cursor as the search query without jumping
-- `s`: defaults to the previous search query and updates shared search state
-- `n`: next match in the active search direction
-- `N`: previous match/opposite of the active search direction
-
-Search query input supports literal text and regex form `/pattern/`.
+Patterns are JavaScript regexes, smart-case (case-insensitive unless the pattern has an uppercase letter) and multi-line, like Helix.
 
 ## Diagnostics motions
 

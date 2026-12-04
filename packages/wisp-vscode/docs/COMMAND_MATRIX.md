@@ -85,10 +85,10 @@ Priority table for the VS Code extension.
 | `ctrl-o` | jump.back | Delegate | P1 | `workbench.action.navigateBack`. |
 | `ctrl-i` | jump.forward | Delegate | P1 | `workbench.action.navigateForward`. |
 | `ctrl-c` | comment.toggle | Delegate | P1 | `editor.action.commentLine`. Replaces VS Code copy in normal and select mode. |
-| `/` | search.forward | Adapter | P0 | Prompt and store last query. |
-| `?` | search.backward | Adapter | P1 | Prompt and search backward. |
-| `*` | search.selection | Adapter | P1 | Search current selection/word. |
-| `s` | search.selectInSelections | Adapter | P1 | Select matches inside selections. |
+| `/` | search.forward | Adapter | P0 | Prompt `search:` for a smart-case regex; select the next match, wrapping. |
+| `?` | search.backward | Adapter | P1 | Prompt `rsearch:` for a regex; select the previous match, wrapping. |
+| `*` | search.selection | Adapter | P1 | Set the search to the selections' text, escaped, with `\b` at word edges; no jump. An empty selection uses the word under the cursor. |
+| `s` | search.selectInSelections | Adapter | P1 | Prompt `select:` for a regex; select its matches inside selections. |
 | `r <char>` | replace.char | Core | P0 | Replace each selected character/range with char. |
 | `R` | replace.yanked | Core | P0 | Replace selections with extension yank register, count times. |
 | `y` | yank | Core | P0 | Yank selections to extension register. |
@@ -98,9 +98,9 @@ Priority table for the VS Code extension.
 | `space y` | clipboard.yank | Adapter | P0 | Yank selections to system clipboard. |
 | `space p` | clipboard.pasteAfter | Adapter | P1 | Paste system clipboard after selections/cursors. |
 | `space P` | clipboard.pasteBefore | Adapter | P1 | Paste system clipboard before selections. |
-| `n` | search.next | Adapter | P1 | Next extension search match. |
-| `N` | search.prev | Adapter | P1 | Previous extension search match. |
-| `space /` | search.workspace | Adapter | P1 | Live grouped QuickPick workspace search showing query, file groups, line/column, and line preview. |
+| `n` | search.next | Adapter | P1 | Next match of the last search, always forward. |
+| `N` | search.prev | Adapter | P1 | Previous match of the last search, always backward. |
+| `space /` | search.workspace | Adapter | P1 | Live grouped QuickPick workspace regex search showing query, file groups, line/column, and line preview. |
 | `space f` | file.quickOpen | Delegate | P0 | `workbench.action.quickOpen`. |
 | `space F` | file.quickOpen | Delegate | P1 | Same as `space f`: VS Code quick open always searches the workspace. |
 | `space b` | buffer.quickOpen | Delegate | P1 | `workbench.action.showAllEditors`. |
@@ -176,6 +176,7 @@ Checked against the [Helix keymap](https://docs.helix-editor.com/keymap.html) an
 - `] space`/`[ space` add lines once per line when several selections share it; Helix adds them once per selection.
 - `ctrl-a`/`ctrl-x` have no `#` register form (Helix's `"#` adds 1 more per selection); Wisp has no registers.
 - `S`/`K`/`alt-K` use JavaScript regex syntax (Helix uses Rust's) and only search each selection's text, so `^`/`$` also match at selection edges. The prompt has no live preview or history.
+- `/`, `?`, `s` and `space /` also use JavaScript regex syntax. A search match replaces every selection; Helix replaces only the primary, or adds the match as a new selection in select mode. `n`/`N` ignore counts, and `alt-*` (search without word boundaries) is not bound. JavaScript's `\b` (used by `*`) only treats ASCII letters, digits and `_` as word characters.
 - `&` counts each character as one column (tabs expand to the tab size); Helix counts wide characters as two.
 - `f`/`t`/`F`/`T` search only the current line and move the cursor in normal mode. Helix searches past the line and selects from the cursor to the target.
 - These Helix keys stay with VS Code (or Wisp PDE) because they are core VS Code shortcuts:

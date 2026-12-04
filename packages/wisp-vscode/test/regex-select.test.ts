@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { normalizeState } from '../src/core/selection.js'
-import { alignSelections, helixRegex, keepOrRemoveMatches, splitOnMatches } from '../src/core/transforms.js'
+import { alignSelections, helixRegex, keepOrRemoveMatches, nextSearchMatch, regexMatches, selectionSearchPattern, splitOnMatches } from '../src/core/transforms.js'
 import type { EditorState, Selection } from '../src/core/types.js'
 
 function state(text: string, selections: Selection[], extra: Partial<EditorState> = {}): EditorState {
@@ -22,6 +22,28 @@ describe('helixRegex', () => {
 
   test('rejects invalid input', () => {
     expect(helixRegex('(')).toBeUndefined()
+  })
+})
+
+describe('search helpers', () => {
+  test('regexMatches skips empty matches', () => {
+    expect(regexMatches('ab ab', regex('b|x*'))).toEqual([{ start: 1, end: 2 }, { start: 4, end: 5 }])
+  })
+
+  test('n searches past a cursor char and wraps, N searches before the selection and wraps', () => {
+    const matches = [{ start: 0, end: 2 }, { start: 4, end: 6 }]
+    expect(nextSearchMatch(matches, { start: 0, end: 0 }, 1)).toEqual({ match: { start: 4, end: 6 }, wrapped: false })
+    expect(nextSearchMatch(matches, { start: 4, end: 6 }, 1)).toEqual({ match: { start: 0, end: 2 }, wrapped: true })
+    expect(nextSearchMatch(matches, { start: 4, end: 6 }, -1)).toEqual({ match: { start: 0, end: 2 }, wrapped: false })
+    expect(nextSearchMatch(matches, { start: 1, end: 1 }, -1)).toEqual({ match: { start: 4, end: 6 }, wrapped: true })
+    expect(nextSearchMatch([], { start: 0, end: 0 }, 1)).toBeUndefined()
+  })
+
+  test('* escapes selections, adds word boundaries and drops duplicates', () => {
+    const text = 'foo.bar foo a+b'
+    expect(selectionSearchPattern(text, [{ start: 0, end: 3 }, { start: 8, end: 11 }])).toBe('\\bfoo\\b')
+    expect(selectionSearchPattern(text, [{ start: 3, end: 5 }])).toBe('\\.b')
+    expect(selectionSearchPattern(text, [{ start: 1, end: 3 }, { start: 12, end: 15 }])).toBe('oo\\b|\\ba\\+b')
   })
 })
 

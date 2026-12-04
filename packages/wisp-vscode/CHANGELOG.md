@@ -13,6 +13,7 @@ All notable changes to this extension will be documented here.
 - Overlapping cursors that start at the same place merge into one, like Helix.
 - `ctrl-a`/`ctrl-x` increment/decrement integers (binary, octal, hex, `_` separators) and dates/times in each selection by the count, like Helix. In normal and select mode they replace VS Code select all (use `%`) and cut.
 - `S` split, `K` keep and `alt-K` remove selections by regex (smart-case, remembered for `n`/`N`), and `&` align selections, like Helix.
+- `/`, `?`, `s` and `space /` take a smart-case regex, like Helix. Plain text was matched literally and regexes needed `/…/`. `*` searches every selection and adds `\b` at word edges, `n` always searches forward and `N` backward (`?` used to flip them), and search reports `Wrapped around document`.
 - No printable key types text in normal and select mode any more: keys without a Helix command yet (`.`, `-`, `H`, `L`, `M`, `V`, `Z`, `@`, `#`, `$`, `^`, `+`, `\`, `|`, `"`) do nothing. `-` was bound under an invalid key name.
 - `ctrl-u`/`ctrl-d` move half a page, scrolling the view with every cursor, like Helix. They moved a full page.
 - `;` collapses every selection to a cursor, like Helix. It used to keep only the primary selection, the same as `,`.

@@ -3,7 +3,7 @@ import { dispatch } from '../core/commands.js'
 import { changedSpan } from '../core/diff.js'
 import { gotoLine, moveVertical, windowLine } from '../core/motions.js'
 import { prefixHints } from '../core/prefixes.js'
-import { alignSelections, helixRegex, keepOrRemoveMatches, splitOnMatches } from '../core/transforms.js'
+import { alignSelections, helixRegex, keepOrRemoveMatches, nextSearchMatch, regexMatches, selectionSearchPattern, splitOnMatches } from '../core/transforms.js'
 import type { EditorState, Mode, Selection } from '../core/types.js'
 import { delegateCommands } from './delegates.js'
 import { cancelJump, handleJumpInput, jumpActive, startJump } from './jumpController.js'
@@ -14,7 +14,6 @@ let count: number | undefined
 let status: vscode.StatusBarItem | undefined
 let prefixPicker: vscode.QuickPick<PrefixPickItem> | undefined
 let lastSearchQuery: string | undefined
-let searchDirection: -1 | 1 = 1
 let yanked: string[] | undefined
 let activeUri: vscode.Uri | undefined
 let lastAccessedUri: vscode.Uri | undefined
@@ -372,7 +371,7 @@ type SearchPickItem = vscode.QuickPickItem & { uri?: vscode.Uri; range?: vscode.
 async function workspaceSearchPicker(editor: vscode.TextEditor): Promise<void> {
   const picker = vscode.window.createQuickPick<SearchPickItem>()
   picker.title = 'Workspace search'
-  picker.placeholder = 'Type a literal pattern or /regex/; matches appear below grouped by file'
+  picker.placeholder = 'Type a regex (smart-case); matches appear below grouped by file'
   picker.matchOnDescription = true
   picker.matchOnDetail = true
   picker.ignoreFocusOut = false
@@ -387,8 +386,14 @@ async function workspaceSearchPicker(editor: vscode.TextEditor): Promise<void> {
       picker.title = 'Workspace search'
       return
     }
+    const regex = helixRegex(query)
+    if (!regex) {
+      picker.items = []
+      picker.title = 'Invalid regex'
+      return
+    }
     picker.busy = true
-    const { items, total, files } = await workspaceSearchItems(query)
+    const { items, total, files } = await workspaceSearchItems(regex)
     if (current !== request) return
     picker.items = items
     picker.title = `/${query}/  ${total}${total === 1 ? ' match' : ' matches'} in ${files}${files === 1 ? ' file' : ' files'}`
@@ -400,7 +405,6 @@ async function workspaceSearchPicker(editor: vscode.TextEditor): Promise<void> {
     const picked = picker.selectedItems[0]
     if (!picked?.uri || !picked.range) return
     lastSearchQuery = picker.value.trim()
-    searchDirection = 1
     picker.hide()
     void vscode.window.showTextDocument(picked.uri).then((target) => {
       target.selection = new vscode.Selection(picked.range!.start, picked.range!.end)
@@ -413,8 +417,7 @@ async function workspaceSearchPicker(editor: vscode.TextEditor): Promise<void> {
   if (picker.value) void refresh(picker.value.trim())
 }
 
-async function workspaceSearchItems(query: string): Promise<{ items: SearchPickItem[]; total: number; files: number }> {
-  const matcher = createMatcher(query)
+async function workspaceSearchItems(regex: RegExp): Promise<{ items: SearchPickItem[]; total: number; files: number }> {
   const uris = await workspaceSearchUris()
   const groups: Array<{ uri: vscode.Uri; path: string; matches: Array<{ range: vscode.Range; line: string }> }> = []
   let total = 0
@@ -422,7 +425,7 @@ async function workspaceSearchItems(query: string): Promise<{ items: SearchPickI
     if (total >= 250) break
     const document = await vscode.workspace.openTextDocument(uri)
     const matches: Array<{ range: vscode.Range; line: string }> = []
-    for (const match of findMatches(document.getText(), matcher)) {
+    for (const match of regexMatches(document.getText(), regex)) {
       if (total >= 250) break
       const start = document.positionAt(match.start)
       const end = document.positionAt(match.end)
@@ -485,52 +488,55 @@ function pastePosition(document: vscode.TextDocument, selection: vscode.Selectio
   return where === 'after' ? document.positionAt(Math.min(document.getText().length, document.offsetAt(selection.active) + 1)) : selection.active
 }
 
+const validateRegex = (value: string): string | undefined => (value === '' || helixRegex(value) ? undefined : 'Invalid regex')
+
+// Helix search / rsearch (/ ?): a smart-case regex, remembered for n / N.
 async function promptSearch(editor: vscode.TextEditor, direction: -1 | 1): Promise<void> {
-  const options: vscode.InputBoxOptions = { prompt: direction > 0 ? 'Search forward' : 'Search backward' }
+  const options: vscode.InputBoxOptions = { prompt: direction > 0 ? 'search:' : 'rsearch:', placeHolder: 'regex', validateInput: validateRegex }
   if (lastSearchQuery !== undefined) options.value = lastSearchQuery
   const query = await vscode.window.showInputBox(options)
-  if (!query) return
+  if (!query || !helixRegex(query)) return
   lastSearchQuery = query
-  searchDirection = direction
   selectSearchMatch(editor, query, direction)
 }
 
+// Helix search_next / search_prev: n always searches forward and N backward, whichever of / ? set
+// the pattern.
 async function repeatSearch(editor: vscode.TextEditor, direction: -1 | 1): Promise<void> {
-  const effectiveDirection = direction * searchDirection as -1 | 1
   if (!lastSearchQuery) {
-    await vscode.commands.executeCommand(effectiveDirection > 0 ? delegateCommands['find.next'] : delegateCommands['find.prev'])
+    await vscode.commands.executeCommand(direction > 0 ? delegateCommands['find.next'] : delegateCommands['find.prev'])
     return
   }
-  selectSearchMatch(editor, lastSearchQuery, effectiveDirection)
+  selectSearchMatch(editor, lastSearchQuery, direction)
 }
 
+// Helix search_selection_detect_word_boundaries (*): sets the search pattern without moving. An
+// empty VS Code selection stands in for Helix's one-char cursor by using the word under it.
 async function searchSelection(editor: vscode.TextEditor): Promise<void> {
-  const originalSelections = editor.selections
-  let selected = editor.document.getText(editor.selection)
-  if (selected.length === 0) {
-    const range = editor.document.getWordRangeAtPosition(editor.selection.active, /[A-Za-z0-9_]+/)
-    if (!range) return
-    selected = editor.document.getText(range)
-  }
-  if (selected.length === 0) return
-  lastSearchQuery = selected
-  searchDirection = 1
-  editor.selections = originalSelections
+  const document = editor.document
+  const ranges = editor.selections.flatMap((selection) => {
+    const range = selection.isEmpty ? document.getWordRangeAtPosition(selection.active, /[\p{L}\p{N}_]+/u) : selection
+    return range ? [{ start: document.offsetAt(range.start), end: document.offsetAt(range.end) }] : []
+  })
+  if (ranges.length === 0) return
+  lastSearchQuery = selectionSearchPattern(document.getText(), ranges)
+  void vscode.window.setStatusBarMessage(`register '/' set to '${lastSearchQuery}'`, 1500)
 }
 
+// Helix select_regex (s).
 async function selectMatchesInSelections(editor: vscode.TextEditor): Promise<void> {
-  const options: vscode.InputBoxOptions = { prompt: 'Select matches inside current selections', placeHolder: 'literal text or /regex/' }
+  const options: vscode.InputBoxOptions = { prompt: 'select:', placeHolder: 'regex', validateInput: validateRegex }
   if (lastSearchQuery !== undefined) options.value = lastSearchQuery
   const query = await vscode.window.showInputBox(options)
-  if (!query) return
+  const regex = query ? helixRegex(query) : undefined
+  if (!query || !regex) return
   lastSearchQuery = query
-  const matcher = createMatcher(query)
   const next: vscode.Selection[] = []
 
   for (const selection of editor.selections) {
     const text = editor.document.getText(selection)
     const base = editor.document.offsetAt(selection.start)
-    for (const match of findMatches(text, matcher)) {
+    for (const match of regexMatches(text, regex)) {
       const start = editor.document.positionAt(base + match.start)
       const end = editor.document.positionAt(base + match.end)
       next.push(new vscode.Selection(start, end))
@@ -545,8 +551,6 @@ async function selectMatchesInSelections(editor: vscode.TextEditor): Promise<voi
   editor.revealRange(next[0]!, vscode.TextEditorRevealType.InCenterIfOutsideViewport)
 }
 
-type Matcher = { kind: 'literal'; value: string } | { kind: 'regex'; value: RegExp }
-
 // Helix split_selection / keep_selections / remove_selections (S / K / alt-K). Like Helix, the
 // input is a regex and is remembered for n / N.
 async function reshapeByRegex(editor: vscode.TextEditor, action: 'split' | 'keep' | 'remove'): Promise<void> {
@@ -557,7 +561,7 @@ async function reshapeByRegex(editor: vscode.TextEditor, action: 'split' | 'keep
   })
   const regex = input ? helixRegex(input) : undefined
   if (!input || !regex) return
-  lastSearchQuery = `/${input}/`
+  lastSearchQuery = input
   const state = editorToState(editor)
   const next = action === 'split' ? splitOnMatches(state, regex) : keepOrRemoveMatches(state, regex, action === 'remove')
   if (!next) {
@@ -579,61 +583,25 @@ async function alignInEditor(editor: vscode.TextEditor, state: EditorState): Pro
   await setMode(next.mode, undefined)
 }
 
-function createMatcher(query: string): Matcher {
-  if (query.length > 2 && query.startsWith('/') && query.endsWith('/')) {
-    return { kind: 'regex', value: new RegExp(query.slice(1, -1), 'gu') }
-  }
-  return { kind: 'literal', value: query }
-}
-
-function selectSearchMatch(editor: vscode.TextEditor, query: string, direction: -1 | 1, explicitStart?: number): void {
-  const text = editor.document.getText()
-  const matcher = createMatcher(query)
-  const matches = findMatches(text, matcher)
-  if (matches.length === 0) {
-    void vscode.window.setStatusBarMessage(`No matches: ${query}`, 1500)
+// Helix search_impl: always replaces the selections with the match (Helix replaces only the primary,
+// or adds a range in select mode).
+function selectSearchMatch(editor: vscode.TextEditor, query: string, direction: -1 | 1): void {
+  const regex = helixRegex(query)
+  if (!regex) {
+    void vscode.window.setStatusBarMessage('Invalid regex', 1500)
     return
   }
-
-  const active = explicitStart ?? editor.document.offsetAt(editor.selection.active)
-  const found = direction > 0
-    ? (matches.find((match) => match.start > active) ?? matches[0]!)
-    : (findLastMatchBefore(matches, active) ?? matches[matches.length - 1]!)
-  const start = editor.document.positionAt(found.start)
-  const end = editor.document.positionAt(found.end)
+  const document = editor.document
+  const primary = { start: document.offsetAt(editor.selection.start), end: document.offsetAt(editor.selection.end) }
+  const found = nextSearchMatch(regexMatches(document.getText(), regex), primary, direction)
+  if (!found) {
+    void vscode.window.setStatusBarMessage('No more matches', 1500)
+    return
+  }
+  if (found.wrapped) void vscode.window.setStatusBarMessage('Wrapped around document', 1500)
+  const start = document.positionAt(found.match.start)
+  const end = document.positionAt(found.match.end)
   editor.selection = new vscode.Selection(start, end)
   editor.selections = [editor.selection]
   editor.revealRange(editor.selection, vscode.TextEditorRevealType.InCenterIfOutsideViewport)
-}
-
-function findLastMatchBefore(matches: Array<{ start: number; end: number }>, offset: number): { start: number; end: number } | undefined {
-  for (let i = matches.length - 1; i >= 0; i--) {
-    const match = matches[i]!
-    if (match.end < offset) return match
-  }
-  return undefined
-}
-
-function findMatches(text: string, matcher: Matcher): Array<{ start: number; end: number }> {
-  if (matcher.kind === 'literal') {
-    const matches: Array<{ start: number; end: number }> = []
-    let index = 0
-    while (matcher.value.length > 0) {
-      const found = text.indexOf(matcher.value, index)
-      if (found < 0) break
-      matches.push({ start: found, end: found + matcher.value.length })
-      index = found + Math.max(1, matcher.value.length)
-    }
-    return matches
-  }
-
-  const matches: Array<{ start: number; end: number }> = []
-  matcher.value.lastIndex = 0
-  for (const match of text.matchAll(matcher.value)) {
-    const start = match.index ?? 0
-    const value = match[0]
-    if (value.length === 0) continue
-    matches.push({ start, end: start + value.length })
-  }
-  return matches
 }
