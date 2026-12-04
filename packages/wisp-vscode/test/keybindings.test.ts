@@ -106,6 +106,12 @@ describe('extension keybindings', () => {
     expect(has(',', ',')).toBe(true)
   })
 
+  test('every printable key is captured outside insert mode, so none types text', () => {
+    const plain = [...'abcdefghijklmnopqrstuvwxyz0123456789', '-', '=', '[', ']', '\\', ';', "'", ',', '.', '/', '`', 'space']
+    const captured = new Set(keybindings.filter((k) => k.command === 'wisp-vscode.key' && whenTerms(k.when).includes('wisp.mode != insert')).map((k) => k.key))
+    expect([...plain, ...plain.map((key) => `shift+${key}`)].filter((key) => !captured.has(key))).toEqual([])
+  })
+
   test('escape and ctrl+[ yield to open editor widgets in every mode', () => {
     for (const key of ['escape', 'ctrl+[']) {
       const bindings = keybindings.filter((k) => k.key === key && k.command?.startsWith('wisp-vscode.'))

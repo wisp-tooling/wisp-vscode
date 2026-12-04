@@ -488,9 +488,93 @@
         "when": "editorTextFocus && wisp.mode != insert"
       },
       {
-        "key": "hyphen",
+        "key": "-",
         "command": "wisp-vscode.key",
         "args": "-",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+h",
+        "command": "wisp-vscode.key",
+        "args": "H",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+l",
+        "command": "wisp-vscode.key",
+        "args": "L",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+m",
+        "command": "wisp-vscode.key",
+        "args": "M",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+v",
+        "command": "wisp-vscode.key",
+        "args": "V",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+z",
+        "command": "wisp-vscode.key",
+        "args": "Z",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+2",
+        "command": "wisp-vscode.key",
+        "args": "@",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+3",
+        "command": "wisp-vscode.key",
+        "args": "#",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+4",
+        "command": "wisp-vscode.key",
+        "args": "$",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+6",
+        "command": "wisp-vscode.key",
+        "args": "^",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+=",
+        "command": "wisp-vscode.key",
+        "args": "+",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "\\",
+        "command": "wisp-vscode.key",
+        "args": "\\",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+\\",
+        "command": "wisp-vscode.key",
+        "args": "|",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+'",
+        "command": "wisp-vscode.key",
+        "args": "\"",
+        "when": "editorTextFocus && wisp.mode != insert"
+      },
+      {
+        "key": "shift+space",
+        "command": "wisp-vscode.key",
+        "args": "space",
         "when": "editorTextFocus && wisp.mode != insert"
       },
       {

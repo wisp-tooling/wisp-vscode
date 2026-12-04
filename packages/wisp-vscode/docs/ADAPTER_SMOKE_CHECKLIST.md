@@ -8,6 +8,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] Press `i`: status changes to `WISP INSERT`.
 - [ ] In insert mode, normal typing is not intercepted.
 - [ ] Press `escape`: returns to `WISP NORMAL`.
+- [ ] In normal mode, `-`, `H`, `V`, `$`, `|`, `"`, `shift+space` type nothing.
 - [ ] Press `i`, then `ctrl+[`: returns to `WISP NORMAL` (no outdent).
 - [ ] In insert mode with the suggest list open, `escape` closes the list and stays in `WISP INSERT`; a second `escape` returns to `WISP NORMAL`.
 - [ ] Press `v`: status changes to `WISP SELECT`.
