@@ -7,7 +7,7 @@ All notable changes to this extension will be documented here.
 - Helix keys delegated to VS Code: `>` `<` indent, `=` format, `J` join lines, `alt-o`/`alt-i` expand/shrink selection, `ctrl-o`/`ctrl-i` jump back/forward, `ctrl-c` toggle comment.
 - `g` gains `y` type definition, `i` implementation, `t`/`c`/`b` window top/center/bottom (with scrolloff and count), `a` last accessed file, `n`/`p` next/previous buffer, `.` last modification.
 - `z` gains `z`/`c`/`t`/`b` align view and `j`/`k` scroll; `]g`/`[g` go to next/previous change.
-- `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment.
+- `space` gains `F` quick open, `S` workspace symbols, `D` Problems panel, `g` Source Control, `C` block comment, and `i` inline chat (`ctrl-i` is Helix jump forward in normal mode).
 - `space w` window mode, like Helix: `w` next, `s`/`v` split below/right, `t` transpose, `q` close, `o` only, `h`/`j`/`k`/`l` focus, `H`/`J`/`K`/`L` move.
 - Helix selection and case keys: `~` switch case, `` ` ``/`` alt-` `` lower/upper case, `alt-d`/`alt-c` delete/change without yanking, `C`/`alt-C` copy selection to next/previous line, `X`/`alt-x` extend/shrink to line bounds, `alt-s` split on newlines, `_` trim, `alt-;` flip, `alt-:` make forward, `alt-,` remove primary, `(`/`)` rotate primary, `alt-minus` merge, `] space`/`[ space` add blank line below/above.
 - Overlapping cursors that start at the same place merge into one, like Helix.

@@ -107,6 +107,7 @@ Priority table for the VS Code extension.
 | `space ?` | command.palette | Delegate | P0 | `workbench.action.showCommands`. |
 | `space c` | comment.toggle | Delegate | P0 | `editor.action.commentLine`. |
 | `space C` | comment.block | Delegate | P1 | `editor.action.blockComment`. |
+| `space i` | chat.inline | Delegate | P1 | Wisp extra (free in Helix): `inlineChat.start`, since Helix's `ctrl-i` jump forward takes VS Code's inline chat key. |
 | `space r` | lsp.rename | Delegate | P1 | `editor.action.rename`. |
 | `space a` | lsp.codeActions | Delegate | P1 | `editor.action.quickFix`. |
 | `space k` | lsp.hover | Delegate | P1 | `editor.action.showHover`. |

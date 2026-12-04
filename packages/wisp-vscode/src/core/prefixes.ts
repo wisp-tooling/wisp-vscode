@@ -31,6 +31,7 @@ const hints: Record<string, PrefixHint[]> = {
     { key: '?', label: 'command palette' },
     { key: 'c', label: 'toggle comment' },
     { key: 'C', label: 'toggle block comment' },
+    { key: 'i', label: 'inline chat' },
     { key: 'r', label: 'rename' },
     { key: 'a', label: 'code actions' },
     { key: 'k', label: 'hover' },

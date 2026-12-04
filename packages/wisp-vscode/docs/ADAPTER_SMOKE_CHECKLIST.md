@@ -75,6 +75,7 @@ Run in VS Code Extension Development Host after `npm run compile`.
 - [ ] `zz` / `zc`, `zt`, `zb` align the view on the cursor; `zj` / `zk` scroll by a line (`3zj` by three) and keep a single cursor in view.
 - [ ] `]g` / `[g` jump to the next/previous changed hunk.
 - [ ] `space F`, `space S`, `space D`, `space g`, `space C` open quick open, workspace symbols, Problems, Source Control, and toggle block comment.
+- [ ] `space i` opens inline chat at the cursor.
 - [ ] `space w v` / `space w s` split right/below; `space w h/j/k/l` focus groups; `space w H/J/K/L` move the group; `space w w` cycles; `space w t` flips the layout; `space w q` closes the group; `space w o` merges all groups into one.
 - [ ] `r<char>` replaces selections with a repeated character.
 - [ ] `R` replaces selections with the extension-local yank register.

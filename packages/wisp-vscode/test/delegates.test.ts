@@ -88,6 +88,7 @@ const cases: Array<{ keys: string[]; command: DelegateCommand }> = [
   { keys: ['space', 'D'], command: 'diagnostic.workspace' },
   { keys: ['space', 'g'], command: 'scm.changedFiles' },
   { keys: ['space', 'C'], command: 'comment.block' },
+  { keys: ['space', 'i'], command: 'chat.inline' },
   { keys: ['space', 'w', 'w'], command: 'group.next' },
   { keys: ['space', 'w', 's'], command: 'group.splitDown' },
   { keys: ['space', 'w', 'v'], command: 'group.splitRight' },

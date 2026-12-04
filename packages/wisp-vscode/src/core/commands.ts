@@ -221,6 +221,7 @@ const delegates: Record<string, DelegateCommand> = {
   'space D': 'diagnostic.workspace',
   'space g': 'scm.changedFiles',
   'space C': 'comment.block',
+  'space i': 'chat.inline',
   'space w w': 'group.next',
   'space w s': 'group.splitDown',
   'space w v': 'group.splitRight',

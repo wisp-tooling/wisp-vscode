@@ -54,6 +54,7 @@ const expected: Exclude<DelegateCommand, AdapterCommand>[] = [
   'jump.back',
   'jump.forward',
   'comment.block',
+  'chat.inline',
   'lsp.typeDefinition',
   'lsp.implementation',
   'buffer.next',
