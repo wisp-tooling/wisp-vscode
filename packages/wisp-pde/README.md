@@ -9,6 +9,8 @@ An opinionated personal development environment for VS Code, packaged as a singl
 
 It is declarative only: settings defaults, keybindings and an extension pack. It runs no code.
 
+For the Agents Window, use experimental [Wisp Helm](../wisp-helm/README.md). PDE's overlapping Helm chords are excluded there, including reserved search and terminal creation where safe session routing is not established. Other PDE keys are unchanged.
+
 ## Install
 
 Install **Wisp PDE** from the Marketplace. VS Code installs the bundled extensions too.

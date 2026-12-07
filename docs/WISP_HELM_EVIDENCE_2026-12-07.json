@@ -1,0 +1,3695 @@
+{
+  "schemaVersion": 1,
+  "capturedUtc": "2026-12-07T04:11:06.2733395Z",
+  "dateLocal": "2026-12-07",
+  "timezone": "Pacific/Auckland",
+  "build": {
+    "version": "1.148.0",
+    "quality": "stable",
+    "commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "productDate": "2026-11-24T11:26:34+01:00",
+    "bundle": "%VSCODE_APP%/out/vs/sessions/sessions.desktop.main.js",
+    "bundleBytes": 25786731,
+    "bundleSha256": "63B23BE3B68D009C65F8105AC8352E5D4C27210551B3527D0B18D993C10A02CD",
+    "offsetUnit": "zero-based UTF-16 character index after ReadAllText; not bytes or source lines"
+  },
+  "repo": {
+    "commit": "443fcc1b67a8a47ea76c21eda9dca0177080d824",
+    "initialStatus": "clean",
+    "hashes": [
+      {
+        "path": "packages/wisp-pde/package.json",
+        "sha256": "458F640D03DBA38F1228A3D8F0B475FE1FBD27892B03F7ECB8B6DD9633DCB1DA"
+      },
+      {
+        "path": "packages/wisp-vscode/package.json",
+        "sha256": "BDE50272C00213D7CC3E0105C8262EEEA9916728457136ACADB85DEAAFBD9832"
+      },
+      {
+        "path": "packages/wisp-vscode/src/vscode/delegates.ts",
+        "sha256": "24E6912D5333C854593FFF1CC3963D952B987313C1191CC08DB87703D1B013C8"
+      },
+      {
+        "path": "packages/wisp-vscode/src/core/prefixes.ts",
+        "sha256": "2D26A882D9F1D85DF793CFD26449284FEF5242E90B8D61571C40E844590093A4"
+      }
+    ]
+  },
+  "profileEvidence": {
+    "profileDirectoryCount": 1,
+    "profileScopedKeybindingsFound": 0,
+    "profileScopedSettingsFound": 0,
+    "profileScopedExtensionRegistryFound": 0,
+    "rootUserKeybindings": [
+      {
+        "key": "ctrl+enter",
+        "command": "PowerShell.RunSelection",
+        "when": "editorTextFocus && editorLangId == 'powershell'"
+      },
+      {
+        "key": "f8",
+        "command": "-PowerShell.RunSelection",
+        "when": "editorTextFocus && editorLangId == 'powershell'"
+      }
+    ],
+    "settingsTextualPresence": [
+      {
+        "id": "extensions.supportAgentsWindow",
+        "textualOccurrence": false
+      },
+      {
+        "id": "extensions.experimental.agentsWindowManagement",
+        "textualOccurrence": false
+      },
+      {
+        "id": "sessions.list.inboxEnabled",
+        "textualOccurrence": false
+      },
+      {
+        "id": "sessions.list.inboxAutoAdvance",
+        "textualOccurrence": false
+      },
+      {
+        "id": "sessions.drafts.enabled",
+        "textualOccurrence": false
+      },
+      {
+        "id": "sessions.showChatTabs",
+        "textualOccurrence": false
+      },
+      {
+        "id": "workbench.settings.applyToAllProfiles",
+        "textualOccurrence": false
+      }
+    ],
+    "caveat": "No active-profile identity, effective settings or enabled extension registry was read from personal storage. Textual absence is not effective-value proof."
+  },
+  "installedWisp": [
+    {
+      "id": "wisptooling.wisp-pde",
+      "version": "0.1.5",
+      "relativeLocation": "wisptooling.wisp-pde-0.1.5"
+    },
+    {
+      "id": "wisptooling.wisp-vscode",
+      "version": "0.1.8",
+      "relativeLocation": "wisptooling.wisp-vscode-0.1.8"
+    }
+  ],
+  "manifestSnapshot": {
+    "pde": {
+      "version": "0.0.1",
+      "contributes": {
+        "configurationDefaults": {
+          "workbench.activityBar.location": "hidden",
+          "workbench.editor.showTabs": "none",
+          "workbench.editor.labelFormat": "short",
+          "workbench.editor.editorActionsLocation": "hidden",
+          "workbench.layoutControl.enabled": false,
+          "workbench.tips.enabled": false,
+          "workbench.startupEditor": "none",
+          "workbench.welcomePage.walkthroughs.openOnInstall": false,
+          "workbench.statusBar.visible": true,
+          "workbench.sideBar.location": "left",
+          "workbench.colorTheme": "Catppuccin Mocha",
+          "workbench.iconTheme": "catppuccin-mocha",
+          "breadcrumbs.enabled": false,
+          "explorer.compactFolders": false,
+          "explorer.confirmDelete": false,
+          "explorer.confirmDragAndDrop": false,
+          "window.commandCenter": false,
+          "window.menuBarVisibility": "hidden",
+          "window.title": "",
+          "zenMode.centerLayout": false,
+          "zenMode.fullScreen": false,
+          "zenMode.hideActivityBar": true,
+          "zenMode.hideLineNumbers": false,
+          "zenMode.hideStatusBar": true,
+          "zenMode.restore": true,
+          "zenMode.showTabs": "none",
+          "editor.minimap.enabled": false,
+          "editor.scrollbar.vertical": "hidden",
+          "editor.scrollbar.horizontal": "hidden",
+          "editor.overviewRulerBorder": false,
+          "editor.hideCursorInOverviewRuler": true,
+          "editor.renderLineHighlight": "none",
+          "editor.renderWhitespace": "none",
+          "editor.renderControlCharacters": false,
+          "editor.guides.indentation": false,
+          "editor.guides.bracketPairs": false,
+          "editor.bracketPairColorization.enabled": false,
+          "editor.lineNumbers": "on",
+          "editor.glyphMargin": false,
+          "editor.folding": false,
+          "editor.lightbulb.enabled": "off",
+          "editor.codeLens": false,
+          "editor.inlineSuggest.enabled": true,
+          "editor.inlayHints.enabled": "offUnlessPressed",
+          "editor.stickyScroll.enabled": false,
+          "editor.cursorBlinking": "solid",
+          "editor.cursorSmoothCaretAnimation": "off",
+          "editor.smoothScrolling": false,
+          "editor.formatOnSave": false,
+          "editor.fontFamily": "Cascadia Code",
+          "editor.fontSize": 14,
+          "editor.fontLigatures": true,
+          "editor.lineHeight": 1.45,
+          "editor.padding.top": 8,
+          "editor.padding.bottom": 8,
+          "files.autoSave": "onFocusChange",
+          "files.trimTrailingWhitespace": true,
+          "files.insertFinalNewline": true,
+          "files.trimFinalNewlines": true,
+          "files.eol": "\n",
+          "search.useIgnoreFiles": true,
+          "search.useGlobalIgnoreFiles": true,
+          "search.smartCase": true,
+          "git.autofetch": true,
+          "git.confirmSync": false,
+          "git.decorations.enabled": false,
+          "terminal.integrated.fontSize": 14,
+          "terminal.integrated.tabs.enabled": false,
+          "terminal.integrated.cursorBlinking": false,
+          "terminal.integrated.copyOnSelection": true,
+          "terminal.integrated.enableMultiLinePasteWarning": "never"
+        },
+        "keybindings": [
+          {
+            "key": "ctrl+b left",
+            "command": "workbench.action.navigateLeft"
+          },
+          {
+            "key": "ctrl+b down",
+            "command": "workbench.action.navigateDown"
+          },
+          {
+            "key": "ctrl+b up",
+            "command": "workbench.action.navigateUp"
+          },
+          {
+            "key": "ctrl+b right",
+            "command": "workbench.action.navigateRight"
+          },
+          {
+            "key": "ctrl+b h",
+            "command": "workbench.action.moveEditorToLeftGroup"
+          },
+          {
+            "key": "ctrl+b j",
+            "command": "workbench.action.moveEditorToBelowGroup"
+          },
+          {
+            "key": "ctrl+b k",
+            "command": "workbench.action.moveEditorToAboveGroup"
+          },
+          {
+            "key": "ctrl+b l",
+            "command": "workbench.action.moveEditorToRightGroup"
+          },
+          {
+            "key": "ctrl+b shift+h",
+            "command": "workbench.action.previousEditor"
+          },
+          {
+            "key": "ctrl+b shift+l",
+            "command": "workbench.action.nextEditor"
+          },
+          {
+            "key": "ctrl+b n",
+            "command": "workbench.action.nextEditor"
+          },
+          {
+            "key": "ctrl+b p",
+            "command": "workbench.action.previousEditor"
+          },
+          {
+            "key": "ctrl+b w",
+            "command": "workbench.action.showAllEditors"
+          },
+          {
+            "key": "ctrl+b shift+5",
+            "command": "workbench.action.splitEditorRight"
+          },
+          {
+            "key": "ctrl+b '",
+            "command": "workbench.action.splitEditorRight"
+          },
+          {
+            "key": "ctrl+b shift+'",
+            "command": "workbench.action.splitEditorDown"
+          },
+          {
+            "key": "ctrl+b c",
+            "command": "workbench.action.files.newUntitledFile",
+            "when": "!inChat"
+          },
+          {
+            "key": "ctrl+b c",
+            "command": "workbench.action.chat.newChat",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b x",
+            "command": "workbench.action.closeAuxiliaryBar",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b x",
+            "command": "workbench.action.terminal.kill",
+            "when": "!inChat && terminalFocus"
+          },
+          {
+            "key": "ctrl+b x",
+            "command": "workbench.action.closePanel",
+            "when": "!inChat && !terminalFocus && panelFocus"
+          },
+          {
+            "key": "ctrl+b x",
+            "command": "workbench.action.closeSidebar",
+            "when": "!inChat && !terminalFocus && !panelFocus && sideBarFocus"
+          },
+          {
+            "key": "ctrl+b x",
+            "command": "workbench.action.closeActiveEditor",
+            "when": "!inChat && !terminalFocus && !panelFocus && !sideBarFocus"
+          },
+          {
+            "key": "ctrl+b b",
+            "command": "workbench.action.toggleSidebarVisibility"
+          },
+          {
+            "key": "ctrl+b shift+b",
+            "command": "workbench.action.toggleAuxiliaryBar"
+          },
+          {
+            "key": "ctrl+b e",
+            "command": "workbench.view.explorer"
+          },
+          {
+            "key": "ctrl+b shift+o",
+            "command": "workbench.action.terminal.toggleTerminal"
+          },
+          {
+            "key": "ctrl+b t",
+            "command": "workbench.action.terminal.new"
+          },
+          {
+            "key": "ctrl+b ctrl+b",
+            "command": "workbench.action.terminal.sendSequence",
+            "args": {
+              "text": "\u0002"
+            },
+            "when": "terminalFocus"
+          },
+          {
+            "key": "ctrl+b o",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b o",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && sideBarFocus"
+          },
+          {
+            "key": "ctrl+b o",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && !sideBarFocus && panelFocus"
+          },
+          {
+            "key": "ctrl+b o",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && !sideBarFocus && !panelFocus && auxiliaryBarFocus"
+          },
+          {
+            "key": "ctrl+b o",
+            "command": "workbench.action.chat.open",
+            "when": "!inChat && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+          },
+          {
+            "key": "ctrl+b ;",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b ;",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && sideBarFocus"
+          },
+          {
+            "key": "ctrl+b ;",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && !sideBarFocus && panelFocus"
+          },
+          {
+            "key": "ctrl+b ;",
+            "command": "workbench.action.focusActiveEditorGroup",
+            "when": "!inChat && !sideBarFocus && !panelFocus && auxiliaryBarFocus"
+          },
+          {
+            "key": "ctrl+b ;",
+            "command": "workbench.action.chat.open",
+            "when": "!inChat && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+          },
+          {
+            "key": "ctrl+b shift+;",
+            "command": "workbench.action.showCommands"
+          },
+          {
+            "key": "ctrl+b f",
+            "command": "workbench.action.quickOpen"
+          },
+          {
+            "key": "ctrl+b /",
+            "command": "workbench.action.findInFiles"
+          },
+          {
+            "key": "ctrl+b shift+/",
+            "command": "workbench.action.openGlobalKeybindings"
+          },
+          {
+            "key": "ctrl+b d",
+            "command": "workbench.action.closeWindow"
+          },
+          {
+            "key": "ctrl+b a",
+            "command": "workbench.action.chat.open",
+            "when": "!inChat"
+          },
+          {
+            "key": "ctrl+b a",
+            "command": "workbench.action.chat.openModePicker",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b shift+a",
+            "command": "workbench.action.chat.toggleAgentMode",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b m",
+            "command": "workbench.action.chat.openModelPicker",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b shift+m",
+            "command": "workbench.action.chat.switchToNextModel",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b s",
+            "command": "workbench.action.openRecent",
+            "when": "!inChat"
+          },
+          {
+            "key": "ctrl+b s",
+            "command": "workbench.action.chat.pickAgentSession",
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b shift+p",
+            "command": "workbench.action.chat.open",
+            "args": {
+              "query": "/plan ",
+              "isPartialQuery": true
+            },
+            "when": "inChat"
+          },
+          {
+            "key": "ctrl+b ctrl+left",
+            "command": "workbench.action.decreaseViewWidth"
+          },
+          {
+            "key": "ctrl+b ctrl+right",
+            "command": "workbench.action.increaseViewWidth"
+          },
+          {
+            "key": "ctrl+b ctrl+up",
+            "command": "workbench.action.decreaseViewHeight"
+          },
+          {
+            "key": "ctrl+b ctrl+down",
+            "command": "workbench.action.increaseViewHeight"
+          },
+          {
+            "key": "ctrl+b z",
+            "command": "workbench.action.toggleMaximizedAuxiliaryBar",
+            "when": "auxiliaryBarFocus"
+          },
+          {
+            "key": "ctrl+b z",
+            "command": "workbench.action.toggleMaximizedPanel",
+            "when": "!auxiliaryBarFocus && panelFocus"
+          },
+          {
+            "key": "ctrl+b z",
+            "command": "workbench.action.toggleZenMode",
+            "when": "!auxiliaryBarFocus && !panelFocus"
+          },
+          {
+            "key": "ctrl+b shift+z",
+            "command": "workbench.action.toggleCenteredLayout"
+          },
+          {
+            "key": "ctrl+b 1",
+            "command": "workbench.action.focusFirstEditorGroup"
+          },
+          {
+            "key": "ctrl+b 2",
+            "command": "workbench.action.focusSecondEditorGroup"
+          },
+          {
+            "key": "ctrl+b 3",
+            "command": "workbench.action.focusThirdEditorGroup"
+          },
+          {
+            "key": "ctrl+b 4",
+            "command": "workbench.action.focusFourthEditorGroup"
+          },
+          {
+            "key": "ctrl+b 5",
+            "command": "workbench.action.focusFifthEditorGroup"
+          },
+          {
+            "key": "ctrl+b 6",
+            "command": "workbench.action.focusSixthEditorGroup"
+          },
+          {
+            "key": "ctrl+b 7",
+            "command": "workbench.action.focusSeventhEditorGroup"
+          },
+          {
+            "key": "ctrl+b 8",
+            "command": "workbench.action.focusEighthEditorGroup"
+          },
+          {
+            "key": "ctrl+b 9",
+            "command": "workbench.action.focusLastEditorGroup"
+          },
+          {
+            "key": "ctrl+escape",
+            "command": "workbench.action.focusActiveEditorGroup"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "workbench.action.closeQuickOpen",
+            "when": "inQuickOpen && !editorTextFocus"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "workbench.action.closePanel",
+            "when": "panelFocus && !terminalFocus && !editorTextFocus"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "notifications.hideList",
+            "when": "notificationCenterVisible && !editorTextFocus"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "notifications.clearAll",
+            "when": "notificationToastsVisible && !editorTextFocus"
+          },
+          {
+            "key": "alt+right",
+            "command": "cursorEnd",
+            "when": "textInputFocus"
+          },
+          {
+            "key": "alt+left",
+            "command": "cursorHome",
+            "when": "textInputFocus"
+          },
+          {
+            "key": "ctrl+shift+enter",
+            "command": "workbench.action.terminal.runActiveFile"
+          }
+        ]
+      },
+      "extensionPack": [
+        "WispTooling.wisp-vscode",
+        "Catppuccin.catppuccin-vsc",
+        "Catppuccin.catppuccin-vsc-icons"
+      ]
+    },
+    "editor": {
+      "version": "0.0.5",
+      "main": "./dist/src/vscode/extension.js",
+      "contributes": {
+        "commands": [
+          {
+            "command": "wisp-vscode.key",
+            "title": "Wisp: Handle Key"
+          },
+          {
+            "command": "wisp-vscode.enterNormal",
+            "title": "Wisp: Enter Normal Mode"
+          }
+        ],
+        "keybindings": [
+          {
+            "key": ",",
+            "command": "wisp-vscode.key",
+            "args": ",",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": ";",
+            "command": "wisp-vscode.key",
+            "args": ";",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "'",
+            "command": "wisp-vscode.key",
+            "args": "'",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "[",
+            "command": "wisp-vscode.key",
+            "args": "[",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "]",
+            "command": "wisp-vscode.key",
+            "args": "]",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "/",
+            "command": "wisp-vscode.key",
+            "args": "/",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "`",
+            "command": "wisp-vscode.key",
+            "args": "`",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "0",
+            "command": "wisp-vscode.key",
+            "args": "0",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "1",
+            "command": "wisp-vscode.key",
+            "args": "1",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "2",
+            "command": "wisp-vscode.key",
+            "args": "2",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "3",
+            "command": "wisp-vscode.key",
+            "args": "3",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "4",
+            "command": "wisp-vscode.key",
+            "args": "4",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "5",
+            "command": "wisp-vscode.key",
+            "args": "5",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "6",
+            "command": "wisp-vscode.key",
+            "args": "6",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "7",
+            "command": "wisp-vscode.key",
+            "args": "7",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "8",
+            "command": "wisp-vscode.key",
+            "args": "8",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "9",
+            "command": "wisp-vscode.key",
+            "args": "9",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "a",
+            "command": "wisp-vscode.key",
+            "args": "a",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "b",
+            "command": "wisp-vscode.key",
+            "args": "b",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "c",
+            "command": "wisp-vscode.key",
+            "args": "c",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-[",
+            "when": "editorTextFocus && !suggestWidgetVisible && !parameterHintsVisible && !findWidgetVisible && !referenceSearchVisible"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "closeFindWidget",
+            "when": "editorFocus && findWidgetVisible"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "hideSuggestWidget",
+            "when": "editorTextFocus && suggestWidgetVisible"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "closeParameterHints",
+            "when": "editorTextFocus && parameterHintsVisible"
+          },
+          {
+            "key": "ctrl+[",
+            "command": "closeReferenceSearch",
+            "when": "referenceSearchVisible"
+          },
+          {
+            "key": "ctrl+d",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-d",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+u",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-u",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "d",
+            "command": "wisp-vscode.key",
+            "args": "d",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "down",
+            "command": "wisp-vscode.key",
+            "args": "down",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "e",
+            "command": "wisp-vscode.key",
+            "args": "e",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "escape",
+            "command": "wisp-vscode.enterNormal",
+            "when": "editorTextFocus && !suggestWidgetVisible && !parameterHintsVisible && !findWidgetVisible && !referenceSearchVisible"
+          },
+          {
+            "key": "f",
+            "command": "wisp-vscode.key",
+            "args": "f",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "g",
+            "command": "wisp-vscode.key",
+            "args": "g",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "h",
+            "command": "wisp-vscode.key",
+            "args": "h",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "i",
+            "command": "wisp-vscode.key",
+            "args": "i",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "j",
+            "command": "wisp-vscode.key",
+            "args": "j",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "k",
+            "command": "wisp-vscode.key",
+            "args": "k",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "l",
+            "command": "wisp-vscode.key",
+            "args": "l",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "left",
+            "command": "wisp-vscode.key",
+            "args": "left",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "m",
+            "command": "wisp-vscode.key",
+            "args": "m",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "n",
+            "command": "wisp-vscode.key",
+            "args": "n",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "o",
+            "command": "wisp-vscode.key",
+            "args": "o",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "p",
+            "command": "wisp-vscode.key",
+            "args": "p",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "q",
+            "command": "wisp-vscode.key",
+            "args": "q",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "r",
+            "command": "wisp-vscode.key",
+            "args": "r",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "right",
+            "command": "wisp-vscode.key",
+            "args": "right",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "s",
+            "command": "wisp-vscode.key",
+            "args": "s",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+,",
+            "command": "wisp-vscode.key",
+            "args": "<",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+.",
+            "command": "wisp-vscode.key",
+            "args": ">",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+[",
+            "command": "wisp-vscode.key",
+            "args": "{",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+]",
+            "command": "wisp-vscode.key",
+            "args": "}",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+/",
+            "command": "wisp-vscode.key",
+            "args": "?",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+0",
+            "command": "wisp-vscode.key",
+            "args": ")",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+5",
+            "command": "wisp-vscode.key",
+            "args": "%",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+8",
+            "command": "wisp-vscode.key",
+            "args": "*",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+9",
+            "command": "wisp-vscode.key",
+            "args": "(",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+b",
+            "command": "wisp-vscode.key",
+            "args": "B",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+d",
+            "command": "wisp-vscode.key",
+            "args": "D",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+e",
+            "command": "wisp-vscode.key",
+            "args": "E",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+g",
+            "command": "wisp-vscode.key",
+            "args": "G",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+n",
+            "command": "wisp-vscode.key",
+            "args": "N",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+q",
+            "command": "wisp-vscode.key",
+            "args": "Q",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+u",
+            "command": "wisp-vscode.key",
+            "args": "U",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+w",
+            "command": "wisp-vscode.key",
+            "args": "W",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "space",
+            "command": "wisp-vscode.key",
+            "args": "space",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "t",
+            "command": "wisp-vscode.key",
+            "args": "t",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "u",
+            "command": "wisp-vscode.key",
+            "args": "u",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "up",
+            "command": "wisp-vscode.key",
+            "args": "up",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "v",
+            "command": "wisp-vscode.key",
+            "args": "v",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "w",
+            "command": "wisp-vscode.key",
+            "args": "w",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "x",
+            "command": "wisp-vscode.key",
+            "args": "x",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "y",
+            "command": "wisp-vscode.key",
+            "args": "y",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "z",
+            "command": "wisp-vscode.key",
+            "args": "z",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+;",
+            "command": "wisp-vscode.key",
+            "args": ":",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "enter",
+            "command": "wisp-vscode.key",
+            "args": "enter",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+1",
+            "command": "wisp-vscode.key",
+            "args": "!",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "-",
+            "command": "wisp-vscode.key",
+            "args": "-",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+h",
+            "command": "wisp-vscode.key",
+            "args": "H",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+l",
+            "command": "wisp-vscode.key",
+            "args": "L",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+m",
+            "command": "wisp-vscode.key",
+            "args": "M",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+v",
+            "command": "wisp-vscode.key",
+            "args": "V",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+z",
+            "command": "wisp-vscode.key",
+            "args": "Z",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+2",
+            "command": "wisp-vscode.key",
+            "args": "@",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+3",
+            "command": "wisp-vscode.key",
+            "args": "#",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+4",
+            "command": "wisp-vscode.key",
+            "args": "$",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+6",
+            "command": "wisp-vscode.key",
+            "args": "^",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+=",
+            "command": "wisp-vscode.key",
+            "args": "+",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "\\",
+            "command": "wisp-vscode.key",
+            "args": "\\",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+\\",
+            "command": "wisp-vscode.key",
+            "args": "|",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+'",
+            "command": "wisp-vscode.key",
+            "args": "\"",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+space",
+            "command": "wisp-vscode.key",
+            "args": "space",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+p",
+            "command": "wisp-vscode.key",
+            "args": "P",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+y",
+            "command": "wisp-vscode.key",
+            "args": "Y",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+r",
+            "command": "wisp-vscode.key",
+            "args": "R",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+i",
+            "command": "wisp-vscode.key",
+            "args": "I",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+a",
+            "command": "wisp-vscode.key",
+            "args": "A",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+o",
+            "command": "wisp-vscode.key",
+            "args": "O",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+f",
+            "command": "wisp-vscode.key",
+            "args": "F",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+t",
+            "command": "wisp-vscode.key",
+            "args": "T",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "=",
+            "command": "wisp-vscode.key",
+            "args": "=",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": ".",
+            "command": "wisp-vscode.key",
+            "args": ".",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+j",
+            "command": "wisp-vscode.key",
+            "args": "J",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+s",
+            "command": "wisp-vscode.key",
+            "args": "S",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+k",
+            "command": "wisp-vscode.key",
+            "args": "K",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+shift+k",
+            "command": "wisp-vscode.key",
+            "args": "alt-K",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+7",
+            "command": "wisp-vscode.key",
+            "args": "&",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+c",
+            "command": "wisp-vscode.key",
+            "args": "C",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+o",
+            "command": "wisp-vscode.key",
+            "args": "alt-o",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+i",
+            "command": "wisp-vscode.key",
+            "args": "alt-i",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+o",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-o",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+i",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-i",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+c",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-c",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+`",
+            "command": "wisp-vscode.key",
+            "args": "~",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+`",
+            "command": "wisp-vscode.key",
+            "args": "alt-`",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+d",
+            "command": "wisp-vscode.key",
+            "args": "alt-d",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+c",
+            "command": "wisp-vscode.key",
+            "args": "alt-c",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+shift+c",
+            "command": "wisp-vscode.key",
+            "args": "alt-C",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+x",
+            "command": "wisp-vscode.key",
+            "args": "X",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+x",
+            "command": "wisp-vscode.key",
+            "args": "alt-x",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+s",
+            "command": "wisp-vscode.key",
+            "args": "alt-s",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "shift+-",
+            "command": "wisp-vscode.key",
+            "args": "_",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+;",
+            "command": "wisp-vscode.key",
+            "args": "alt-;",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+shift+;",
+            "command": "wisp-vscode.key",
+            "args": "alt-:",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+,",
+            "command": "wisp-vscode.key",
+            "args": "alt-,",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "alt+-",
+            "command": "wisp-vscode.key",
+            "args": "alt-minus",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+a",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-a",
+            "when": "editorTextFocus && wisp.mode != insert"
+          },
+          {
+            "key": "ctrl+x",
+            "command": "wisp-vscode.key",
+            "args": "ctrl-x",
+            "when": "editorTextFocus && wisp.mode != insert"
+          }
+        ]
+      }
+    }
+  },
+  "contextSymbols": {
+    "ci": "isSessionsWindow",
+    "XS": "editorAreaFocus",
+    "j_": "isNewChatSession",
+    "fhe": "newSessionComposerFocus",
+    "Mz": "sessionWorkspacePickerVisible",
+    "Xji": "sessionEnvironmentPickerVisible",
+    "Loe": "sessionHarnessPickerVisible",
+    "Jji": "sessionBranchPickerVisible",
+    "Zji": "sessionWorktreePickerVisible",
+    "yhe": "sessionsFocus",
+    "M5": "sessionHasMultipleOpenChats",
+    "t4i": "sessionsPickerVisible",
+    "i4i": "sessionChatsPickerVisible",
+    "o4i": "sessionsCanGoBack",
+    "n4i": "sessionsCanGoForward",
+    "Iv": "focusedView",
+    "fO": "sessionsViewPane.grouping",
+    "OAt": "sessionsViewPane.sorting",
+    "ZMe": "sessionsViewPane.workspaceGroupCapped",
+    "sf": "sessionIsCreated",
+    "bhe": "sessionActiveChatIsClosable",
+    "Zd": "sessionIsArchived",
+    "P5": "sessionSupportsMultipleChats",
+    "Wa": "sessionsIsPhoneLayout",
+    "ca": "isAuxiliaryWindow"
+  },
+  "keybindingConstants": {
+    "Trs": "En(2089,2084)",
+    "Rrs": "En(2089,2083)",
+    "Ars": "En(2089,2086)",
+    "Drs": "En(2089,2080)",
+    "Prs": "En(2089,2098)",
+    "Mrs": "En(2089,2103)"
+  },
+  "nativeCommands": [
+    {
+      "id": "agentic.workbench.view.sessionsContainer",
+      "title": "Focus/open Sessions container",
+      "offset": 22424023,
+      "metadata": "",
+      "notes": "Open-command descriptor plus keybinding/alias registration.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+Alt+I",
+      "precondition": "Ams",
+      "keybindingDeclaration": "{primary:2599,weight:250,when:Ams}"
+    },
+    {
+      "id": "agentSession.markRead",
+      "title": "Mark as Read (Agents list override)",
+      "offset": 20927000,
+      "metadata": "",
+      "notes": "Scoped override differs from editor-window shared viewer.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Shift+I",
+      "precondition": "",
+      "keybindingDeclaration": "{primary:1063,weight:250,when:P.and(ci,d3e,kd)}"
+    },
+    {
+      "id": "agentSession.markUnread",
+      "title": "Mark as Unread (Agents list override)",
+      "offset": 20927000,
+      "metadata": "",
+      "notes": "Shift+I and Shift+U are list-scoped, not chat text keys.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Shift+U",
+      "precondition": "",
+      "keybindingDeclaration": "{primary:1075,weight:250,when:P.and(ci,d3e,kd)}"
+    },
+    {
+      "id": "agentSession.restore",
+      "alias": "\"agentSession.restore\"",
+      "title": "",
+      "offset": 20925772,
+      "metadata": "id:\"agentSession.restore\",title:e.title,icon:e.icon,menu:[{id:V.AgentsChangesToolbar,group:\"navigation\",order:1,when:P.and(ci,Zd)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.action.showMultipleChatTabs",
+      "alias": "\"sessions.action.showMultipleChatTabs\"",
+      "title": "Multiple",
+      "offset": 22186192,
+      "metadata": "id:\"sessions.action.showMultipleChatTabs\",title:W(7870,\"Multiple\"),toggled:P.equals(`config.${C1}`,\"multiple\"),menu:{id:Ot.SessionChatTabs,group:\"1_presentation\",order:10}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.action.showSingleChat",
+      "alias": "\"sessions.action.showSingleChat\"",
+      "title": "Single",
+      "offset": 22186459,
+      "metadata": "id:\"sessions.action.showSingleChat\",title:W(7872,\"Single\"),toggled:P.equals(`config.${C1}`,\"single\"),menu:{id:Ot.SessionChatTabs,group:\"1_presentation\",order:20}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.newSessionApprovePicker",
+      "alias": "Aus",
+      "title": "Session Approvals",
+      "offset": 21689321,
+      "metadata": "id:Aus,title:W(28260,\"Session Approvals\"),f1:!1,menu:[{id:Ot.NewSessionControl,group:\"navigation\",order:1,when:P.and(ne.enabled,P.or(wSo,ISo))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.newSessionCodexApprovalsPicker",
+      "alias": "Pus",
+      "title": "Approvals",
+      "offset": 21689833,
+      "metadata": "id:Pus,title:W(28261,\"Approvals\"),f1:!1,menu:[{id:Ot.NewSessionControl,group:\"navigation\",order:3,when:P.and(ne.enabled,P.or(wSo,ISo))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.newSessionModePicker",
+      "alias": "Mus",
+      "title": "Agent Mode",
+      "offset": 21690075,
+      "metadata": "id:Mus,title:W(28262,\"Agent Mode\"),f1:!1,menu:[{id:Ot.NewSessionControl,group:\"navigation\",order:0,when:P.and(ne.enabled,P.or(wSo,ISo),Wa.negate())}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.newSessionPermissionModePicker",
+      "alias": "Dus",
+      "title": "Approvals",
+      "offset": 21689581,
+      "metadata": "id:Dus,title:W(28263,\"Approvals\"),f1:!1,menu:[{id:Ot.NewSessionControl,group:\"navigation\",order:2,when:P.and(ne.enabled,P.or(wSo,ISo))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.runningSessionCodexApprovalsPicker",
+      "alias": "Ous",
+      "title": "Approvals",
+      "offset": 21691082,
+      "metadata": "id:Ous,title:W(28264,\"Approvals\"),f1:!1,menu:[{id:V.ChatInput,group:\"navigation\",order:.4,when:P.and(ne.enabled,wm.isAgentHostSession,V$,SSo)},{id:V.ChatInputSecondary,group:\"navigation\",order:12,when:P.and(ne.enabled,wm.isAgentHostSession,V$,ySo)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.runningSessionConfigPicker",
+      "alias": "Lus",
+      "title": "Session Approvals",
+      "offset": 21690336,
+      "metadata": "id:Lus,title:W(28265,\"Session Approvals\"),f1:!1,menu:[{id:V.ChatInput,group:\"navigation\",order:.2,when:P.and(ne.enabled,wm.isAgentHostSession,V$,SSo)},{id:V.ChatInputSecondary,group:\"navigation\",order:10,when:P.and(ne.enabled,wm.isAgentHostSession,V$,ySo)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.runningSessionModePicker",
+      "alias": "Fus",
+      "title": "Agent Mode",
+      "offset": 21691441,
+      "metadata": "id:Fus,title:W(28266,\"Agent Mode\"),f1:!1,menu:[{id:V.ChatInput,group:\"navigation\",order:.1,when:P.and(ne.enabled,wm.isAgentHostSession,V$,ne.hasPendingDelegationTarget.negate(),SSo)},{id:V.ChatInputSecondary,group:\"navigation\",order:9,when:P.and(ne.enabled,wm.isAgentHostSession,V$,ne.hasPendingDelegationTarget.negate(),ySo)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.agentHost.runningSessionPermissionModePicker",
+      "alias": "Nus",
+      "title": "Approvals",
+      "offset": 21690713,
+      "metadata": "id:Nus,title:W(28267,\"Approvals\"),f1:!1,menu:[{id:V.ChatInput,group:\"navigation\",order:.3,when:P.and(ne.enabled,wm.isAgentHostSession,V$,SSo)},{id:V.ChatInputSecondary,group:\"navigation\",order:11,when:P.and(ne.enabled,wm.isAgentHostSession,V$,ySo)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.arrangeSessions",
+      "alias": "Pwr",
+      "title": "Arrange Sessions in a Balanced Grid",
+      "offset": 22189036,
+      "metadata": "id:Pwr,title:W(7789,\"Arrange Sessions in a Balanced Grid\"),category:Ta.Sessions,f1:!0,precondition:aMt,menu:{id:Ot.SessionGridLayout,group:\"0_arrange\",order:0}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatCompositeBar.addChat",
+      "alias": "acc",
+      "title": "New Nested Session",
+      "offset": 22170755,
+      "metadata": "id:acc,title:W(7791,\"New Nested Session\"),icon:A.add,precondition:zR.negate(),keybinding:{weight:WLe,when:P.and(ci,lP,XS.toNegated(),sf,P5,Zd.negate()),primary:2098},menu:[{id:Ot.SessionItemToolbar,group:\"navigation\",order:1,when:P.and(Fxe,P5,Zd.negate(),ldi.negate(),BTn.negate())},{id:Ot.SessionItemContextMenu,group:\"navigation\",order:2,when:P.and(P5,Zd.negate(),ldi.negate())}]",
+      "windowsKeys": "Ctrl+T",
+      "evidence": "S-registration",
+      "precondition": "zR.negate()",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,XS.toNegated(),sf,P5,Zd.negate()),primary:2098}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.close",
+      "alias": "b4i",
+      "title": "Close",
+      "offset": 22188036,
+      "metadata": "id:b4i,title:W(7792,\"Close\"),tooltip:W(7793,\"Close Session\"),icon:A.closeSmall,keybinding:{weight:250,when:P.and(j_.negate(),ci,lP,yhe,XS.negate()),primary:2101,win:{primary:2110,secondary:[2101]}},menu:[{id:Ot.SessionBarToolbar,when:P.and(llt,olt),group:\"navigation\",order:30},...cE.map(o=>({id:o,when:P.and(P.or(sf,P.and(llt,Poe.negate())),L5.negate()),group:\"secondary/0_pane\",order:10}))]",
+      "windowsKeys": "Ctrl+F4; Ctrl+W",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:P.and(j_.negate(),ci,lP,yhe,XS.negate()),primary:2101,win:{primary:2110,secondary:[2101]}}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.closeAllChats",
+      "alias": "\"sessions.chatCompositeBar.closeAllChats\"",
+      "title": "Close All Chats",
+      "offset": 22173431,
+      "metadata": "id:\"sessions.chatCompositeBar.closeAllChats\",title:W(7804,\"Close All Chats\"),f1:!0,category:Ta.Sessions,precondition:M5,keybinding:{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:En(2089,53)}",
+      "windowsKeys": "Ctrl+K W",
+      "evidence": "S-registration",
+      "precondition": "M5",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:En(2089,53)}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.closeChat",
+      "alias": "_7",
+      "title": "Close",
+      "offset": 22172339,
+      "metadata": "id:_7,title:W(7803,\"Close\"),icon:A.closeSmall,f1:!1,category:Ta.Sessions,keybinding:{weight:WLe,when:P.and(ci,lP,XS.toNegated(),bhe),primary:2101,win:{primary:2110,secondary:[2101]}},menu:[{id:Ot.SessionChatTab,group:\"navigation\",order:10},...cE.map(o=>({id:o,when:P.and(L5,bhe),group:\"secondary/0_pane\",order:10}))]",
+      "windowsKeys": "Ctrl+F4; Ctrl+W",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,XS.toNegated(),bhe),primary:2101,win:{primary:2110,secondary:[2101]}}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.deleteChat",
+      "alias": "\"sessions.chatCompositeBar.deleteChat\"",
+      "title": "Delete Chat",
+      "offset": 22174000,
+      "metadata": "id:\"sessions.chatCompositeBar.deleteChat\",title:W(7810,\"Delete Chat\"),icon:A.trash,f1:!0,category:Ta.Sessions,keybinding:{weight:WLe,when:P.and(ci,lP,yhe,XS.toNegated(),wf.toNegated(),Jze),primary:20,mac:{primary:2049,secondary:[20]}},menu:cE.map(o=>({id:o,group:\"secondary/4_manage\",order:20,when:P.and(She,Jze,Doe)}))",
+      "windowsKeys": "Del",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,yhe,XS.toNegated(),wf.toNegated(),Jze),primary:20,mac:{primary:2049,secondary:[20]}}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.navigateNextChat",
+      "alias": "\"sessions.chatCompositeBar.navigateNextChat\"",
+      "title": "Go to Next Chat",
+      "offset": 22171803,
+      "metadata": "id:\"sessions.chatCompositeBar.navigateNextChat\",title:W(7841,\"Go to Next Chat\"),f1:!0,category:Ta.Sessions,precondition:M5,keybinding:{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:3166}",
+      "windowsKeys": "Ctrl+Shift+]",
+      "evidence": "S-registration",
+      "precondition": "M5",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:3166}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.navigatePreviousChat",
+      "alias": "\"sessions.chatCompositeBar.navigatePreviousChat\"",
+      "title": "Go to Previous Chat",
+      "offset": 22172065,
+      "metadata": "id:\"sessions.chatCompositeBar.navigatePreviousChat\",title:W(7842,\"Go to Previous Chat\"),f1:!0,category:Ta.Sessions,precondition:M5,keybinding:{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:3164}",
+      "windowsKeys": "Ctrl+Shift+[",
+      "evidence": "S-registration",
+      "precondition": "M5",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,lP,XS.toNegated(),M5),primary:3164}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.renameChat",
+      "alias": "_he",
+      "title": "Rename...",
+      "offset": 22166234,
+      "metadata": "id:_he,title:W(7854,\"Rename...\"),f1:!1,category:Ta.Sessions,keybinding:{primary:60,weight:WLe,when:P.and(ci,P.or(nlt,P.and(Iv.isEqualTo(Kb),kd,cdi)))},menu:[{id:Ot.SessionChatItemContext,group:\"4_manage\",order:1,when:P.and(OTn,KMe.negate())},...cE.map(o=>({id:o,group:\"secondary/4_manage\",order:10,when:P.and(sf,L5,nlt,Zd.negate())}))]",
+      "windowsKeys": "F2",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{primary:60,weight:WLe,when:P.and(ci,P.or(nlt,P.and(Iv.isEqualTo(Kb),kd,cdi)))}"
+    },
+    {
+      "id": "sessions.chatCompositeBar.reopenLastClosedChat",
+      "alias": "\"sessions.chatCompositeBar.reopenLastClosedChat\"",
+      "title": "Reopen Last Closed Chat",
+      "offset": 22174600,
+      "metadata": "id:\"sessions.chatCompositeBar.reopenLastClosedChat\",title:W(7797,\"Reopen Last Closed Chat\"),f1:!0,category:Ta.Sessions,precondition:P5",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P5",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatCompositeBar.toggleMaximize",
+      "alias": "\"sessions.chatCompositeBar.toggleMaximize\"",
+      "title": "Maximize",
+      "offset": 22190908,
+      "metadata": "id:\"sessions.chatCompositeBar.toggleMaximize\",title:W(7794,\"Maximize\"),category:Ta.Sessions,precondition:aMt,f1:!0,icon:A.screenFull,toggled:{condition:Gji,icon:A.screenNormal,title:d(7800,null)},menu:cE.map(o=>({id:o,when:aMt,group:\"secondary/0_pane\",order:20}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatCompositeBar.togglePin",
+      "title": "Pin",
+      "offset": 22186714,
+      "metadata": "id:Rwr,title:W(7795,\"Pin\"),icon:A.pin,toggled:{condition:b9t,icon:A.pinned,title:d(7801,null)},menu:[{id:Ot.SessionBarToolbar,group:\"navigation\",order:10,when:P.and(sf,b9t,Zd.negate(),L5.negate(),Poe.negate())},...cE.map(o=>({id:o,group:\"secondary/2_organize\",order:10,when:P.and(sf,Zd.negate(),L5.negate(),Poe.negate())}))]",
+      "precondition": "",
+      "keybindingDeclaration": "",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "notes": "Minified alias resolved using foundational declaration block."
+    },
+    {
+      "id": "sessions.chatCompositeBar.togglePinChat",
+      "alias": "Awr",
+      "title": "Pin",
+      "offset": 22187178,
+      "metadata": "id:Awr,title:W(7796,\"Pin\"),icon:A.pin,toggled:{condition:S9t,icon:A.pinned,title:d(7802,null)},menu:[{id:Ot.SessionBarToolbar,group:\"navigation\",order:10,when:P.and(sf,L5,S9t,Zd.negate(),Poe.negate())},...cE.map(o=>({id:o,group:\"secondary/2_organize\",order:10,when:P.and(sf,L5,Zd.negate(),Poe.negate())}))]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatWindow.closeEditorArea",
+      "alias": "Moc",
+      "title": "Close Editor Area",
+      "offset": 21158815,
+      "metadata": "id:Moc,title:W(6946,\"Close Editor Area\"),icon:A.close,precondition:db,menu:{id:V.EmptyEditorGroup,group:\"navigation\",order:20,when:P.and(db,o4.negate())}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "db",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatWindow.moveToMainWindow",
+      "alias": "woc",
+      "title": "Move to Main Window",
+      "offset": 21154111,
+      "metadata": "id:woc,title:W(6958,\"Move to Main Window\"),category:Ta.Sessions,f1:!0,precondition:P.and(ne.enabled,Xls,abo.negate()),menu:cE.map(o=>({id:o,group:\"secondary/4_pin\",order:14,when:P.and(ne.enabled,Xls)}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,Xls,abo.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.chatWindow.newSession",
+      "alias": "NMe",
+      "title": "New Session",
+      "offset": 21154825,
+      "metadata": "id:NMe,title:W(6953,\"New Session\"),category:$re,icon:A.plus,f1:!0,precondition:P.and(l2,db),menu:{id:To.TitleBarLeftLayout,group:\"navigation\",order:1,when:P.and(l2,db,Og.toNegated(),$Tt)},keybinding:{primary:2092,weight:251,when:P.and(P.or(Poe,XS.negate()),P.not(\"emptyFileEditorSearchPickerFocused\"))}",
+      "windowsKeys": "Ctrl+N",
+      "evidence": "S-registration",
+      "precondition": "P.and(l2,db)",
+      "keybindingDeclaration": "{primary:2092,weight:251,when:P.and(P.or(Poe,XS.negate()),P.not(\"emptyFileEditorSearchPickerFocused\"))}"
+    },
+    {
+      "id": "sessions.chatWindow.openChat",
+      "alias": "Jls",
+      "title": "Open in New Window",
+      "offset": 21153679,
+      "metadata": "id:Jls,title:W(6961,\"Open in New Window\"),icon:A.openInWindow,precondition:l2",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "l2",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.closeAllSessions",
+      "alias": "\"sessions.closeAllSessions\"",
+      "title": "Close All Sessions",
+      "offset": 22165053,
+      "metadata": "id:\"sessions.closeAllSessions\",title:W(7805,\"Close All Sessions\"),f1:!0,category:Ta.Sessions,precondition:ci,keybinding:{weight:250,primary:En(2089,2101),when:P.and(ci,yhe)}",
+      "windowsKeys": "Ctrl+K Ctrl+W",
+      "evidence": "S-registration",
+      "precondition": "ci",
+      "keybindingDeclaration": "{weight:250,primary:En(2089,2101),when:P.and(ci,yhe)}"
+    },
+    {
+      "id": "sessions.closeEditorArea",
+      "alias": "\"sessions.closeEditorArea\"",
+      "title": "Close Editor Area",
+      "offset": 22191354,
+      "metadata": "id:\"sessions.closeEditorArea\",title:W(7809,\"Close Editor Area\"),icon:A.close,category:Ta.Sessions,menu:{id:V.EditorGroupWatermarkToolbar,group:\"navigation\",order:10,when:P.and(ci,Lu.toNegated())}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.codeReview.run",
+      "title": "Run Code Review",
+      "metadata": "id:\"sessions.codeReview.run\",title:W(6965,\"Run Code Review\"),tooltip:d(6966,null),category:Xi,icon:A.codeReview,precondition:P.or(ne.hasAgentSessionChanges,y9t),menu:{id:Ot.SessionsEditorHeaderSecondary,group:\"navigation\",order:10,when:Adc}",
+      "offset": 22597542,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.or(ne.hasAgentSessionChanges,y9t)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.detachChat",
+      "alias": "Mwr",
+      "title": "Detach Chat into New Pane",
+      "offset": 22164344,
+      "metadata": "id:Mwr,title:W(7812,\"Detach Chat into New Pane\"),f1:!0,category:Ta.Sessions,precondition:P.and(ci,lP,ne.enabled,sf,bhe)",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ci,lP,ne.enabled,sf,bhe)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.files.action.collapseExplorerFolders",
+      "alias": "\"sessions.files.action.collapseExplorerFolders\"",
+      "title": "Collapse Folders in Explorer",
+      "offset": 22601545,
+      "metadata": "id:\"sessions.files.action.collapseExplorerFolders\",title:W(7116,\"Collapse Folders in Explorer\"),icon:A.collapseAll,menu:{id:V.ViewTitle,group:\"1_files\",order:10,when:P.equals(\"view\",$_e)}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.focusActiveSession",
+      "alias": "S4i",
+      "title": "Focus Active Session",
+      "offset": 22162573,
+      "metadata": "id:S4i,title:W(7814,\"Focus Active Session\"),f1:!0,category:Ta.Sessions,keybinding:{weight:250,primary:3111,linux:{primary:3623}}",
+      "windowsKeys": "Ctrl+Shift+I",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,primary:3111,linux:{primary:3623}}"
+    },
+    {
+      "id": "sessions.focusNewSessionBranchPicker",
+      "alias": "w4i",
+      "title": "Focus Branch Picker",
+      "offset": 21121752,
+      "metadata": "id:w4i,title:W(6606,\"Focus Branch Picker\"),category:Xi,f1:!0,precondition:aRn,keybinding:{weight:250,when:aRn,primary:Drs}",
+      "windowsKeys": "Ctrl+K Ctrl+B",
+      "evidence": "S-registration",
+      "precondition": "aRn",
+      "keybindingDeclaration": "{weight:250,when:aRn,primary:Drs}"
+    },
+    {
+      "id": "sessions.focusNewSessionEnvironmentPicker",
+      "alias": "I4i",
+      "title": "Focus Environment Picker",
+      "offset": 21121238,
+      "metadata": "id:I4i,title:W(6607,\"Focus Environment Picker\"),category:Xi,f1:!0,precondition:mdi,keybinding:{weight:250,when:mdi,primary:Rrs}",
+      "windowsKeys": "Ctrl+K Ctrl+E",
+      "evidence": "S-registration",
+      "precondition": "mdi",
+      "keybindingDeclaration": "{weight:250,when:mdi,primary:Rrs}"
+    },
+    {
+      "id": "sessions.focusNewSessionHarnessPicker",
+      "alias": "blt",
+      "title": "Focus Harness Picker",
+      "offset": 21121499,
+      "metadata": "id:blt,title:W(6608,\"Focus Harness Picker\"),category:Xi,f1:!0,precondition:gdi,keybinding:{weight:250,when:gdi,primary:Ars}",
+      "windowsKeys": "Ctrl+K Ctrl+H",
+      "evidence": "S-registration",
+      "precondition": "gdi",
+      "keybindingDeclaration": "{weight:250,when:gdi,primary:Ars}"
+    },
+    {
+      "id": "sessions.focusNewSessionWorkspacePicker",
+      "alias": "flt",
+      "title": "Focus Workspace Picker",
+      "offset": 21120981,
+      "metadata": "id:flt,title:W(6609,\"Focus Workspace Picker\"),category:Xi,f1:!0,precondition:hdi,keybinding:{weight:250,when:hdi,primary:Trs}",
+      "windowsKeys": "Ctrl+K Ctrl+F",
+      "evidence": "S-registration",
+      "precondition": "hdi",
+      "keybindingDeclaration": "{weight:250,when:hdi,primary:Trs}"
+    },
+    {
+      "id": "sessions.focusNewSessionWorktreePicker",
+      "alias": "Slt",
+      "title": "Focus Worktree Picker",
+      "offset": 21122003,
+      "metadata": "id:Slt,title:W(6610,\"Focus Worktree Picker\"),category:Xi,f1:!0,precondition:cRn,keybinding:{weight:250,when:cRn,primary:Prs}",
+      "windowsKeys": "Ctrl+K Ctrl+T",
+      "evidence": "S-registration",
+      "precondition": "cRn",
+      "keybindingDeclaration": "{weight:250,when:cRn,primary:Prs}"
+    },
+    {
+      "id": "sessions.focusNextChatGroup",
+      "title": "Focus Next Chat Group",
+      "offset": 22163337,
+      "metadata": "id:x4i,title:W(7816,\"Focus Next Chat Group\"),f1:!0,category:Ta.Sessions,precondition:lP,keybinding:{weight:250,primary:En(2089,2065),when:P.and(ci,XS.toNegated())}",
+      "precondition": "lP",
+      "keybindingDeclaration": "{weight:250,primary:En(2089,2065),when:P.and(ci,XS.toNegated())}",
+      "windowsKeys": "Ctrl+K Ctrl+Right",
+      "evidence": "S-registration",
+      "notes": "Minified alias resolved using foundational declaration block."
+    },
+    {
+      "id": "sessions.focusPreviousChatGroup",
+      "alias": "_4i",
+      "title": "Focus Previous Chat Group",
+      "offset": 22163070,
+      "metadata": "id:_4i,title:W(7817,\"Focus Previous Chat Group\"),f1:!0,category:Ta.Sessions,precondition:lP,keybinding:{weight:250,primary:En(2089,2063),when:P.and(ci,XS.toNegated())}",
+      "windowsKeys": "Ctrl+K Ctrl+Left",
+      "evidence": "S-registration",
+      "precondition": "lP",
+      "keybindingDeclaration": "{weight:250,primary:En(2089,2063),when:P.and(ci,XS.toNegated())}"
+    },
+    {
+      "id": "sessions.focusSessionAbove",
+      "title": "Focus session up",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Directional grid pane focus; chat groups use different commands.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+K Ctrl+Up",
+      "precondition": "aMt",
+      "keybindingDeclaration": "{primary:En(2089,2064),weight:250,when:yhe}"
+    },
+    {
+      "id": "sessions.focusSessionBelow",
+      "title": "Focus session down",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Directional grid pane focus; chat groups use different commands.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+K Ctrl+Down",
+      "precondition": "aMt",
+      "keybindingDeclaration": "{primary:En(2089,2066),weight:250,when:yhe}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid1",
+      "title": "Focus Session 1 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+1",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2070,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid2",
+      "title": "Focus Session 2 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+2",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2071,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid3",
+      "title": "Focus Session 3 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+3",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2072,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid4",
+      "title": "Focus Session 4 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+4",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2073,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid5",
+      "title": "Focus Session 5 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+5",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2074,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid6",
+      "title": "Focus Session 6 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+6",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2075,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid7",
+      "title": "Focus Session 7 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+7",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2076,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid8",
+      "title": "Focus Session 8 in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+8",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2077,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionInGrid9",
+      "title": "Focus Last Session in Grid",
+      "offset": 22164669,
+      "metadata": "",
+      "notes": "9 means last pane, not necessarily ninth.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+9",
+      "precondition": "lP",
+      "keybindingDeclaration": "{primary:2078,weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.focusSessionLeft",
+      "title": "Focus session left",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Directional grid pane focus; chat groups use different commands.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+K Ctrl+Left",
+      "precondition": "aMt",
+      "keybindingDeclaration": "{primary:En(2089,2063),weight:250,when:yhe}"
+    },
+    {
+      "id": "sessions.focusSessionRight",
+      "title": "Focus session right",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Directional grid pane focus; chat groups use different commands.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+K Ctrl+Right",
+      "precondition": "aMt",
+      "keybindingDeclaration": "{primary:En(2089,2065),weight:250,when:yhe}"
+    },
+    {
+      "id": "sessions.focusSessionSyncAction",
+      "alias": "C4i",
+      "title": "Focus Sync Action",
+      "offset": 21122258,
+      "metadata": "id:C4i,title:W(6611,\"Focus Sync Action\"),category:Xi,f1:!0,precondition:lRn,keybinding:{weight:250,when:lRn,primary:Mrs}",
+      "windowsKeys": "Ctrl+K Ctrl+Y",
+      "evidence": "S-registration",
+      "precondition": "lRn",
+      "keybindingDeclaration": "{weight:250,when:lRn,primary:Mrs}"
+    },
+    {
+      "id": "sessions.goBack",
+      "alias": "\"sessions.goBack\"",
+      "title": "Go Back",
+      "offset": 22161274,
+      "metadata": "id:\"sessions.goBack\",title:{...W(7862,\"Go Back\"),mnemonicTitle:d(7824,null)},f1:!0,icon:A.arrowLeft,tooltip:d(7863,null),category:Ta.Sessions,precondition:o4i,keybinding:[{weight:250,win:{primary:527,secondary:[122,3074]},mac:{primary:344,secondary:[122,1282]},linux:{primary:2648,secondary:[527,122,3074]},when:nyo},{weight:250,mac:{primary:527},when:P.and(nyo,wf.negate(),We.textInputFocus.negate())}],menu:[{id:To.TitleBarCenterLeft,group:\"navigation\",order:1,when:P.and(ca.toNegated(),Og.toNegated())},{id:To.GoMenu,group:\"1_history_nav\",order:1}]",
+      "windowsKeys": "Alt+Left; BrowserBack; Ctrl+Shift+Tab (Windows)",
+      "evidence": "S-registration",
+      "precondition": "o4i",
+      "keybindingDeclaration": "[{weight:250,win:{primary:527,secondary:[122,3074]},mac:{primary:344,secondary:[122,1282]},linux:{primary:2648,secondary:[527,122,3074]},when:nyo},{weight:250,mac:{primary:527},when:P.and(nyo,wf.negate(),We.textInputFocus.negate())}]"
+    },
+    {
+      "id": "sessions.goForward",
+      "alias": "\"sessions.goForward\"",
+      "title": "Go Forward",
+      "offset": 22161922,
+      "metadata": "id:\"sessions.goForward\",title:{...W(7864,\"Go Forward\"),mnemonicTitle:d(7825,null)},f1:!0,icon:A.arrowRight,tooltip:d(7865,null),category:Ta.Sessions,precondition:n4i,keybinding:[{weight:250,win:{primary:529,secondary:[123,2050]},mac:{primary:1368,secondary:[123,258]},linux:{primary:3160,secondary:[529,123,2050]},when:nyo},{weight:250,mac:{primary:529},when:P.and(nyo,wf.negate(),We.textInputFocus.negate())}],menu:[{id:To.TitleBarCenterLeft,group:\"navigation\",order:2,when:P.and(ca.toNegated(),Og.toNegated())},{id:To.GoMenu,group:\"1_history_nav\",order:2}]",
+      "windowsKeys": "Alt+Right; BrowserForward; Ctrl+Tab (Windows)",
+      "evidence": "S-registration",
+      "precondition": "n4i",
+      "keybindingDeclaration": "[{weight:250,win:{primary:529,secondary:[123,2050]},mac:{primary:1368,secondary:[123,258]},linux:{primary:3160,secondary:[529,123,2050]},when:nyo},{weight:250,mac:{primary:529},when:P.and(nyo,wf.negate(),We.textInputFocus.negate())}]"
+    },
+    {
+      "id": "sessions.heightenSession",
+      "title": "Resize session down",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.deleteChat",
+      "alias": "\"sessions.list.deleteChat\"",
+      "title": "Delete...",
+      "offset": 22170275,
+      "metadata": "id:\"sessions.list.deleteChat\",title:W(7811,\"Delete...\"),icon:A.trash,f1:!1,menu:[{id:Ot.SessionChatItemContext,group:\"4_manage\",order:2,when:sdi},{id:Ot.SessionChatItemToolbar,group:\"navigation\",order:1,when:P.and(sdi,KMe)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.moveChatToSession",
+      "alias": "rcc",
+      "title": "",
+      "offset": 22168960,
+      "metadata": "id:rcc,title:Chs,f1:!1,menu:[{id:Ot.SessionChatItemContext,group:\"2_organize\",order:3,when:P.and(P.equals(`config.${Mge.Enabled}`,!0),ne.enabled,Ggo,FTn)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.moveSessionIntoSession",
+      "alias": "scc",
+      "title": "",
+      "offset": 22169623,
+      "metadata": "id:scc,title:Chs,f1:!1,precondition:zR.negate(),menu:[{id:V.SessionItemContextMenu,group:\"2_organize\",order:3,when:P.and(P.equals(`config.${Mge.Enabled}`,!0),ne.enabled,HTn)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "zR.negate()",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.openChatToSide",
+      "alias": "\"sessions.list.openChatToSide\"",
+      "title": "Split View",
+      "offset": 22166980,
+      "metadata": "id:\"sessions.list.openChatToSide\",title:W(7875,\"Split View\"),f1:!1,menu:{id:Ot.SessionChatItemOpenIn,group:\"navigation\",order:1}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.openInEditorWindow",
+      "alias": "\"sessions.list.openInEditorWindow\"",
+      "title": "Editor Window",
+      "offset": 22167283,
+      "metadata": "id:\"sessions.list.openInEditorWindow\",title:W(7813,\"Editor Window\"),precondition:P.and(ne.enabled,zR.negate()),menu:[Ot.SessionItemOpenIn,Ot.SessionChatItemOpenIn].map(o=>({id:o,group:\"1_editor\",order:3,when:P.and(ne.enabled,Wa.negate())}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,zR.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.openParentSession",
+      "alias": "\"sessions.list.openParentSession\"",
+      "title": "Open Parent Session",
+      "offset": 20941077,
+      "metadata": "id:\"sessions.list.openParentSession\",title:W(27933,\"Open Parent Session\"),icon:A.typeHierarchySuper,f1:!1,menu:[{id:Ot.SessionChatItemContext,group:\"navigation\",order:1,when:adi},{id:Ot.SessionChatItemToolbar,group:\"navigation\",order:0,when:adi}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.list.promoteChatToSession",
+      "alias": "ncc",
+      "title": "Move to New Session",
+      "offset": 22167807,
+      "metadata": "id:ncc,title:W(7826,\"Move to New Session\"),f1:!1,menu:[{id:Ot.SessionChatItemContext,group:\"2_organize\",order:4,when:P.and(P.equals(`config.${Mge.Enabled}`,!0),ne.enabled,Ggo)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.modelPicker",
+      "alias": "\"sessions.modelPicker\"",
+      "title": "Model",
+      "offset": 21007577,
+      "metadata": "id:\"sessions.modelPicker\",title:W(26719,\"Model\"),f1:!1,menu:[{id:Ot.AutomationsDialogInputToolbar,group:\"navigation\",order:1,when:P.and(ne.enabled,ne.inAutomationsDialog,P.or(Wa.negate(),f9t.negate()))},{id:Ot.NewSessionChatInputToolbar,group:\"navigation\",order:1,when:P.and(ne.enabled,P.or(Wa.negate(),f9t.negate()))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveChatToNextGroup",
+      "alias": "A4i",
+      "title": "Move Chat to Next Group",
+      "offset": 22164152,
+      "metadata": "id:A4i,title:W(7827,\"Move Chat to Next Group\"),f1:!0,category:Ta.Sessions,precondition:lP",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "lP",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveChatToPreviousGroup",
+      "alias": "R4i",
+      "title": "Move Chat to Previous Group",
+      "offset": 22163952,
+      "metadata": "id:R4i,title:W(7828,\"Move Chat to Previous Group\"),f1:!0,category:Ta.Sessions,precondition:lP",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "lP",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveSessionDown",
+      "title": "Move session down",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveSessionLeft",
+      "title": "Move session left",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveSessionRight",
+      "title": "Move session right",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.moveSessionUp",
+      "title": "Move session up",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.narrowSession",
+      "title": "Resize session left",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.newChatComposer.sessionControls",
+      "alias": "Gls",
+      "title": "Session Controls",
+      "offset": 21129226,
+      "metadata": "id:Gls,title:W(27095,\"Session Controls\"),f1:!1,menu:{id:Ot.NewSessionChatInputToolbar,group:\"navigation\",order:0,when:P.and(ne.enabled,oAn.negate())}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.openActiveChatInChatWindow",
+      "alias": "Ioc",
+      "title": "Open Chat in New Window",
+      "offset": 21153859,
+      "metadata": "id:Ioc,title:W(6960,\"Open Chat in New Window\"),category:Ta.Sessions,icon:A.openInWindow,f1:!0,precondition:P.and(l2,ci,sf,eds)",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(l2,ci,sf,eds)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.openInChatWindow",
+      "alias": "Zls",
+      "title": "Open in New Window",
+      "offset": 21153391,
+      "metadata": "id:Zls,title:W(6962,\"Open in New Window\"),icon:A.openInWindow,precondition:P.and(l2,zR.negate()),menu:cE.map(o=>({id:o,group:\"secondary/4_pin\",order:14,when:P.and(l2,ci,sf,eds)}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(l2,zR.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.quickSwitchNextChat",
+      "alias": "lcc",
+      "title": "Quick Switch to Next Chat",
+      "offset": 22176972,
+      "metadata": "id:lcc,title:W(7851,\"Quick Switch to Next Chat\"),f1:!1,category:Ta.Sessions,precondition:M5,keybinding:{weight:251,when:Ehs,primary:2050,mac:{primary:258}}",
+      "windowsKeys": "Ctrl+Tab",
+      "evidence": "S-registration",
+      "precondition": "M5",
+      "keybindingDeclaration": "{weight:251,when:Ehs,primary:2050,mac:{primary:258}}"
+    },
+    {
+      "id": "sessions.quickSwitchPreviousChat",
+      "alias": "dcc",
+      "title": "Quick Switch to Previous Chat",
+      "offset": 22177201,
+      "metadata": "id:dcc,title:W(7852,\"Quick Switch to Previous Chat\"),f1:!1,category:Ta.Sessions,precondition:M5,keybinding:{weight:251,when:Ehs,primary:3074,mac:{primary:1282}}",
+      "windowsKeys": "Ctrl+Shift+Tab",
+      "evidence": "S-registration",
+      "precondition": "M5",
+      "keybindingDeclaration": "{weight:251,when:Ehs,primary:3074,mac:{primary:1282}}"
+    },
+    {
+      "id": "sessions.reopenLastClosedItem",
+      "alias": "\"sessions.reopenLastClosedItem\"",
+      "title": "Reopen Closed Chat or Session",
+      "offset": 22174954,
+      "metadata": "id:\"sessions.reopenLastClosedItem\",title:W(7858,\"Reopen Closed Chat or Session\"),category:Ta.Sessions,keybinding:{weight:WLe,when:P.and(ci,ywr.negate()),primary:3122},menu:{id:V.CommandPalette,when:P.and(ci,Qji)}",
+      "windowsKeys": "Ctrl+Shift+T",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:WLe,when:P.and(ci,ywr.negate()),primary:3122}"
+    },
+    {
+      "id": "sessions.sendInBackground",
+      "alias": "Hoe",
+      "title": "Send in Background",
+      "offset": 21129443,
+      "metadata": "id:Hoe,title:W(6928,\"Send in Background\"),category:Xi,f1:!0,precondition:P.and(ci,ne.enabled,tlt,ne.inputHasSendableContent,ne.inputBlocked.negate(),ne.chatSessionOptionsValid),keybinding:[{primary:515,when:ne.inChatInput,weight:250},{primary:2051,when:P.and(ne.inChatInput,fO.isEqualTo(\"inbox\")),weight:250}]",
+      "windowsKeys": "See raw declaration",
+      "evidence": "S-registration",
+      "precondition": "P.and(ci,ne.enabled,tlt,ne.inputHasSendableContent,ne.inputBlocked.negate(),ne.chatSessionOptionsValid)",
+      "keybindingDeclaration": "[{primary:515,when:ne.inChatInput,weight:250},{primary:2051,when:P.and(ne.inChatInput,fO.isEqualTo(\"inbox\")),weight:250}]"
+    },
+    {
+      "id": "sessions.sessionHeader.rename",
+      "alias": "\"sessions.sessionHeader.rename\"",
+      "title": "Rename...",
+      "offset": 22187580,
+      "metadata": "id:\"sessions.sessionHeader.rename\",title:W(7857,\"Rename...\"),icon:A.edit,keybinding:{primary:60,weight:251,when:P.and(ci,lP,yhe,Pz,nlt.negate())},menu:cE.map(o=>({id:o,group:\"secondary/4_manage\",order:10,when:P.and(sf,Pz,L5.negate(),Zd.negate())}))",
+      "windowsKeys": "F2",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{primary:60,weight:251,when:P.and(ci,lP,yhe,Pz,nlt.negate())}"
+    },
+    {
+      "id": "sessions.shortenSession",
+      "title": "Resize session up",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.showChatsPicker",
+      "alias": "ccc",
+      "title": "Go to Chat in Session",
+      "offset": 22176742,
+      "metadata": "id:ccc,title:W(7869,\"Go to Chat in Session\"),f1:!0,category:Ta.Sessions,precondition:$ji,keybinding:{weight:250,when:P.and(ci,lP,XS.toNegated(),_D.negate()),primary:3117}",
+      "windowsKeys": "Ctrl+Shift+O",
+      "evidence": "S-registration",
+      "precondition": "$ji",
+      "keybindingDeclaration": "{weight:250,when:P.and(ci,lP,XS.toNegated(),_D.negate()),primary:3117}"
+    },
+    {
+      "id": "sessions.showSessionDetails",
+      "title": "Show Session Details",
+      "metadata": "id:\"sessions.showSessionDetails\",title:W(7773,\"Show Session Details\"),category:yt.Developer,f1:!0,precondition:P.and(ci,ne.enabled)",
+      "offset": 22403344,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ci,ne.enabled)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.showSessionsPicker",
+      "alias": "ryo",
+      "title": "Show Sessions Picker",
+      "offset": 22158479,
+      "metadata": "id:ryo,title:W(7871,\"Show Sessions Picker\"),f1:!0,category:Ta.Sessions,keybinding:{primary:2096,mac:{primary:816},weight:250,when:ci}",
+      "windowsKeys": "Ctrl+R",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{primary:2096,mac:{primary:816},weight:250,when:ci}"
+    },
+    {
+      "id": "sessions.showSessionsPicker.navigateNext",
+      "title": "Next item in Sessions picker",
+      "offset": 22160803,
+      "metadata": "",
+      "notes": "Ctrl+R while picker is visible.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+R",
+      "precondition": "t4i",
+      "keybindingDeclaration": "{primary:2096,weight:300,when:t4i}"
+    },
+    {
+      "id": "sessions.showSessionsPicker.navigatePrevious",
+      "title": "Previous item in Sessions picker",
+      "offset": 22160970,
+      "metadata": "",
+      "notes": "Ctrl+Shift+R while picker is visible.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Ctrl+Shift+R",
+      "precondition": "t4i",
+      "keybindingDeclaration": "{primary:3120,weight:300,when:t4i}"
+    },
+    {
+      "id": "sessions.splitChatGroupDown",
+      "alias": "T4i",
+      "title": "Split Chat Group Down",
+      "offset": 22163774,
+      "metadata": "id:T4i,title:W(7873,\"Split Chat Group Down\"),f1:!0,category:Ta.Sessions,precondition:lP",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "lP",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.splitChatGroupRight",
+      "alias": "E4i",
+      "title": "Split Chat Group Right",
+      "offset": 22163596,
+      "metadata": "id:E4i,title:W(7874,\"Split Chat Group Right\"),f1:!0,category:Ta.Sessions,precondition:lP",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "lP",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.updateSessionFoldersWithChats",
+      "title": "Update Session Folders with Chats",
+      "metadata": "id:\"sessions.updateSessionFoldersWithChats\",title:W(7917,\"Update Session Folders with Chats\"),category:yt.Developer,f1:!0,precondition:P.and(ci,ne.enabled)",
+      "offset": 22404428,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ci,ne.enabled)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessions.widenSession",
+      "title": "Resize session right",
+      "offset": 22189574,
+      "metadata": "",
+      "notes": "Command/menu; no key declared in inspected helper.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "aMt",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsView.deleteEmptyGroup",
+      "alias": "\"sessionsView.deleteEmptyGroup\"",
+      "title": "Delete Group",
+      "offset": 20935368,
+      "metadata": "id:\"sessionsView.deleteEmptyGroup\",title:W(27888,\"Delete Group\"),icon:A.trash,menu:[{id:o3e,group:\"navigation\",order:2,when:P.and(jgo,fAt.negate())}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsView.markAllInGroupAsDone",
+      "alias": "u4i",
+      "title": "",
+      "offset": 20920426,
+      "metadata": "id:u4i,title:t.title,icon:t.icon,menu:[o3e,Ot.SessionGroupContext].map(i=>({id:i,group:i===o3e?\"navigation\":\"1_state\",order:2,when:P.and($go,c2.negate())}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsView.newQuickChat",
+      "alias": "rlc",
+      "title": "New Quick Chat",
+      "offset": 22382303,
+      "metadata": "id:rlc,title:W(8103,\"New Quick Chat\"),icon:A.add,category:Ta.Sessions,f1:!0,precondition:ENn,keybinding:{weight:250,primary:En(2089,2092),when:P.and(ENn,ci,XS.negate())},menu:[N6,Ot.SessionSectionContext].map(o=>({id:o,group:\"navigation\",order:0,when:P.and(ENn,P.equals(hA.key,\"quickchats\"))}))",
+      "windowsKeys": "Ctrl+K Ctrl+N",
+      "evidence": "S-registration",
+      "precondition": "ENn",
+      "keybindingDeclaration": "{weight:250,primary:En(2089,2092),when:P.and(ENn,ci,XS.negate())}"
+    },
+    {
+      "id": "sessionsView.newSessionInGroup",
+      "alias": "\"sessionsView.newSessionInGroup\"",
+      "title": "New Session",
+      "offset": 22382880,
+      "metadata": "id:\"sessionsView.newSessionInGroup\",title:W(8105,\"New Session\"),icon:A.plus,menu:[o3e,Ot.SessionGroupContext].map(o=>({id:o,group:\"navigation\",order:1,when:fAt.negate()}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsView.sectionArchive",
+      "alias": "\"sessionsView.sectionArchive\"",
+      "title": "",
+      "offset": 20919325,
+      "metadata": "id:\"sessionsView.sectionArchive\",title:t.title,icon:t.icon,menu:[N6,Ot.SessionSectionContext].map(i=>({id:i,group:i===N6?\"navigation\":\"1_state\",order:i===N6?1:2,when:P.and(c2.negate(),P.notEquals(hA.key,\"archived\"),P.notEquals(hA.key,\"quickchats\"),P.notEquals(hA.key,\"automations\"),P.notEquals(hA.key,\"canvases\"))}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsView.sectionNewSession",
+      "alias": "LTn",
+      "title": "New Session",
+      "offset": 22381466,
+      "metadata": "id:LTn,title:W(8104,\"New Session\"),icon:A.plus,menu:[N6,Ot.SessionSectionContext].flatMap(o=>[{id:o,group:\"navigation\",order:0,when:P.and(ne.enabled,n3e,mms)},{id:o,group:\"navigation\",order:0,when:P.and(mms,P.or(ne.enabled.negate(),n3e.negate()))}])",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.archiveChat",
+      "alias": "E9t",
+      "title": "",
+      "offset": 20923414,
+      "metadata": "id:E9t,title:e.title,icon:e.icon,menu:[{id:Ot.SessionChatItemContext,group:\"1_state\",order:2,when:t},{id:Ot.SessionChatItemToolbar,group:\"navigation\",order:1,when:P.and(t,KMe.negate())},...cE.map(i=>({id:i,group:\"secondary/1_state\",order:20,when:P.and(She,ilt,Doe.negate())}))]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.archiveSession",
+      "alias": "Oz",
+      "title": "",
+      "offset": 20922050,
+      "metadata": "id:Oz,title:e.title,icon:e.icon,menu:[{id:Ot.SessionItemToolbar,group:\"navigation\",order:2,when:P.and(ne.enabled,Zd.negate())},{id:JM,group:\"1_state\",order:3,when:P.and(ne.enabled,Zd.negate())},...cE.map(t=>({id:t,group:\"secondary/1_state\",order:20,when:P.and(sf,P.equals(Zd.key,!1),She.negate())}))]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.closeSession",
+      "alias": "nlc",
+      "title": "Close Session",
+      "offset": 22378610,
+      "metadata": "id:nlc,title:W(8096,\"Close Session\"),f1:!0,precondition:P.and(j_.negate(),Uet.negate()),category:Ta.Sessions",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(j_.negate(),Uet.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.collapseAllGroups",
+      "alias": "\"sessionsViewPane.collapseAllGroups\"",
+      "title": "Collapse All Groups",
+      "offset": 20934400,
+      "metadata": "id:\"sessionsViewPane.collapseAllGroups\",title:W(27883,\"Collapse All Groups\"),category:Ta.Sessions,menu:[{id:Ot.SidebarSessionsHeader,group:\"1_view\",order:1,when:ne.enabled},{id:V.ViewTitle,group:\"1_view\",order:1,when:P.and(ne.enabled,FAt)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.deleteSession",
+      "alias": "\"sessionsViewPane.deleteSession\"",
+      "title": "Delete...",
+      "offset": 20942199,
+      "metadata": "id:\"sessionsViewPane.deleteSession\",title:W(27890,\"Delete...\"),menu:[{id:JM,group:\"4_manage\",order:3,when:Nxe}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.filter.allWorktrees",
+      "alias": "\"sessionsViewPane.filter.allWorktrees\"",
+      "title": "All Worktrees",
+      "offset": 20331399,
+      "metadata": "id:\"sessionsViewPane.filter.allWorktrees\",title:d(28007,null),toggled:P.equals(\"sessionsViewPane.filter.allWorktrees\",!0),menu:[{id:Ot.SessionsViewWorktree,group:\"4_worktrees_0_all\",order:0}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.filterArchived",
+      "alias": "\"sessionsViewPane.filterArchived\"",
+      "title": "",
+      "offset": 20332924,
+      "metadata": "id:\"sessionsViewPane.filterArchived\",title:r,toggled:P.equals(t.key,!0),menu:[{id:Ot.SessionsViewShow,group:_ve.Visibility,order:1}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.filterScheduled",
+      "alias": "\"sessionsViewPane.filterScheduled\"",
+      "title": "Show Only Scheduled",
+      "offset": 20328668,
+      "metadata": "id:\"sessionsViewPane.filterScheduled\",title:d(28024,null),toggled:P.equals(t.key,!0),precondition:P.and(ne.enabled,P.equals(`config.${zk}`,!0)),menu:[{id:Ot.SessionsViewShow,group:_ve.Visibility,order:2,when:P.and(ne.enabled,P.equals(`config.${zk}`,!0))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,P.equals(`config.${zk}`,!0))",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.find",
+      "alias": "\"sessionsViewPane.find\"",
+      "title": "Find Session",
+      "offset": 20934952,
+      "metadata": "id:\"sessionsViewPane.find\",title:W(27899,\"Find Session\"),icon:A.search,category:Ta.Sessions,keybinding:{weight:250,when:P.and(d3e,kd),primary:2596,secondary:[61]}",
+      "windowsKeys": "Ctrl+Alt+F; F3",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:P.and(d3e,kd),primary:2596,secondary:[61]}"
+    },
+    {
+      "id": "sessionsViewPane.groupByEnvironment",
+      "alias": "\"sessionsViewPane.groupByEnvironment\"",
+      "title": "Environment",
+      "offset": 20933126,
+      "metadata": "id:\"sessionsViewPane.groupByEnvironment\",title:W(27900,\"Environment\"),category:Ta.Sessions,toggled:fO.isEqualTo(\"environment\"),menu:[{id:Ot.SessionsViewGrouping,group:\"1_group\",order:3,when:u3e(\"environment\")}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.groupByRepository",
+      "alias": "\"sessionsViewPane.groupByRepository\"",
+      "title": "Repository",
+      "offset": 20932552,
+      "metadata": "id:\"sessionsViewPane.groupByRepository\",title:W(27941,\"Repository\"),category:Ta.Sessions,toggled:P.equals(fO.key,\"repository\"),menu:[{id:Ot.SessionsViewGrouping,group:\"1_group\",order:2,when:u3e(\"repository\")}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.groupByTime",
+      "alias": "\"sessionsViewPane.groupByTime\"",
+      "title": "Time",
+      "offset": 20932854,
+      "metadata": "id:\"sessionsViewPane.groupByTime\",title:W(27968,\"Time\"),category:Ta.Sessions,toggled:P.equals(fO.key,\"date\"),menu:[{id:Ot.SessionsViewGrouping,group:\"1_group\",order:0,when:u3e(\"date\")}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.groupByWorkspace",
+      "alias": "\"sessionsViewPane.groupByWorkspace\"",
+      "title": "Workspace",
+      "offset": 20932255,
+      "metadata": "id:\"sessionsViewPane.groupByWorkspace\",title:W(27973,\"Workspace\"),category:Ta.Sessions,toggled:P.equals(fO.key,\"workspace\"),menu:[{id:Ot.SessionsViewGrouping,group:\"1_group\",order:1,when:u3e(\"workspace\")}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.groupByWorktree",
+      "alias": "\"sessionsViewPane.groupByWorktree\"",
+      "title": "Worktree",
+      "offset": 20943553,
+      "metadata": "id:\"sessionsViewPane.groupByWorktree\",title:W(27901,\"Worktree\"),category:Ta.Sessions,toggled:fO.isEqualTo(\"worktree\"),precondition:o,menu:[{id:Ot.SessionsViewGrouping,group:\"1_group\",order:3.5,when:o}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "o",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.inboxAcknowledge",
+      "alias": "glt",
+      "title": "Acknowledge",
+      "offset": 20936663,
+      "metadata": "id:glt,title:W(27906,\"Acknowledge\"),tooltip:d(27908,null),icon:A.eye,precondition:P.and(ne.enabled,c2),menu:[Ot.SessionItemToolbar,JM].map(i=>({id:i,group:i===Ot.SessionItemToolbar?\"navigation\":\"1_state\",order:.5,when:P.and(ne.enabled,c2,Zd.negate(),i===Ot.SessionItemToolbar?Mgo:uAt.notEqualsTo(\"done\"))}))",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,c2)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.inboxHold",
+      "alias": "m4i",
+      "title": "Put on Hold",
+      "offset": 20939353,
+      "metadata": "id:m4i,title:W(27910,\"Put on Hold\"),icon:A.history,precondition:P.and(ne.enabled,c2),menu:[{id:JM,group:\"1_state\",order:1.25,when:P.and(ne.enabled,c2,Zd.negate(),uAt.notEqualsTo(\"hold\"))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,c2)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.inboxMergePullRequest",
+      "alias": "\"sessionsViewPane.inboxMergePullRequest\"",
+      "title": "Merge Pull Request",
+      "offset": 20938726,
+      "metadata": "id:\"sessionsViewPane.inboxMergePullRequest\",title:W(27911,\"Merge Pull Request\"),icon:A.gitMerge,precondition:P.and(ne.enabled,c2,Xli,zR.negate()),menu:[{id:JM,group:\"1_state\",order:0,when:P.and(ne.enabled,c2,Zd.negate(),Xli)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,c2,Xli,zR.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.inboxMode",
+      "alias": "\"sessionsViewPane.inboxMode\"",
+      "title": "Toggle Inbox",
+      "offset": 20931318,
+      "metadata": "id:\"sessionsViewPane.inboxMode\",title:W(27970,\"Toggle Inbox\"),icon:A.inbox,category:Ta.Sessions,f1:!0,precondition:P.and(P.or(ci,tss),i),toggled:c2,menu:[...[Ot.SidebarSessionsHeader,Ot.MobileSessionsListActions].map(n=>({id:n,group:\"navigation\",order:5,when:i})),{id:V.ViewTitle,group:\"navigation\",order:5,when:P.and(i,FAt)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(P.or(ci,tss),i)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.inboxResume",
+      "title": "Return to Inbox",
+      "offset": 20937070,
+      "metadata": "id:h4i,title:W(27913,\"Return to Inbox\"),icon:A.inbox,precondition:P.and(ne.enabled,c2),menu:[Ot.SessionItemToolbar,JM].map(i=>({id:i,group:i===Ot.SessionItemToolbar?\"navigation\":\"1_state\",order:i===Ot.SessionItemToolbar?.5:1,when:P.and(ne.enabled,c2,Zd.negate(),qMe.negate(),uAt.notEqualsTo(\"\"))}))",
+      "precondition": "P.and(ne.enabled,c2)",
+      "keybindingDeclaration": "",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "notes": "Minified alias resolved using foundational declaration block."
+    },
+    {
+      "id": "sessionsViewPane.inboxSnooze",
+      "alias": "\"sessionsViewPane.inboxSnooze\"",
+      "title": "Snooze...",
+      "offset": 20937468,
+      "metadata": "id:\"sessionsViewPane.inboxSnooze\",title:W(27915,\"Snooze...\"),icon:A.history,precondition:P.and(ne.enabled,c2),menu:[{id:JM,group:\"1_state\",order:1.5,when:P.and(ne.enabled,c2,Zd.negate())}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,c2)",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.markAllNestedRead",
+      "alias": "\"sessionsViewPane.markAllNestedRead\"",
+      "title": "Mark Nested Sessions as Read",
+      "offset": 20942763,
+      "metadata": "id:\"sessionsViewPane.markAllNestedRead\",title:W(27919,\"Mark Nested Sessions as Read\"),menu:[{id:JM,group:\"1_state\",order:2,when:NTn}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.markRead",
+      "title": "Alias to agentSession.markRead",
+      "offset": 20927000,
+      "metadata": "",
+      "notes": "Alias registration inspected.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.markUnread",
+      "title": "Alias to agentSession.markUnread",
+      "offset": 20927000,
+      "metadata": "",
+      "notes": "Alias registration inspected.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.moveChatDown",
+      "title": "Move nested chat down in created order",
+      "offset": 20924689,
+      "metadata": "",
+      "notes": "Does not implement general arbitrary session priority.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Shift+Alt+Down",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": "{primary:1554,weight:250,when:P.and(d3e,kd,cdi,P.equals(OAt.key,\"created\"),Zli)}"
+    },
+    {
+      "id": "sessionsViewPane.moveChatUp",
+      "title": "Move nested chat up in created order",
+      "offset": 20924689,
+      "metadata": "",
+      "notes": "Needs focused eligible nested chat and created sorting.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Shift+Alt+Up",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": "{primary:1552,weight:250,when:P.and(d3e,kd,cdi,P.equals(OAt.key,\"created\"),Jli)}"
+    },
+    {
+      "id": "sessionsViewPane.navigateNextSession",
+      "alias": "\"sessionsViewPane.navigateNextSession\"",
+      "title": "Go to Next Session",
+      "offset": 22380466,
+      "metadata": "id:\"sessionsViewPane.navigateNextSession\",title:{value:d(8099,null),original:\"Go to Next Session\",mnemonicTitle:d(8100,null)},f1:!0,category:Ta.Sessions,keybinding:{weight:250,when:P.and(ci,XS.toNegated()),primary:2060,secondary:[530],mac:{primary:2577,secondary:[530]}},menu:[{id:To.GoMenu,group:\"2_list_nav\",order:2}]",
+      "windowsKeys": "Ctrl+PageDown; Alt+Down",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:P.and(ci,XS.toNegated()),primary:2060,secondary:[530],mac:{primary:2577,secondary:[530]}}"
+    },
+    {
+      "id": "sessionsViewPane.navigatePreviousSession",
+      "alias": "\"sessionsViewPane.navigatePreviousSession\"",
+      "title": "Go to Previous Session",
+      "offset": 22380061,
+      "metadata": "id:\"sessionsViewPane.navigatePreviousSession\",title:{value:d(8101,null),original:\"Go to Previous Session\",mnemonicTitle:d(8102,null)},f1:!0,category:Ta.Sessions,keybinding:{weight:250,when:P.and(ci,XS.toNegated()),primary:2059,secondary:[528],mac:{primary:2575,secondary:[528]}},menu:[{id:To.GoMenu,group:\"2_list_nav\",order:1}]",
+      "windowsKeys": "Ctrl+PageUp; Alt+Up",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:P.and(ci,XS.toNegated()),primary:2059,secondary:[528],mac:{primary:2575,secondary:[528]}}"
+    },
+    {
+      "id": "sessionsViewPane.openCustomizations",
+      "alias": "\"sessionsViewPane.openCustomizations\"",
+      "title": "Open Customizations",
+      "offset": 22383318,
+      "metadata": "id:\"sessionsViewPane.openCustomizations\",title:W(8106,\"Open Customizations\"),icon:A.extensions,precondition:P.and(ne.enabled,Wa.negate(),zR.negate()),menu:{id:Ot.SessionItemContextMenu,group:\"navigation\",order:6,when:P.and(ne.enabled,Wa.negate())}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,Wa.negate(),zR.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex",
+      "title": "Open visible list session by zero-based index",
+      "offset": 22378813,
+      "metadata": "",
+      "notes": "-1 selects last; helper registration inspected, no direct key.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "argument: number",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex1",
+      "title": "Open visible list session 1",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+1",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:534,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex2",
+      "title": "Open visible list session 2",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+2",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:535,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex3",
+      "title": "Open visible list session 3",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+3",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:536,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex4",
+      "title": "Open visible list session 4",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+4",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:537,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex5",
+      "title": "Open visible list session 5",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+5",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:538,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex6",
+      "title": "Open visible list session 6",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+6",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:539,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex7",
+      "title": "Open visible list session 7",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+7",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:540,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex8",
+      "title": "Open visible list session 8",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+8",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:541,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openSessionAtIndex9",
+      "title": "Open last visible list session",
+      "offset": 22379582,
+      "metadata": "",
+      "notes": "Visible sessions list, not grid. 9 means last.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "Alt+9",
+      "precondition": "ci",
+      "keybindingDeclaration": "{primary:542,weight:250,when:ci}"
+    },
+    {
+      "id": "sessionsViewPane.openToTheSide",
+      "alias": "\"sessionsViewPane.openToTheSide\"",
+      "title": "Split View",
+      "offset": 22383784,
+      "metadata": "id:\"sessionsViewPane.openToTheSide\",title:W(8108,\"Split View\"),menu:[{id:Ot.SessionItemOpenIn,group:\"navigation\",order:1,when:ci}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.pinSession",
+      "alias": "\"sessionsViewPane.pinSession\"",
+      "title": "Pin",
+      "offset": 20935792,
+      "metadata": "id:\"sessionsViewPane.pinSession\",title:W(27935,\"Pin\"),icon:A.pin,menu:[{id:Ot.SessionItemToolbar,group:\"navigation\",order:1,when:P.and(Fxe.negate(),P.equals(qMe.key,!1),P.equals(Zd.key,!1))},{id:JM,group:mAt,order:1,when:P.and(P.equals(qMe.key,!1),P.equals(Zd.key,!1))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.refresh",
+      "alias": "\"sessionsViewPane.refresh\"",
+      "title": "Refresh Sessions",
+      "offset": 20934746,
+      "metadata": "id:\"sessionsViewPane.refresh\",title:W(27937,\"Refresh Sessions\"),icon:A.refresh,f1:!0,category:Ta.Sessions",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.renameSession",
+      "alias": "Nz",
+      "title": "Rename...",
+      "offset": 20941549,
+      "metadata": "id:Nz,title:W(27938,\"Rename...\"),icon:A.edit,precondition:zR.negate(),keybinding:{primary:60,weight:250,when:P.or(P.and(d3e,kd),P.and(ci,ne.inChatSession,Pz))},menu:[{id:JM,group:\"4_manage\",order:2,when:Pz}]",
+      "windowsKeys": "F2",
+      "evidence": "S-registration",
+      "precondition": "zR.negate()",
+      "keybindingDeclaration": "{primary:60,weight:250,when:P.or(P.and(d3e,kd),P.and(ci,ne.inChatSession,Pz))}"
+    },
+    {
+      "id": "sessionsViewPane.resetFilters",
+      "alias": "\"sessionsViewPane.resetFilters\"",
+      "title": "Reset Filters",
+      "offset": 20333355,
+      "metadata": "id:\"sessionsViewPane.resetFilters\",title:d(28019,null),menu:[{id:Ot.SessionsViewFilter,group:\"5_reset\",order:0}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.showAllSessions",
+      "alias": "\"sessionsViewPane.showAllSessions\"",
+      "title": "All",
+      "offset": 20934091,
+      "metadata": "id:\"sessionsViewPane.showAllSessions\",title:W(27869,\"All\"),category:Ta.Sessions,toggled:ZMe.negate(),menu:[{id:Ot.SessionsViewShow,group:_ve.Capping,order:1,when:nls}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.showRecentSessions",
+      "alias": "\"sessionsViewPane.showRecentSessions\"",
+      "title": "Recent",
+      "offset": 20933785,
+      "metadata": "id:\"sessionsViewPane.showRecentSessions\",title:W(27936,\"Recent\"),category:Ta.Sessions,toggled:ZMe,menu:[{id:Ot.SessionsViewShow,group:_ve.Capping,order:0,when:nls}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.sortByCreated",
+      "alias": "\"sessionsViewPane.sortByCreated\"",
+      "title": "Created",
+      "offset": 20931725,
+      "metadata": "id:\"sessionsViewPane.sortByCreated\",title:W(27885,\"Created\"),category:Ta.Sessions,toggled:P.equals(OAt.key,\"created\"),menu:[{id:Ot.SessionsViewOrdering,group:\"1_sort\",order:0}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.sortByUpdated",
+      "alias": "\"sessionsViewPane.sortByUpdated\"",
+      "title": "Updated",
+      "offset": 20931990,
+      "metadata": "id:\"sessionsViewPane.sortByUpdated\",title:W(27972,\"Updated\"),category:Ta.Sessions,toggled:P.equals(OAt.key,\"updated\"),menu:[{id:Ot.SessionsViewOrdering,group:\"1_sort\",order:1}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.toggleCompact",
+      "alias": "\"sessionsViewPane.toggleCompact\"",
+      "title": "Compact View",
+      "offset": 20933430,
+      "metadata": "id:\"sessionsViewPane.toggleCompact\",title:W(27969,\"Compact View\"),category:Ta.Sessions,toggled:TRn,menu:[{id:Ot.SidebarSessionsHeader,group:\"1_view\",order:0,when:P.and(ne.enabled,Wa.negate())},{id:V.ViewTitle,group:\"1_view\",order:0,when:P.and(ne.enabled,Wa.negate(),FAt)}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.toggleExternalSessionsSection",
+      "alias": "\"sessionsViewPane.toggleExternalSessionsSection\"",
+      "title": "Show in External Section",
+      "offset": 20929926,
+      "metadata": "id:\"sessionsViewPane.toggleExternalSessionsSection\",title:W(27956,\"Show in External Section\"),toggled:P.equals(`config.${yT}`,!0),menu:{id:Ot.SessionsViewExternalFilter,group:\"2_grouping\",order:0,when:ne.enabled}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.unarchiveChat",
+      "alias": "o1e",
+      "title": "",
+      "offset": 20924194,
+      "metadata": "id:o1e,title:e.title,icon:e.icon,menu:[{id:Ot.SessionChatItemContext,group:\"1_state\",order:2,when:t},{id:Ot.SessionChatItemToolbar,group:\"navigation\",order:1,when:P.and(t,KMe.negate())}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.unarchiveSession",
+      "alias": "mlt",
+      "title": "",
+      "offset": 20922772,
+      "metadata": "id:mlt,title:e.title,icon:e.icon,menu:[{id:Ot.SessionItemToolbar,group:\"navigation\",order:1,when:P.equals(Zd.key,!0)},{id:JM,group:\"1_state\",order:3,when:P.equals(Zd.key,!0)},...cE.map(t=>({id:t,group:\"secondary/1_state\",order:20,when:P.equals(Zd.key,!0)}))]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "sessionsViewPane.unpinSession",
+      "alias": "\"sessionsViewPane.unpinSession\"",
+      "title": "Unpin",
+      "offset": 20936223,
+      "metadata": "id:\"sessionsViewPane.unpinSession\",title:W(27971,\"Unpin\"),icon:A.pinned,menu:[{id:Ot.SessionItemToolbar,group:\"navigation\",order:1,when:P.and(Fxe.negate(),P.equals(qMe.key,!0),P.equals(Zd.key,!1))},{id:JM,group:mAt,order:1,when:P.and(P.equals(qMe.key,!0),P.equals(Zd.key,!1))}]",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.collapseAllDiffs",
+      "title": "Collapse All Diffs",
+      "metadata": "id:\"workbench.action.agentSessions.collapseAllDiffs\",title:W(6506,\"Collapse All Diffs\"),icon:A.collapseAll,f1:!1,menu:{id:Ot.SessionsEditorHeaderSecondary,group:\"secondary/1_diff\",order:10,when:P.and(uOn,P.not(\"multiDiffEditorAllCollapsed\"))}",
+      "offset": 22561577,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.expandAllDiffs",
+      "title": "Expand All Diffs",
+      "metadata": "id:\"workbench.action.agentSessions.expandAllDiffs\",title:W(6509,\"Expand All Diffs\"),icon:A.expandAll,f1:!1,menu:{id:Ot.SessionsEditorHeaderSecondary,group:\"secondary/1_diff\",order:10,when:P.and(zyo,T_,Xpi,P.has(\"multiDiffEditorAllCollapsed\"))}",
+      "offset": 22561964,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.newBrowserTab",
+      "alias": "fdc",
+      "title": "Browser",
+      "offset": 22582183,
+      "metadata": "id:fdc,title:W(6974,\"Browser\"),category:Ta.Sessions,icon:A.globe,f1:!0,precondition:vOn,keybinding:{weight:250,when:vOn,primary:3104},menu:[{id:To.SessionsEditorTabsBarAddTab,group:\"navigation\",order:2,when:thi},{id:To.SessionsEmptyEditorGroupAddTab,group:\"navigation\",order:2,when:thi}]",
+      "windowsKeys": "Ctrl+Shift+B",
+      "evidence": "S-registration",
+      "precondition": "vOn",
+      "keybindingDeclaration": "{weight:250,when:vOn,primary:3104}"
+    },
+    {
+      "id": "workbench.action.agentSessions.newChangesTab",
+      "alias": "ihi",
+      "title": "Changes",
+      "offset": 22583607,
+      "metadata": "id:ihi,title:W(6975,\"Changes\"),category:Ta.Sessions,icon:A.diffMultiple,f1:!1,precondition:Sgs,keybinding:{weight:250,when:Sgs,primary:3109,mac:{primary:1317}},menu:[{id:To.SessionsEditorTabsBarAddTab,group:\"navigation\",order:0,when:vgs},{id:To.SessionsEmptyEditorGroupAddTab,group:\"navigation\",order:0,when:vgs}]",
+      "windowsKeys": "Ctrl+Shift+G",
+      "evidence": "S-registration",
+      "precondition": "Sgs",
+      "keybindingDeclaration": "{weight:250,when:Sgs,primary:3109,mac:{primary:1317}}"
+    },
+    {
+      "id": "workbench.action.agentSessions.newFileTab",
+      "alias": "xhe",
+      "title": "Files",
+      "offset": 22581529,
+      "metadata": "id:xhe,title:W(6976,\"Files\"),category:Ta.Sessions,icon:Wl.ICON,f1:!0,precondition:ygs,keybinding:{weight:250,when:ygs,primary:3107},menu:[{id:To.SessionsEditorTabsBarAddTab,group:\"navigation\",order:1,when:bgs},{id:To.SessionsEmptyEditorGroupAddTab,group:\"navigation\",order:1,when:bgs}]",
+      "windowsKeys": "Ctrl+Shift+E",
+      "evidence": "S-registration",
+      "precondition": "ygs",
+      "keybindingDeclaration": "{weight:250,when:ygs,primary:3107}"
+    },
+    {
+      "id": "workbench.action.agentSessions.newSearchTab",
+      "alias": "bdc",
+      "title": "Search",
+      "offset": 22583175,
+      "metadata": "id:bdc,title:W(6977,\"Search\"),category:Ta.Sessions,icon:A.search,f1:!0,precondition:Igs,keybinding:{weight:250,when:Igs,primary:3108},menu:{id:To.SessionsEditorTabsBarAddTab,group:\"navigation\",order:3,when:P.and(thi,MN.negate())}",
+      "windowsKeys": "Ctrl+Shift+F",
+      "evidence": "S-registration",
+      "precondition": "Igs",
+      "keybindingDeclaration": "{weight:250,when:Igs,primary:3108}"
+    },
+    {
+      "id": "workbench.action.agentSessions.newSideChat",
+      "alias": "Qls",
+      "title": "New Side Chat",
+      "offset": 21149529,
+      "metadata": "id:Qls,title:W(6644,\"New Side Chat\"),category:Ta.Sessions,icon:A.commentDiscussion,f1:!0,precondition:uPn",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "uPn",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.openBrowser",
+      "alias": "vdc",
+      "title": "Browser",
+      "offset": 22582679,
+      "metadata": "id:vdc,title:W(6978,\"Browser\"),icon:A.globe,precondition:vOn,toggled:bOn(mc.EDITOR_ID),menu:{id:Ot.SessionActivityBar,group:xS.SidePanel,order:3,when:JMt}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "vOn",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.openChanges",
+      "title": "Open Changes",
+      "metadata": "id:\"workbench.action.agentSessions.openChanges\",title:W(6522,\"Open Changes\"),icon:A.gitCompare,f1:!1",
+      "offset": 22563858,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.openChangesView",
+      "title": "Open/focus Changes view",
+      "offset": 22557039,
+      "metadata": "",
+      "notes": "Action object igs, j(ZNn) inspected; no key in object.",
+      "evidence": "S-registration (manual helper/loop inspection)",
+      "windowsKeys": "None declared here",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.openFile",
+      "title": "Open File",
+      "metadata": "id:\"workbench.action.agentSessions.openFile\",title:W(6524,\"Open File\"),icon:A.goToFile,f1:!1,menu:[{id:V.AgentsChangeInlineToolbar,group:\"navigation\",order:1,when:P.and(ci,cq.ChangeKind.isEqualTo(\"file\"),ogs)},{id:V.AgentsChangeInlineToolbar,group:\"navigation\",order:1,alt:{id:Vyo.ID,title:W(6522,\"Open Changes\"),icon:A.gitCompare},when:P.and(ci,cq.ChangeKind.isEqualTo(\"file\"),ogs.negate())}]",
+      "offset": 22564354,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.openFileInEmptyEditor",
+      "alias": "fgs",
+      "title": "Open File...",
+      "offset": 22580256,
+      "metadata": "id:fgs,title:W(6998,\"Open File...\"),icon:gt(\"sessions-open-file\",A.goToFile,d(6999,null)),keybinding:{weight:250,when:ehi,primary:2094},menu:{id:To.EmptyFileEditorActions,group:\"navigation\",order:1}",
+      "windowsKeys": "Ctrl+P",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:ehi,primary:2094}"
+    },
+    {
+      "id": "workbench.action.agentSessions.openPullRequest",
+      "title": "Open Pull Request",
+      "metadata": "id:\"workbench.action.agentSessions.openPullRequest\",title:W(6525,\"Open Pull Request\"),icon:A.gitPullRequest,f1:!1,menu:{id:V.AgentsChangesToolbar,group:\"navigation\",order:9,when:P.and(ci,ch.HasPullRequest,Ihe.negate())}",
+      "offset": 22557738,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.setChangesListViewMode",
+      "title": "View as List",
+      "metadata": "id:\"workbench.action.agentSessions.setChangesListViewMode\",title:W(6510,\"View as List\"),icon:A.listFlat,f1:!1,toggled:cq.ViewMode.isEqualTo(\"list\"),menu:[{id:Ot.ChangesFilesView,group:\"1_viewMode\",order:1},{id:Ot.DetailsToggle,group:\"1_viewMode\",order:1,when:pgs}]",
+      "offset": 22560771,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.setChangesTreeViewMode",
+      "title": "View as Tree",
+      "metadata": "id:\"workbench.action.agentSessions.setChangesTreeViewMode\",title:W(6511,\"View as Tree\"),icon:A.listTree,f1:!1,toggled:cq.ViewMode.isEqualTo(\"tree\"),menu:[{id:Ot.ChangesFilesView,group:\"1_viewMode\",order:2},{id:Ot.DetailsToggle,group:\"1_viewMode\",order:2,when:pgs}]",
+      "offset": 22561174,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleDiffEditorWordWrap",
+      "title": "Word Wrap",
+      "metadata": "id:\"workbench.action.agentSessions.toggleDiffEditorWordWrap\",title:W(6507,\"Word Wrap\"),f1:!1,menu:[{id:Ot.SessionsEditorTitle,group:\"1_diff\",order:20,when:P.and(pOn,rS)},{id:Ot.SessionsEditorHeaderSecondary,group:\"secondary/1_diff\",order:20,when:uOn},{id:V.EditorTitle,group:\"1_diff\",order:20,when:P.and(rdc,Fp.negate())}],toggled:lgs(O6e)",
+      "offset": 22559165,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleEditorWordWrap",
+      "title": "Word Wrap",
+      "metadata": "id:\"workbench.action.agentSessions.toggleEditorWordWrap\",title:W(6508,\"Word Wrap\"),f1:!1,menu:[{id:Ot.SessionsEditorTitle,group:\"1_diff\",order:20,when:udc},{id:V.EditorTitle,group:\"1_diff\",order:20,when:P.and(rgs,Fp.negate())}],toggled:lgs(F6e)",
+      "offset": 22558801,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleFloatingDetails",
+      "alias": "\"workbench.action.agentSessions.toggleFloatingDetails\"",
+      "title": "Floating Details Panel",
+      "offset": 19846073,
+      "metadata": "id:\"workbench.action.agentSessions.toggleFloatingDetails\",title:W(5639,\"Floating Details Panel\"),category:yt.View,f1:!0,precondition:P.and(Fp,Wa.negate()),toggled:P.equals(`config.${ore}`,!0)",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(Fp,Wa.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleSessionActivityBar",
+      "alias": "ego",
+      "title": "Toggle Session Activity Bar",
+      "offset": 19847051,
+      "metadata": "id:ego,title:{...W(5659,\"Toggle Session Activity Bar\"),mnemonicTitle:d(5646,null)},category:yt.View,f1:!0,precondition:Fp,toggled:P.equals(`config.${ST}`,!0),menu:{id:V.MenubarAppearanceMenu,group:\"2_workbench_layout\",order:4,when:Fp}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "Fp",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleSessionActivityBarFixedColumn",
+      "alias": "VYa",
+      "title": "Toggle Session Activity Bar Docked or Floating",
+      "offset": 19848293,
+      "metadata": "id:VYa,title:W(5660,\"Toggle Session Activity Bar Docked or Floating\"),category:yt.View,f1:!0,precondition:P.and(Fp,P.equals(`config.${ST}`,!0)),toggled:P.equals(`config.${M3}`,!0)",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(Fp,P.equals(`config.${ST}`,!0))",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentSessions.toggleSessionActivityBarLayoutActions",
+      "alias": "zos",
+      "title": "Toggle Layout Actions in Session Activity Bar",
+      "offset": 19847588,
+      "metadata": "id:zos,title:W(5661,\"Toggle Layout Actions in Session Activity Bar\"),category:yt.View,f1:!0,precondition:P.and(Fp,P.equals(`config.${ST}`,!0)),toggled:P.equals(`config.${kge}`,!0)",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(Fp,P.equals(`config.${ST}`,!0))",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.agentToggleSidebarVisibility",
+      "title": "Toggle Side Bar",
+      "metadata": "id:\"workbench.action.agentToggleSidebarVisibility\",title:{...W(5662,\"Toggle Side Bar\"),mnemonicTitle:d(5645,null)},icon:qYa,toggled:{condition:XP,icon:GYa},metadata:{description:d(5647,null)},category:yt.View,f1:!0,precondition:Lu.negate(),keybinding:{weight:250,primary:2080},menu:[{id:To.TitleBarLeftLayout,group:\"navigation\",order:0,when:P.and(ca.toNegated(),Og.toNegated())},{id:V.MenubarAppearanceMenu,group:\"2_workbench_layout\",order:1}]",
+      "offset": 19849574,
+      "windowsKeys": "Ctrl+B",
+      "evidence": "S-registration",
+      "precondition": "Lu.negate()",
+      "keybindingDeclaration": "{weight:250,primary:2080}"
+    },
+    {
+      "id": "workbench.action.agentToggleSidePanel",
+      "title": "Toggle Side Panel",
+      "offset": 23329687,
+      "metadata": "id:d4i,title:{...W(7231,\"Toggle Side Panel\"),mnemonicTitle:d(7227,null)},icon:Ihc,toggled:{condition:P.or(VE,rS),icon:whc},metadata:{description:d(7228,null)},category:yt.View,f1:!0,precondition:P.or(db,P.and(P.or(MN.negate(),Fp),hO.negate())),keybinding:{weight:250,primary:2592},menu:[{id:To.TitleBarSessionMenu,group:\"navigation\",order:11,when:P.and(ca.toNegated(),Og.toNegated(),Cve.negate())},{id:Ot.SessionActivityBar,group:xS.SidePanel,order:0,when:P.and(ca.toNegated(),Cve)},{id:V.MenubarAppearanceMenu,group:\"2_workbench_layout\",order:2}]",
+      "precondition": "P.or(db,P.and(P.or(MN.negate(),Fp),hO.negate()))",
+      "keybindingDeclaration": "{weight:250,primary:2592}",
+      "windowsKeys": "Ctrl+Alt+B",
+      "evidence": "S-registration",
+      "notes": "Command alias resolved against declaration block at offset 8301494; scoped minified names can be reused."
+    },
+    {
+      "id": "workbench.action.chat.focusAgentSessionsViewer",
+      "title": "Focus Agent Sessions",
+      "metadata": "id:\"workbench.action.chat.focusAgentSessionsViewer\",title:W(12893,\"Focus Agent Sessions\"),precondition:P.and(ne.enabled,P.equals(\"config.chat.viewSessions.enabled\",!0),ne.agentsViewActive.negate()),category:y$e,f1:!0",
+      "offset": 13633218,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "P.and(ne.enabled,P.equals(\"config.chat.viewSessions.enabled\",!0),ne.agentsViewActive.negate())",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.chat.openModelPicker",
+      "title": "Open Model Picker",
+      "metadata": "id:\"workbench.action.chat.openModelPicker\",title:W(11686,\"Open Model Picker\"),category:Xi,f1:!1,keybinding:{primary:2649,weight:200,when:ne.inChatInput},precondition:ne.enabled,menu:{id:V.ChatInput,order:3,group:\"navigation\",when:P.and(ne.hasPendingDelegationTarget.negate(),P.or(ne.lockedToCodingAgent.negate(),ne.chatSessionHasTargetedModels),P.or(P.equals(ne.location.key,\"panel\"),P.equals(ne.location.key,\"editor\"),P.equals(ne.location.key,\"notebook\"),P.equals(ne.location.key,\"terminal\")))}",
+      "offset": 10416369,
+      "windowsKeys": "Ctrl+Alt+.",
+      "evidence": "S-registration",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": "{primary:2649,weight:200,when:ne.inChatInput}"
+    },
+    {
+      "id": "workbench.action.chat.openModePicker",
+      "title": "Open Agent Picker",
+      "metadata": "id:\"workbench.action.chat.openModePicker\",title:W(11687,\"Open Agent Picker\"),tooltip:d(11696,null),category:Xi,f1:!1,precondition:ne.enabled,keybinding:{when:P.and(ne.inChatInput,BXe.negate(),PJe.negate(),ne.location.isEqualTo(\"panel\")),primary:2137,weight:100},menu:[{id:V.ChatInput,order:1,when:P.and(ne.enabled,ne.agentPickerInAttachContext.negate(),ne.location.isEqualTo(\"panel\"),ne.inQuickChat.negate(),ne.hasPendingDelegationTarget.negate(),P.or(ne.lockedToCodingAgent.negate(),ne.chatSessionHasCustomAgentTarget)),group:\"navigation\"}]",
+      "offset": 10417627,
+      "windowsKeys": "Ctrl+.",
+      "evidence": "S-registration",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": "{when:P.and(ne.inChatInput,BXe.negate(),PJe.negate(),ne.location.isEqualTo(\"panel\")),primary:2137,weight:100}"
+    },
+    {
+      "id": "workbench.action.chat.openPermissionPicker",
+      "title": "Open Permission Picker",
+      "metadata": "id:\"workbench.action.chat.openPermissionPicker\",title:W(11688,\"Open Permission Picker\"),tooltip:d(11697,null),category:Xi,f1:!1,precondition:ne.enabled,menu:{id:V.ChatInputSecondary,order:1,group:\"navigation\",when:P.and(ne.enabled,ne.location.isEqualTo(\"panel\"),ne.chatModeKind.notEqualsTo(\"ask\"),ne.inQuickChat.negate(),ne.inAutomationsDialog.negate(),P.or(ne.lockedToCodingAgent.negate(),ne.lockedCodingAgentId.isEqualTo(jn.Background)))}",
+      "offset": 10417038,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.action.sessions.newChat",
+      "alias": "P_",
+      "title": "New Session",
+      "offset": 20875067,
+      "metadata": "id:P_,title:W(26791,\"New Session\"),icon:A.add,category:Xi,f1:!0,keybinding:{weight:250,when:P.or(XS.negate(),Lr.isEqualTo(_S.EDITOR_ID)),primary:2092,secondary:[2090],mac:{primary:2092,secondary:[298]}},menu:[{id:Ot.SidebarSessionsHeader,group:\"navigation\",order:0,when:Yji.negate()}]",
+      "windowsKeys": "Ctrl+N; Ctrl+L",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:P.or(XS.negate(),Lr.isEqualTo(_S.EDITOR_ID)),primary:2092,secondary:[2090],mac:{primary:2092,secondary:[298]}}"
+    },
+    {
+      "id": "workbench.action.sessions.newSession.pickFolderQuickPick",
+      "alias": "\"workbench.action.sessions.newSession.pickFolderQuickPick\"",
+      "title": "New Session in Folder...",
+      "offset": 21017959,
+      "metadata": "id:\"workbench.action.sessions.newSession.pickFolderQuickPick\",title:W(6639,\"New Session in Folder...\"),category:Xi,f1:!0,keybinding:{weight:250,when:ci,primary:2093}",
+      "windowsKeys": "Ctrl+O",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": "{weight:250,when:ci,primary:2093}"
+    },
+    {
+      "id": "workbench.action.sessions.syncChanges",
+      "title": "Sync Changes",
+      "metadata": "id:\"workbench.action.sessions.syncChanges\",title:W(6528,\"Sync Changes\"),icon:A.sync,f1:!1",
+      "offset": 22567562,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.agentSessions.action.copyPullRequestUrl",
+      "title": "Copy Pull Request URL",
+      "metadata": "id:\"workbench.agentSessions.action.copyPullRequestUrl\",title:W(7213,\"Copy Pull Request URL\"),f1:!1,menu:[{id:Ot.SessionItemContextMenu,group:\"3_copy\",order:2,when:e1e}]",
+      "offset": 22605360,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.agentSessions.changes.collapseUnchangedRegions",
+      "title": "Collapse Unchanged Regions",
+      "metadata": "id:\"workbench.agentSessions.changes.collapseUnchangedRegions\",title:W(6496,\"Collapse Unchanged Regions\"),icon:A.fold,f1:!1,menu:{id:V.MultiDiffEditorFileToolbar,when:P.and(P.equals(\"resourceScheme\",\"changes-multi-diff-source\"),We.multiDiffEditorItemAllUnchangedRegionsShown),group:\"navigation\",order:21}",
+      "offset": 22551773,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.agentSessions.changes.expandFullFile",
+      "title": "Expand Full File",
+      "metadata": "id:\"workbench.agentSessions.changes.expandFullFile\",title:W(6497,\"Expand Full File\"),icon:A.unfold,f1:!1,menu:{id:V.MultiDiffEditorFileToolbar,when:P.and(P.equals(\"resourceScheme\",\"changes-multi-diff-source\"),We.multiDiffEditorItemAllUnchangedRegionsShown.toNegated()),group:\"navigation\",order:21}",
+      "offset": 22551300,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.agentSessions.changes.openFile",
+      "title": "Open File",
+      "metadata": "id:\"workbench.agentSessions.changes.openFile\",title:W(6498,\"Open File\"),icon:A.goToFile,f1:!1,menu:{id:V.MultiDiffEditorFileToolbar,when:Lr.isEqualTo(PS.ID),group:\"navigation\",order:22}",
+      "offset": 22550390,
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "",
+      "keybindingDeclaration": ""
+    },
+    {
+      "id": "workbench.agentSessions.newSessionFromPullRequest",
+      "alias": "Hdc",
+      "title": "New Session from Pull Request",
+      "offset": 22609766,
+      "metadata": "id:Hdc,title:W(7206,\"New Session from Pull Request\"),icon:A.gitPullRequestCreate,precondition:ne.enabled,menu:{id:Ot.SessionSectionNewSession,group:\"navigation\",order:2,when:P.and(ne.enabled,VTn,n3e,P.or(hA.isEqualTo(\"workspace\"),hA.isEqualTo(\"repository\")))}",
+      "windowsKeys": "None declared here",
+      "evidence": "S-registration",
+      "precondition": "ne.enabled",
+      "keybindingDeclaration": ""
+    }
+  ],
+  "referenceOnlyCommands": [
+    {
+      "id": "workbench.action.agentSessions.focusChangesView",
+      "title": "Legacy/help reference: focus Changes view",
+      "offset": 20998038,
+      "evidence": "S-reference only",
+      "fields": {},
+      "notes": "String/help reference found; executable registration not established in this pass."
+    },
+    {
+      "id": "workbench.action.agentSessions.focusChangesFileView",
+      "title": "Legacy/help reference: focus Changes file list",
+      "offset": 20998284,
+      "evidence": "S-reference only",
+      "fields": {},
+      "notes": "String/help reference found; executable registration not established in this pass."
+    },
+    {
+      "id": "workbench.agentSessions.action.viewChanges",
+      "title": "Legacy/shared Changes command reference",
+      "offset": 19470383,
+      "evidence": "S-reference only",
+      "fields": {},
+      "notes": "String/help reference found; executable registration not established in this pass."
+    }
+  ],
+  "pdeTargetStringPresence": [
+    {
+      "id": "cursorEnd",
+      "stringPresent": true
+    },
+    {
+      "id": "cursorHome",
+      "stringPresent": true
+    },
+    {
+      "id": "notifications.clearAll",
+      "stringPresent": true
+    },
+    {
+      "id": "notifications.hideList",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.newChat",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.open",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.openModelPicker",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.openModePicker",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.pickAgentSession",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.switchToNextModel",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.chat.toggleAgentMode",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.closeActiveEditor",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.closeAuxiliaryBar",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.closePanel",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.closeQuickOpen",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.closeSidebar",
+      "stringPresent": false
+    },
+    {
+      "id": "workbench.action.closeWindow",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.decreaseViewHeight",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.decreaseViewWidth",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.files.newUntitledFile",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.findInFiles",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusActiveEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusEighthEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusFifthEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusFirstEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusFourthEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusLastEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusSecondEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusSeventhEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusSixthEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.focusThirdEditorGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.increaseViewHeight",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.increaseViewWidth",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.moveEditorToAboveGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.moveEditorToBelowGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.moveEditorToLeftGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.moveEditorToRightGroup",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.navigateDown",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.navigateLeft",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.navigateRight",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.navigateUp",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.nextEditor",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.openGlobalKeybindings",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.openRecent",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.previousEditor",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.quickOpen",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.showAllEditors",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.showCommands",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.splitEditorDown",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.splitEditorRight",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.terminal.kill",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.terminal.new",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.terminal.runActiveFile",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.terminal.sendSequence",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.terminal.toggleTerminal",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleAuxiliaryBar",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleCenteredLayout",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleMaximizedAuxiliaryBar",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleMaximizedPanel",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleSidebarVisibility",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.action.toggleZenMode",
+      "stringPresent": true
+    },
+    {
+      "id": "workbench.view.explorer",
+      "stringPresent": true
+    }
+  ],
+  "liveEvidence": {
+    "source": "Main-chat live tree inspection via readSessionsList; user-supplied screenshot; neither directly inspected or replayed by delegated discovery worker",
+    "treeInspectedBy": "main chat",
+    "screenshotSuppliedBy": "user",
+    "frictionMeasuredByWorker": false,
+    "workspaceSections": 4,
+    "collapsedWorkspaceSections": 2,
+    "expandedWorkspaceSections": 2,
+    "grouping": "workspace",
+    "sort": "created",
+    "recentCap": true,
+    "done": "shown and collapsed",
+    "inputNeededRowObserved": false,
+    "newSessionShortcutLabel": "Ctrl+N",
+    "keyDispatchTested": false
+  },
+  "eligibility": {
+    "staticContributionAllowList": [
+      "themes",
+      "iconThemes",
+      "productIconThemes",
+      "colors",
+      "keybindings",
+      "jsonValidation",
+      "jsonValidationRegistry",
+      "localizations",
+      "grammars",
+      "languages"
+    ],
+    "configurationDefaultsInStaticAllowList": false,
+    "managementSetting": "extensions.experimental.agentsWindowManagement",
+    "managementRegisteredDefault": true,
+    "runtimeFallbackWithoutExplicitSupport": false,
+    "productAllowListContainsWisp": false,
+    "effectiveEligibilityVerified": false
+  }
+}

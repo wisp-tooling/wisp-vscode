@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Exclude overlapping [Wisp Helm](../wisp-helm/README.md) chords from the Agents Window; regular editor behavior is unchanged.
+
 - Added the Wisp icon. The Marketplace showed a default icon before.
 - `ctrl+b shift+o` toggles the terminal, pairing with `ctrl+b o` for the editor. Replaces `ctrl+b enter` (toggle terminal).
 - Chat keys: `ctrl+b a` focuses chat. In chat, `ctrl+b a` / `shift+a` pick / cycle the agent, `ctrl+b m` / `shift+m` pick / cycle the model, `ctrl+b c` starts a new chat and `ctrl+b shift+p` prefills `/plan `.

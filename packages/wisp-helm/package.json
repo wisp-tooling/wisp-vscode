@@ -1,0 +1,93 @@
+{
+  "name": "wisp-helm",
+  "displayName": "Wisp Helm (Experimental)",
+  "description": "Wisp leader-key navigation for the VS Code Agents Window.",
+  "version": "0.0.1",
+  "publisher": "WispTooling",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.148.0"
+  },
+  "categories": ["Keymaps"],
+  "keywords": ["wisp", "agents", "keybindings", "tmux"],
+  "capabilities": {
+    "agentsWindow": {
+      "supported": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wisp-tooling/wisp-vscode.git",
+    "directory": "packages/wisp-helm"
+  },
+  "bugs": {
+    "url": "https://github.com/wisp-tooling/wisp-vscode/issues"
+  },
+  "homepage": "https://github.com/wisp-tooling/wisp-vscode/tree/main/packages/wisp-helm#readme",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "contributes": {
+    "keybindings": [
+      {
+        "key": "ctrl+b s",
+        "command": "sessions.showSessionsPicker",
+        "when": "isSessionsWindow && !isAuxiliaryWindow"
+      },
+      {
+        "key": "ctrl+b n",
+        "command": "sessionsViewPane.navigateNextSession",
+        "when": "isSessionsWindow && !isAuxiliaryWindow"
+      },
+      {
+        "key": "ctrl+b p",
+        "command": "sessionsViewPane.navigatePreviousSession",
+        "when": "isSessionsWindow && !isAuxiliaryWindow"
+      },
+      {
+        "key": "ctrl+b e",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            "workbench.action.agentSessions.newFileTab",
+            "sessions.files.explorer.focus"
+          ]
+        },
+        "when": "isSessionsWindow && !isAuxiliaryWindow && agentSessionsDesktopFilesTabAvailable && sessionHasWorkspace && !isQuickChatSession"
+      },
+      {
+        "key": "ctrl+b f",
+        "command": "runCommands",
+        "args": {
+          "commands": [
+            "workbench.action.agentSessions.newFileTab",
+            "workbench.action.agentSessions.openFileInEmptyEditor"
+          ]
+        },
+        "when": "isSessionsWindow && !isAuxiliaryWindow && agentSessionsDesktopFilesTabAvailable && sessionHasWorkspace && !isQuickChatSession"
+      },
+      {
+        "key": "ctrl+b g",
+        "command": "workbench.action.agentSessions.newChangesTab",
+        "when": "isSessionsWindow && !isAuxiliaryWindow && agentSessionsDesktopChangesTabAvailable"
+      },
+      {
+        "key": "ctrl+b shift+o",
+        "command": "workbench.action.terminal.toggleTerminal",
+        "when": "isSessionsWindow && !isAuxiliaryWindow && sessionHasWorkspace && (terminalProcessSupported || terminalHasBeenCreated)"
+      },
+      {
+        "key": "ctrl+b o",
+        "command": "sessions.focusActiveSession",
+        "when": "isSessionsWindow"
+      },
+      {
+        "key": "ctrl+b shift+/",
+        "command": "workbench.action.openGlobalKeybindings",
+        "args": "@ext:WispTooling.wisp-helm",
+        "when": "isSessionsWindow"
+      }
+    ]
+  }
+}
