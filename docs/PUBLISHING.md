@@ -14,7 +14,7 @@ Each folder under `packages/` is a separate Marketplace extension under publishe
   - Pre-releases are `<major>.<minor + 1>.<run number>`, set in CI only and never committed. For example, `0.0.5` gives pre-releases `0.1.<run>`.
 - **Setup required:**
   - A Marketplace Trusted Publishing policy on publisher `WispTooling`: owner `wisp-tooling`, repo `wisp-vscode`, workflow `publish.yml`, environment `marketplace`. One policy covers every package.
-  - A GitHub environment `marketplace`, restricted to the `main` branch and one tag rule per package (`wisp-vscode-v*`, `wisp-pde-v*`).
+  - A GitHub environment `marketplace`, restricted to the `main` branch and one tag rule per package (`wisp-vscode-v*`, `wisp-pde-v*`, `wisp-helm-v*`).
 - **Gate:** each package job re-runs `npm test` and, where present, `typecheck`, `compile` and the production audit before publishing.
 - **README links:** publishing passes `--baseContentUrl`/`--baseImagesUrl` for `packages/<package>`, so relative links in a package README resolve on the Marketplace.
 - **Icons:** each package's `icon` is `images/final-wisp-icon.png`, a 256×256 PNG (the Marketplace needs PNG, at least 128×128). Both are resized from `packages/wisp-vscode/images/final-wisp-icon.original.png`, which `.vscodeignore` keeps out of the VSIX. The Marketplace listing shows the latest published version, pre-releases included, so a new icon goes live when it reaches `main`. No version bump is needed.

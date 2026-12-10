@@ -22,7 +22,7 @@ Use Helm alongside the updated [Wisp PDE](../wisp-pde/README.md). PDE's overlapp
 - **Native help, not a focus-restoring overlay.** Dismiss Keyboard Shortcuts using its native close behavior; automatic return to the originating control is unverified. Composer focus does not send or replace the draft.
 - Registrations and handler paths are static evidence, **not live dispatch tests**. The user observed Ctrl+R session switching and the terminal icon following project cwd; neither observation validates these new chords.
 
-## Development and isolated trial
+## Development and installation
 
 No dependencies or compilation are needed:
 
@@ -32,15 +32,8 @@ npm test
 npx --yes @vscode/vsce@4.1.1 package --no-dependencies -o wisp-helm.vsix
 ```
 
-CI tests and packages Helm as a downloadable VSIX. The publishing workflow deliberately excludes this experimental package.
+CI tests and packages Helm. Marketplace pre-releases are published from `main` when this package changes. In VS Code, find **Wisp Helm** in the Marketplace, install it, then choose **Switch to Pre-Release Version** to receive pre-releases. No separate local installation is recommended.
 
-For a manual trial, use a separate VS Code user-data directory and extensions directory, not your running profile:
-
-```sh
-code --user-data-dir /path/to/helm-trial-data --extensions-dir /path/to/helm-trial-extensions --install-extension /path/to/wisp-helm.vsix
-code --user-data-dir /path/to/helm-trial-data --extensions-dir /path/to/helm-trial-extensions
-```
-
-Open the Agents Window from that instance. To test coexistence, package and install the updated PDE into the same isolated extensions directory. In Keyboard Shortcuts, confirm Helm is enabled for the Agents Window and inspect the effective `when` conditions.
+Open the Agents Window after installation. To test coexistence with PDE, install PDE separately from its Marketplace listing. In Keyboard Shortcuts, confirm Helm is enabled for the Agents Window and inspect the effective `when` conditions.
 
 Use two chats in different worktrees with distinguishable files. From the composer, Files tree, file editor, diff and terminal: switch sessions, find a filename, inspect changes, and return to the correct composer with the draft intact. Confirm terminal reveal preserves an existing process and its cwd. Repeat immediately after switching and with a workspace-less chat; disabled and reserved bindings must not fall through to PDE. In side-by-side mode, repeat after focusing each chat. Check the regular editor still uses PDE. Do not mark these checks passed based on manifest tests.
