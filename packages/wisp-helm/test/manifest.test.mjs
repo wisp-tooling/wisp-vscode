@@ -37,20 +37,19 @@ test('every chord has canonical shape, is unique and requires the Agents Window'
 
 test('the experimental surface is limited to the validated navigation routes', () => {
   assert.deepEqual(bindings.map((binding) => binding.key).sort(), [
-    'ctrl+b e', 'ctrl+b f', 'ctrl+b g', 'ctrl+b n', 'ctrl+b o',
-    'ctrl+b p', 'ctrl+b s', 'ctrl+b shift+/', 'ctrl+b shift+o',
+    'ctrl+b e', 'ctrl+b f', 'ctrl+b g', 'ctrl+b o',
+    'ctrl+b p', 'ctrl+b s', 'ctrl+b shift+/', 'ctrl+b t',
   ]);
   assert.deepEqual([...new Set(bindings.flatMap(commands))].sort(), [
     'sessions.files.explorer.focus',
     'sessions.focusActiveSession',
     'sessions.showSessionsPicker',
-    'sessionsViewPane.navigateNextSession',
-    'sessionsViewPane.navigatePreviousSession',
     'workbench.action.agentSessions.newChangesTab',
     'workbench.action.agentSessions.newFileTab',
     'workbench.action.agentSessions.openFileInEmptyEditor',
     'workbench.action.openGlobalKeybindings',
     'workbench.action.terminal.toggleTerminal',
+    'workbench.action.togglePanel',
   ]);
 });
 
@@ -91,23 +90,24 @@ test('unsupported detached routing is excluded while composer focus remains avai
 test('review opens changes, terminal uses native reveal, help filters by extension', () => {
   assert.equal(byKey('ctrl+b g').command, 'workbench.action.agentSessions.newChangesTab');
   assert.ok(terms(byKey('ctrl+b g').when).includes('agentSessionsDesktopChangesTabAvailable'));
-  assert.equal(byKey('ctrl+b shift+o').command, 'workbench.action.terminal.toggleTerminal');
-  assert.ok(terms(byKey('ctrl+b shift+o').when).includes('sessionHasWorkspace'));
-  assert.ok(terms(byKey('ctrl+b shift+o').when).includes('(terminalProcessSupported || terminalHasBeenCreated)'));
+  assert.equal(byKey('ctrl+b t').command, 'workbench.action.terminal.toggleTerminal');
+  assert.ok(terms(byKey('ctrl+b t').when).includes('sessionHasWorkspace'));
+  assert.ok(terms(byKey('ctrl+b t').when).includes('(terminalProcessSupported || terminalHasBeenCreated)'));
   assert.equal(byKey('ctrl+b shift+/').args, `@ext:${pkg.publisher}.${pkg.name}`);
   assert.equal(byKey('ctrl+b shift+/').command, 'workbench.action.openGlobalKeybindings');
-  assert.equal(byKey('ctrl+b t'), undefined);
+  assert.equal(byKey('ctrl+b shift+o'), undefined);
   assert.equal(byKey('ctrl+b /'), undefined);
 });
 
-test('next and previous sessions use list order, not editor navigation or session history', () => {
-  assert.equal(byKey('ctrl+b n').command, 'sessionsViewPane.navigateNextSession');
-  assert.equal(byKey('ctrl+b p').command, 'sessionsViewPane.navigatePreviousSession');
+test('session switching uses the picker and panel visibility does not require a workspace', () => {
   assert.equal(byKey('ctrl+b s').command, 'sessions.showSessionsPicker');
+  assert.equal(byKey('ctrl+b n'), undefined);
+  assert.equal(byKey('ctrl+b p').command, 'workbench.action.togglePanel');
+  assert.equal(byKey('ctrl+b p').when, 'isSessionsWindow && !isAuxiliaryWindow');
 });
 
 test('PDE cannot supply an overlapping fallback, even when Helm is ineligible or absent', () => {
-  const reserved = new Set([...bindings.map((binding) => binding.key), 'ctrl+b t', 'ctrl+b /']);
+  const reserved = new Set([...bindings.map((binding) => binding.key), 'ctrl+b n', 'ctrl+b shift+o', 'ctrl+b /']);
   for (const binding of pdeBindings) {
     if (!reserved.has(binding.key)) continue;
     assert.ok(terms(binding.when).includes('!isSessionsWindow'), `${binding.key}: ${binding.command}`);

@@ -36,13 +36,8 @@
         "when": "isSessionsWindow && !isAuxiliaryWindow"
       },
       {
-        "key": "ctrl+b n",
-        "command": "sessionsViewPane.navigateNextSession",
-        "when": "isSessionsWindow && !isAuxiliaryWindow"
-      },
-      {
         "key": "ctrl+b p",
-        "command": "sessionsViewPane.navigatePreviousSession",
+        "command": "workbench.action.togglePanel",
         "when": "isSessionsWindow && !isAuxiliaryWindow"
       },
       {
@@ -73,7 +68,7 @@
         "when": "isSessionsWindow && !isAuxiliaryWindow && agentSessionsDesktopChangesTabAvailable"
       },
       {
-        "key": "ctrl+b shift+o",
+        "key": "ctrl+b t",
         "command": "workbench.action.terminal.toggleTerminal",
         "when": "isSessionsWindow && !isAuxiliaryWindow && sessionHasWorkspace && (terminalProcessSupported || terminalHasBeenCreated)"
       },
